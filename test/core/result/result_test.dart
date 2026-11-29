@@ -49,7 +49,7 @@ void main() {
     test('is not equal when the failure differs', () {
       expect(
         const Failure<int>(FileNotFoundFailure(path: 'a')),
-        isNot(equals(const Failure<int>(FileNotFoundFailure(path: 'a')))),
+        isNot(equals(const Failure<int>(FileNotFoundFailure(path: 'b')))),
       );
     });
 
