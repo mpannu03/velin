@@ -1,5 +1,6 @@
 part of 'document_workspace_bloc.dart';
 
+@immutable
 class DictionaryState {
   const DictionaryState({this.query, this.result, this.isLoading = false});
 

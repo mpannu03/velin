@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
+@immutable
 class EncryptPdfInput {
   const EncryptPdfInput({
     required this.inputFile,
@@ -44,6 +47,7 @@ class EncryptPdfInput {
 
 enum PdfEncryptionLevel { aes256, aes128, rc4 }
 
+@immutable
 class PdfPermissions {
   const PdfPermissions({
     this.print = true,

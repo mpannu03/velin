@@ -1,9 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
-
 import 'package:velin/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart';
 
+@immutable
 class AddWatermarkState {
   const AddWatermarkState({
     this.inputFilePath,

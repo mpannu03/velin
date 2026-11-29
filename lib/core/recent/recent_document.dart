@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/document/document.dart';
 
+@immutable
 class RecentDocument {
   const RecentDocument({
     required this.path,

@@ -3,6 +3,7 @@ import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
+@immutable
 class ImageToPdfState {
   const ImageToPdfState({
     this.inputs = const [],

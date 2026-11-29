@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_input.dart';
 
+@immutable
 class EncryptPdfState {
   const EncryptPdfState({
     this.inputFilePath,

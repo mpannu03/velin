@@ -64,7 +64,7 @@ void main() {
     blocTest<DecryptPdfCubit, DecryptPdfState>(
       'starts with default state',
       build: buildCubit,
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (cubit) {
         expect(cubit.state, const DecryptPdfState());
       },
@@ -121,7 +121,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFile(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -141,7 +141,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFile(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -213,7 +213,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -233,7 +233,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -281,7 +281,7 @@ void main() {
       'warns when input file is missing',
       build: buildCubit,
       act: (cubit) => cubit.unlock(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -311,7 +311,7 @@ void main() {
         outputFileName: 'unlocked.pdf',
       ),
       act: (cubit) => cubit.unlock(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -341,7 +341,7 @@ void main() {
         outputDirectory: '/documents/output',
       ),
       act: (cubit) => cubit.unlock(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -584,7 +584,7 @@ void main() {
       build: buildCubit,
       seed: () => validState.copyWith(isSubmitting: true),
       act: (cubit) => cubit.unlock(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(

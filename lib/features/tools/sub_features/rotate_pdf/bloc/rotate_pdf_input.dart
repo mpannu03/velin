@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -25,6 +26,7 @@ enum RotatePdfPageScope {
 }
 
 /// User-facing model for the Rotate PDF tool.
+@immutable
 class RotatePdfToolInput {
   const RotatePdfToolInput({
     required this.filePath,

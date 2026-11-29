@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart';
 
+@immutable
 class CompressPdfState {
   const CompressPdfState({
     this.inputFilePath,

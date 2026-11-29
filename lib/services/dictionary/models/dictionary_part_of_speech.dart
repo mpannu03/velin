@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:velin/services/dictionary/models/models.dart';
 
+@immutable
 class DictionaryPartOfSpeech {
   const DictionaryPartOfSpeech({required this.name, required this.definitions});
 

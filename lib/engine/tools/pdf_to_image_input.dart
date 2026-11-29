@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 
 enum PdfImageFormat {
@@ -16,6 +17,7 @@ enum PdfImageFormat {
 
 enum PdfImageColorMode { color, grayscale }
 
+@immutable
 class PdfToImageInput {
   const PdfToImageInput({
     required this.file,

@@ -124,7 +124,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFile(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -144,7 +144,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFile(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -206,7 +206,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -226,7 +226,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -262,7 +262,7 @@ void main() {
       'warns when input file is missing',
       build: buildCubit,
       act: (cubit) => cubit.extract(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -299,7 +299,7 @@ void main() {
             ),
           ),
       act: (cubit) => cubit.extract(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -328,7 +328,7 @@ void main() {
             ),
           ),
       act: (cubit) => cubit.extract(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -359,7 +359,7 @@ void main() {
             ),
           ),
       act: (cubit) => cubit.extract(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -641,7 +641,7 @@ void main() {
             ),
           ),
       act: (cubit) => cubit.extract(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(

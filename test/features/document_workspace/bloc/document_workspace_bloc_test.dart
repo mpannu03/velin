@@ -131,7 +131,7 @@ void main() {
       currentZoom: 1,
     ),
     act: (bloc) => bloc.add(const DocumentWorkspacePageChanged(null)),
-    expect: () => [],
+    expect: () => const <Object>[],
   );
 
   blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(

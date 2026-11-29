@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:window_manager/window_manager.dart';
@@ -10,6 +11,7 @@ import 'package:window_manager/window_manager.dart';
 final _log = Logger('velin.window');
 
 /// Where the main window was and whether it was maximized.
+@immutable
 class WindowPlacement {
   const WindowPlacement({required this.bounds, required this.isMaximized});
 

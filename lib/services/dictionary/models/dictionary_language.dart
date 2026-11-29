@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:velin/services/dictionary/models/models.dart';
 
+@immutable
 class DictionaryLanguage {
   const DictionaryLanguage({
     required this.code,

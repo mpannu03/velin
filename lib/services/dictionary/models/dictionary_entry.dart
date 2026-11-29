@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:velin/services/dictionary/models/models.dart';
 
+@immutable
 class DictionaryEntry {
   const DictionaryEntry({required this.word, required this.languages});
   factory DictionaryEntry.fromMap(Map<String, dynamic> map) {

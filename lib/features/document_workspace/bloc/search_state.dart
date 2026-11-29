@@ -1,5 +1,6 @@
 part of 'document_workspace_bloc.dart';
 
+@immutable
 class SearchState {
   const SearchState({
     this.query,

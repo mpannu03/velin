@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
 
+@immutable
 class RotatePdfState {
   const RotatePdfState({
     this.inputFilePath,

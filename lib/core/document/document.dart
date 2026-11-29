@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:velin/core/document/document_type.dart';
@@ -6,6 +7,7 @@ export 'document_repository.dart';
 export 'document_service.dart';
 export 'document_type.dart';
 
+@immutable
 class Document {
   Document({required this.path, required this.type}) : id = const Uuid().v4();
 

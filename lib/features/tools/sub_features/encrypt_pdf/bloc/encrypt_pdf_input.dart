@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// The cipher the output document is written with.
@@ -30,6 +31,7 @@ enum EncryptPdfPermissionPreset {
 }
 
 /// User-facing model for the Protect PDF tool.
+@immutable
 class EncryptPdfToolInput {
   const EncryptPdfToolInput({
     required this.filePath,

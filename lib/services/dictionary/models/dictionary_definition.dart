@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+@immutable
 class DictionaryDefinition {
   const DictionaryDefinition({
     required this.definition,

@@ -171,7 +171,7 @@ void main() {
       },
       seed: () => stateWritingTo(existing),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(
@@ -302,7 +302,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFiles(),
-      expect: () => [],
+      expect: () => const <Object>[],
     );
 
     blocTest<MergePdfCubit, MergePdfState>(
@@ -314,7 +314,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFiles(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -334,7 +334,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFiles(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -483,7 +483,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -503,7 +503,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -523,7 +523,7 @@ void main() {
       'warns when no input files are selected',
       build: buildCubit,
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -552,7 +552,7 @@ void main() {
         inputs: [MergePdfToolInput(filePath: '/documents/one.pdf')],
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -575,7 +575,7 @@ void main() {
         outputFileName: '',
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -599,7 +599,7 @@ void main() {
         outputDirectory: '/output',
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -816,7 +816,7 @@ void main() {
         isSubmitting: true,
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(

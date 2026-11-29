@@ -6,6 +6,7 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Split PDF tool.
+@immutable
 class SplitPdfToolInput {
   const SplitPdfToolInput({
     required this.filePath,
