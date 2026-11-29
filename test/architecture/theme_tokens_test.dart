@@ -34,7 +34,7 @@ const _exceptions = {
 const _allowList = {
   'lib/app/commands/app_command_scope.dart: SizedBox(height: 16',
   'lib/engine/pdf/pdf_document_engine.dart: Colors.grey',
-  'lib/engine/pdf/pdf_document_engine.dart: EdgeInsets.all(2)',
+  'lib/engine/pdf/pdf_scroll_thumb.dart: EdgeInsets.all(2)',
   'lib/features/document_workspace/widgets/panel/bookmark_panel.dart: EdgeInsets.only( left: (depth + 1)',
   'lib/features/document_workspace/widgets/panel/comment_panel.dart: Colors.amber',
   'lib/features/document_workspace/widgets/panel/comment_panel.dart: Colors.blue',
@@ -46,7 +46,6 @@ const _allowList = {
   'lib/features/document_workspace/widgets/panel/comment_panel.dart: Colors.teal',
   'lib/features/document_workspace/widgets/panel/comment_panel.dart: EdgeInsets.fromLTRB(16, 16, 16, 8)',
   'lib/features/document_workspace/widgets/panel/comment_panel.dart: EdgeInsets.symmetric(horizontal: 16, vertical: 4)',
-  'lib/features/document_workspace/widgets/panel/empty_state_shell.dart: EdgeInsets.all(24.0)',
   'lib/features/document_workspace/widgets/panel/page_indicator.dart: TextStyle(',
   'lib/features/document_workspace/widgets/panel/page_indicator.dart: fontSize: 14',
   'lib/features/home/widgets/recent_table.dart: SizedBox(width: 110',

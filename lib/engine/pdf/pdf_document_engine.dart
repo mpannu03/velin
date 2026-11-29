@@ -94,13 +94,13 @@ class PdfDocumentEngine implements DocumentEngine {
           PdfViewerScrollThumb(
             controller: _controller,
             thumbSize: const Size(_thumbThickness, _thumbLength),
-            thumbBuilder: _buildScrollThumb,
+            thumbBuilder: (_, size, _, _) => PdfScrollThumb(size: size),
           ),
           PdfViewerScrollThumb(
             controller: _controller,
             orientation: ScrollbarOrientation.bottom,
             thumbSize: const Size(_thumbLength, _thumbThickness),
-            thumbBuilder: _buildScrollThumb,
+            thumbBuilder: (_, size, _, _) => PdfScrollThumb(size: size),
           ),
         ],
         pagePaintCallbacks: [
@@ -136,27 +136,6 @@ class PdfDocumentEngine implements DocumentEngine {
     if (pageWidth <= 0) return coverZoom;
     final capZoom = _maxInitialPageWidth / pageWidth;
     return math.min(coverZoom, capZoom);
-  }
-
-  Widget _buildScrollThumb(
-    BuildContext context,
-    Size thumbSize,
-    int? pageNumber,
-    PdfViewerController controller,
-  ) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return MouseRegion(
-      cursor: SystemMouseCursors.grab,
-      child: Padding(
-        padding: const EdgeInsets.all(2),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-            borderRadius: BorderRadius.circular(thumbSize.shortestSide),
-          ),
-        ),
-      ),
-    );
   }
 
   void _onControllerChanged() {
