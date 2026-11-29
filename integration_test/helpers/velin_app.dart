@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:material_ui/material_ui.dart' show SizedBox;
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:pdfrx/pdfrx.dart';
@@ -12,6 +13,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/logging/logging.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/data/recent/recent.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/l10n/app_localizations_en.dart';
 import 'package:window_manager/window_manager.dart';
@@ -67,6 +69,13 @@ Future<VelinTestApp> startVelin(WidgetTester tester) async {
   getIt.registerSingleton<DocumentFilePicker>(filePicker);
 
   addTearDown(() async {
+    // Unmount first so open documents and viewers release their files,
+    // then close the database: Windows can't delete files still open.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    if (getIt.isRegistered<RecentDatabase>()) {
+      await getIt<RecentDatabase>().close();
+    }
     await getIt.reset();
     await logging.dispose();
     root.deleteSync(recursive: true);
