@@ -17,6 +17,11 @@ jobs:
   ci:
     name: CI
     uses: ./.github/workflows/ci.yml
+    # A called workflow gets at most these. CI's Codecov uploads sign in
+    # with an OIDC token; without id-token here the whole run is rejected.
+    permissions:
+      contents: read
+      id-token: write
 
   version:
     name: Check version

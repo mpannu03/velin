@@ -1,13 +1,24 @@
-# Coverage is reported on pull requests but never blocks a merge.
 coverage:
   status:
+    # Floor: total coverage may not drop below main's. The small threshold
+    # absorbs rounding, not real drops.
     project:
       default:
-        informational: true
-    # Coverage of the lines a pull request adds or changes.
+        target: auto
+        threshold: 0.1%
+    # Coverage of the lines a pull request adds or changes: reported, not
+    # enforced (the project floor already catches untested changes).
     patch:
       default:
         informational: true
+
+# Unit tests (Checks job) and native engine tests (Linux job) upload
+# separately; Codecov merges them per commit.
+flags:
+  unit:
+    paths: [lib/]
+  native:
+    paths: [lib/engine/]
 
 # Generated code says nothing about how well the app is tested.
 ignore:

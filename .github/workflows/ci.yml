@@ -1,10 +1,9 @@
 name: CI
 
 # Runs on every pull request to main, and from the Publish workflow before a
-# release is built. main only changes through pull requests, which must be up
-# to date with main and pass here, so after a merge only the Checks job runs
-# again: it records main's coverage, the base Codecov compares pull requests
-# against.
+# release is built. It runs again on main after each merge to record main's
+# coverage (unit tests from Checks, native engine tests from Linux), the base
+# Codecov compares pull requests against.
 on:
   pull_request:
     branches: [main]
@@ -34,6 +33,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # The secret scan reads the whole history, not only the last commit.
+          fetch-depth: 0
+
+      # Pinned gitleaks binary, verified against the release checksums. The
+      # gitleaks Action is avoided: it is not open source and needs a licence
+      # key for organisation repositories.
+      - name: Secret scan
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$archive"
+          curl -sSfL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " $archive\$" | sha256sum -c -
+          tar -xzf "$archive" gitleaks
+          ./gitleaks git --redact --verbose
+
+      # Known vulnerabilities (OSV.dev) in the locked dependency versions.
+      - name: Dependency audit
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        with:
+          scan-args: --lockfile=pubspec.lock
 
       - name: Set up Flutter
         uses: ./.github/actions/setup-flutter
@@ -61,12 +83,14 @@ jobs:
       - name: Test
         run: flutter test --exclude-tags pdfium --coverage
 
-      # Informational only (see codecov.yml). Pull requests from forks get no
-      # OIDC token, so a failed upload never fails the job.
+      # The coverage floor is enforced by Codecov's status (codecov.yml). Pull
+      # requests from forks get no OIDC token, so a failed upload never fails
+      # the job.
       - name: Upload coverage
         uses: codecov/codecov-action@v7
         with:
           files: coverage/lcov.info
+          flags: unit
           use_oidc: true
           fail_ci_if_error: false
 
@@ -75,9 +99,11 @@ jobs:
   # platform's native libraries. Add Android and iOS here when they ship.
   platform:
     name: ${{ matrix.name }}
-    # Already built and tested on the pull request that changed main.
-    if: github.event_name != 'push'
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      # Codecov upload from the Linux job (see Checks).
+      id-token: write
 
     strategy:
       fail-fast: false
@@ -125,7 +151,17 @@ jobs:
       # Only the engine tests carry the pdfium tag. Pointing flutter test at
       # test/engine keeps it from compiling the whole suite to find them.
       - name: Engine tests against native pdfium
-        run: flutter test --tags pdfium test/engine
+        run: flutter test --tags pdfium test/engine --coverage
+
+      # The engine code these tests reach shows as untested without them.
+      - name: Upload native engine coverage
+        if: matrix.target == 'linux'
+        uses: codecov/codecov-action@v7
+        with:
+          files: coverage/lcov.info
+          flags: native
+          use_oidc: true
+          fail_ci_if_error: false
 
       - name: Validate desktop entry
         if: matrix.target == 'linux'
