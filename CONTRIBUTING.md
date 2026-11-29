@@ -87,6 +87,14 @@ It fails when unit-test line coverage drops below `tool/coverage_floor.txt`. Whe
 
 Tests tagged `pdfium` load the real native PDF libraries. Run them with `flutter test --tags pdfium test/engine`; CI runs them on Windows, macOS and Linux.
 
+End-to-end tests in `integration_test/` launch the real app and drive it like a user (open a PDF, page and zoom, run a tool). They build the app first, so close any running Velin, then run them on your desktop:
+
+```
+flutter test integration_test -d windows   # or -d macos, -d linux
+```
+
+They keep all app data in a temporary folder and fake only the native file dialogs (see `integration_test/helpers/velin_app.dart`). CI runs them on every platform. Group new ones by area, one file per area.
+
 Check for copy-pasted code (needs Node.js; CI runs it too):
 
 ```

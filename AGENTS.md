@@ -56,8 +56,12 @@ flutter test --exclude-tags pdfium <touched test files>
 
 `flutter analyze` and the IDE miss the bloc lint rules, so run the bloc CLI.
 While iterating, run only the tests for the files you touched; run the full
-suite (about 10 minutes, memory-hungry) once before opening a PR. CI runs
-everything on every PR.
+suite (about 10 minutes, memory-hungry) once before opening a PR; a PR
+that changes no code under `lib/` can rely on CI for it. CI runs everything
+on every PR, including the end-to-end tests in `integration_test/`
+(`flutter test integration_test -d <platform>`; close a running Velin
+first). End-to-end tests never touch real user data: use the helpers in
+`integration_test/helpers/`.
 
 ## Git
 

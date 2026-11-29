@@ -13,7 +13,7 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/engine.dart';
 
-/// End-to-end checks of the tool engines against the real pdfium and
+/// Checks of the tool engines against the real pdfium and
 /// pdf_manipulator binaries.
 ///
 /// These cover what mocks cannot: background-isolate work interleaved with

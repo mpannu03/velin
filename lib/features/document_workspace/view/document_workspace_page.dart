@@ -9,12 +9,22 @@ import 'package:velin/features/document_workspace/view/document_workspace_view.d
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
-class DocumentWorkspacePage extends StatelessWidget {
-  DocumentWorkspacePage({required this.document, super.key})
-    : _engine = getIt<DocumentEngineFactory>().create(document);
+class DocumentWorkspacePage extends StatefulWidget {
+  const DocumentWorkspacePage({required this.document, super.key});
 
   final Document document;
-  final DocumentEngine _engine;
+
+  @override
+  State<DocumentWorkspacePage> createState() => _DocumentWorkspacePageState();
+}
+
+class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
+  /// Created once per page. The bloc, the viewer and the toolbar must share
+  /// one engine: a new engine per rebuild left the toolbar driving a viewer
+  /// controller that no viewer was attached to.
+  late final DocumentEngine _engine = getIt<DocumentEngineFactory>().create(
+    widget.document,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -64,17 +74,27 @@ class _DocumentWorkspaceHost extends StatefulWidget {
 }
 
 class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
+  /// Keeps the viewer's state when it moves from the opening layout into the
+  /// loaded one. Without it Flutter rebuilt the viewer, which loaded the
+  /// document twice and detached the engine's controller.
+  final GlobalKey _viewerKey = GlobalKey();
+
   Widget? _documentViewer;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    _documentViewer ??= widget.engine.buildViewer(
-      config: DocumentEngineConfig(
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        passwordProvider: () => showPasswordDialog(context: context),
-        initialPageNumber: widget.initialPageNumber,
+    _documentViewer ??= KeyedSubtree(
+      key: _viewerKey,
+      child: widget.engine.buildViewer(
+        config: DocumentEngineConfig(
+          backgroundColor: Theme.of(context)
+              .colorScheme
+              .surfaceContainerHighest,
+          passwordProvider: () => showPasswordDialog(context: context),
+          initialPageNumber: widget.initialPageNumber,
+        ),
       ),
     );
   }
