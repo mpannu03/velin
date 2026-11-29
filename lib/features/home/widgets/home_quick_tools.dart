@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/home/widgets/home_header.dart';
-import 'package:velin/features/tools/registry/registry.dart';
-import 'package:velin/features/tools/widgets/tool_card.dart';
+import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
