@@ -1,5 +1,7 @@
 tags:
-  # Integration tests that load the real pdfium and pdf_manipulator native
-  # libraries. They run on Windows in CI (see .github/workflows/pr.yml);
-  # elsewhere exclude them with `flutter test --exclude-tags pdfium`.
+  # Host tests in test/ that load the real pdfium and pdf_manipulator native
+  # libraries (not app end-to-end tests: those live in integration_test/).
+  # CI runs them on Windows, macOS and Linux (see .github/workflows/ci.yml);
+  # locally run them with `flutter test --tags pdfium test/engine`, or skip
+  # them with `flutter test --exclude-tags pdfium`.
   pdfium:
