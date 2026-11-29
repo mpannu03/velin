@@ -126,7 +126,7 @@ jobs:
       - name: Set up Flutter
         uses: ./.github/actions/setup-flutter
         with:
-          linux-packages: desktop-file-utils
+          linux-packages: desktop-file-utils xvfb
 
       - name: Build
         run: flutter build ${{ matrix.target }} --debug
@@ -162,6 +162,17 @@ jobs:
           flags: native
           use_oidc: true
           fail_ci_if_error: false
+
+      # Launches the real app and drives it like a user (integration_test/).
+      # Linux has no display on the runner, so it gets a virtual one.
+      - name: End-to-end tests
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run -a flutter test integration_test -d linux
+          else
+            flutter test integration_test -d ${{ matrix.target }}
+          fi
 
       - name: Validate desktop entry
         if: matrix.target == 'linux'
