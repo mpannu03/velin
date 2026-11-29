@@ -24,10 +24,12 @@ void main() {
     await tester.tap(find.byTooltip(l10n.toolNextPage));
     await pumpUntilFound(tester, find.byTooltip(l10n.toolPageOf(2, 3)));
 
-    // Mouse-wheel scrolling over the page moves on to the next one.
+    // Mouse-wheel scrolling over the page moves on to the last one. pdfrx
+    // scales wheel deltas down, so keep turning the wheel until it arrives.
     final viewerCenter = tester.getCenter(find.byType(PdfViewer));
-    for (var i = 0; i < 10; i++) {
-      tester.binding.handlePointerEvent(
+    final lastPage = find.byTooltip(l10n.toolPageOf(3, 3));
+    for (var tick = 0; tick < 60 && lastPage.evaluate().isEmpty; tick++) {
+      await tester.sendEventToBinding(
         PointerScrollEvent(
           position: viewerCenter,
           scrollDelta: const Offset(0, 400),
@@ -35,7 +37,7 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await pumpUntilFound(tester, find.byTooltip(l10n.toolPageOf(3, 3)));
+    await pumpUntilFound(tester, lastPage);
 
     // Zooming in raises the zoom shown in the toolbar.
     final controller = tester
