@@ -101,4 +101,31 @@ void main() {
       expect(engine.annotation, isNull);
     });
   });
+  group('initialZoom', () {
+    test('fits the page to the viewer width when it is narrow', () {
+      // A4 width is 595pt; a 0.8 cover zoom renders it at 476px.
+      expect(
+        PdfDocumentEngine.initialZoom(pageWidth: 595, coverZoom: 0.8),
+        0.8,
+      );
+    });
+
+    test('caps the page at 1000px wide on wide viewers', () {
+      expect(PdfDocumentEngine.initialZoom(pageWidth: 500, coverZoom: 3), 2);
+    });
+
+    test('falls back to the cover zoom for a zero-width page', () {
+      expect(PdfDocumentEngine.initialZoom(pageWidth: 0, coverZoom: 1.5), 1.5);
+    });
+  });
+
+  group('buildViewer', () {
+    test('adds scroll thumbs and a fit-to-width initial zoom', () {
+      final viewer =
+          engine.buildViewer(config: const DocumentEngineConfig()) as PdfViewer;
+
+      expect(viewer.params.viewerOverlayBuilder, isNotNull);
+      expect(viewer.params.sizeDelegateProvider, isNotNull);
+    });
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/document.dart';
@@ -81,10 +83,27 @@ class PdfDocumentEngine implements DocumentEngine {
         onPageChanged: _onPageChanged,
         onViewerReady: (_, _) => _onViewerReady(),
         sizeDelegateProvider: PdfViewerSizeDelegateProviderLegacy(
-          calculateInitialZoom: (_, _, _, _) {
-            return config.initialZoom ?? 1.0;
+          calculateInitialZoom: (document, _, _, coverZoom) {
+            return config.initialZoom ??
+                initialZoom(
+                  pageWidth: document.pages.first.width,
+                  coverZoom: coverZoom,
+                );
           },
         ),
+        viewerOverlayBuilder: (context, _, _) => [
+          PdfViewerScrollThumb(
+            controller: _controller,
+            thumbSize: const Size(_thumbThickness, _thumbLength),
+            thumbBuilder: _buildScrollThumb,
+          ),
+          PdfViewerScrollThumb(
+            controller: _controller,
+            orientation: ScrollbarOrientation.bottom,
+            thumbSize: const Size(_thumbLength, _thumbThickness),
+            thumbBuilder: _buildScrollThumb,
+          ),
+        ],
         pagePaintCallbacks: [
           (canvas, pageRect, page) {
             _textSearch?.pageTextMatchPaintCallback(canvas, pageRect, page);
@@ -95,6 +114,47 @@ class PdfDocumentEngine implements DocumentEngine {
             final text = await selection.getSelectedText();
             _listener?.onTextSelected(text);
           },
+        ),
+      ),
+    );
+  }
+
+  /// Widest a page opens at, in logical pixels, so large windows don't blow
+  /// pages up to an uncomfortable reading size.
+  static const double _maxInitialPageWidth = 1000;
+
+  static const double _thumbThickness = 12;
+
+  static const double _thumbLength = 56;
+
+  /// Fit-to-width (pdfrx's cover zoom for a vertical page stack), capped at
+  /// [_maxInitialPageWidth].
+  @visibleForTesting
+  static double initialZoom({
+    required double pageWidth,
+    required double coverZoom,
+  }) {
+    if (pageWidth <= 0) return coverZoom;
+    final capZoom = _maxInitialPageWidth / pageWidth;
+    return math.min(coverZoom, capZoom);
+  }
+
+  Widget _buildScrollThumb(
+    BuildContext context,
+    Size thumbSize,
+    int? pageNumber,
+    PdfViewerController controller,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return MouseRegion(
+      cursor: SystemMouseCursors.grab,
+      child: Padding(
+        padding: const EdgeInsets.all(2),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+            borderRadius: BorderRadius.circular(thumbSize.shortestSide),
+          ),
         ),
       ),
     );
