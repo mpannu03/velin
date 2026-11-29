@@ -196,7 +196,9 @@ Avoid placing feature-specific code in `shared`.
 * **Files stay short**: at most 300 lines for UI (`widgets/`, `view/`, `layout/`, `shell/`, `navigation/`) and 400 for everything else. Split the file when it grows.
 * **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`.
 
-Existing violations are listed in allow-lists at the top of that test. The lists may only shrink: when you fix an entry, the test fails until you remove it. Never add to them to make a change pass; fix the code instead.
+`test/architecture/theme_tokens_test.dart` also fails on hard-coded styling outside `lib/shared/theme`: colour literals (`Color(0x…)`, `Colors.*` except `transparent`), numbers in `EdgeInsets`, `SizedBox` gaps and `BorderRadius.circular`, `fontSize:` numbers and raw `TextStyle(`. Use `AppSpacing`, `AppRadius`, `AppColors` and the theme instead. Deliberate exceptions (such as the Windows close-button red) are listed with a reason.
+
+Existing violations are listed in allow-lists at the top of those tests. The lists may only shrink: when you fix an entry, the test fails until you remove it. Never add to them to make a change pass; fix the code instead.
 
 ## State Management
 

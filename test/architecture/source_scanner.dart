@@ -9,6 +9,7 @@ class SourceFile {
     required this.lineCount,
     required this.localImports,
     required this.packageImports,
+    required this.source,
   });
 
   /// Path relative to the package root, with `/` separators
@@ -22,6 +23,8 @@ class SourceFile {
 
   /// Imports of other packages (`package:flutter_bloc/flutter_bloc.dart`).
   final List<String> packageImports;
+
+  final String source;
 
   /// Top-level folder under `lib/` (`features`, `core`, ...), or the file
   /// name for files directly in `lib/` (`main.dart`).
@@ -70,6 +73,7 @@ List<SourceFile> scanLib() {
         lineCount: '\n'.allMatches(source).length,
         localImports: localImports,
         packageImports: packageImports,
+        source: source,
       ),
     );
   }

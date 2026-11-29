@@ -28,7 +28,8 @@ dependencies or icon fonts without a reason that's been discussed first.
 ## Code
 
 - Style only through `shared/theme` tokens and shared widgets; no ad-hoc
-  colours or sizes.
+  colours, paddings, gaps, radii or font sizes
+  (`test/architecture/theme_tokens_test.dart` enforces it).
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`.
 - All user-facing text goes in `lib/l10n/app_en.arb`.
 - Expected failures cross layers as `Result` / `AppFailure`, not exceptions.
