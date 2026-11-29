@@ -76,6 +76,15 @@ Run tests:
 flutter test --exclude-tags pdfium
 ```
 
+Check the coverage floor (CI runs this too):
+
+```
+flutter test --exclude-tags pdfium --coverage
+dart tool/check_coverage.dart
+```
+
+It fails when unit-test line coverage drops below `tool/coverage_floor.txt`. When your change raises coverage, raise the floor in the same pull request; never lower it.
+
 Tests tagged `pdfium` load the real native PDF libraries. Run them with `flutter test --tags pdfium test/engine`; CI runs them on Windows, macOS and Linux.
 
 Check for copy-pasted code (needs Node.js; CI runs it too):
