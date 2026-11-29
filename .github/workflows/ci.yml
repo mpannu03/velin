@@ -52,6 +52,11 @@ jobs:
           dart pub global activate bloc_tools 0.1.0-dev.25
           dart pub global run bloc_tools:bloc lint .
 
+      # Fails when duplicated code grows past the threshold in .jscpd.json.
+      # Runs before the tests so it reports in seconds.
+      - name: Copy-paste check
+        run: npx --yes jscpd@5.4.3
+
       # Tests that need the native pdfium binaries run per platform below.
       - name: Test
         run: flutter test --exclude-tags pdfium --coverage
