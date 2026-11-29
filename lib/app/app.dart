@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/app/commands/commands.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/app/navigation/navigation.dart';
 import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/l10n/app_localizations.dart';
-
-import 'theme/app_theme.dart';
+import 'package:velin/shared/effects/effects.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class VelinApp extends StatelessWidget {
   const VelinApp({super.key});

@@ -4,7 +4,6 @@ import 'dart:ui';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
@@ -13,6 +12,7 @@ import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/extract_pdf.dart';
 import 'package:velin/l10n/app_localizations.dart';
+import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 

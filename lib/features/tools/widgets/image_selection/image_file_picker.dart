@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 import '../tool_section_card.dart';
-
 import 'image_file_picker_grid.dart';
 import 'image_file_picker_item.dart';
 import 'image_picker_view_mode.dart';

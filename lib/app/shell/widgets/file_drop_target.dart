@@ -1,8 +1,8 @@
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/app/commands/commands.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// Opens files dropped anywhere on [child], showing a hint while files are
 /// dragged over it.

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
+import 'package:velin/shared/theme/theme.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'widgets/widgets.dart';

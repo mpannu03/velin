@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class CommentPanel extends StatelessWidget {
   const CommentPanel({

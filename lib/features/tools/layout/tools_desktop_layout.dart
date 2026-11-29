@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// Every tool, grouped by category; the search box narrows the list by
 /// name or description.

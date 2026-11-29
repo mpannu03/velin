@@ -1,11 +1,11 @@
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// A grid of the first pages of the PDF at [filePath], so the user can see
 /// what a tool is about to work on.

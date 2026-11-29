@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/home/widgets/home_header.dart';
 import 'package:velin/features/tools/registry/registry.dart';
 import 'package:velin/features/tools/widgets/tool_card.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// The most used tools, one click away from Home, with a link to the rest.
 class HomeQuickTools extends StatelessWidget {

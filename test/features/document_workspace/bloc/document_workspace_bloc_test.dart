@@ -1,13 +1,13 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/shared/effects/effects.dart';
 
 class MockDocumentEngine extends Mock implements DocumentEngine {}
 

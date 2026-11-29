@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/features/home/home.dart';
+import 'package:velin/shared/effects/effects.dart';
 
 class MockRecentDocumentService extends Mock implements RecentDocumentService {}
 

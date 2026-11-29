@@ -1,4 +1,3 @@
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
@@ -11,6 +10,7 @@ import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/shared/effects/effects.dart';
 
 void registerBlocDependencies() {
   getIt.registerFactory<ReaderBloc>(

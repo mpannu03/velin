@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/error/error.dart';
+import 'package:velin/shared/effects/effects.dart';
 
 import '../../helpers/helpers.dart';
 

@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// The user and owner password fields. Both commit on submit and on focus loss.
 class PasswordEditor extends StatelessWidget {

@@ -1,6 +1,5 @@
 import 'package:http/http.dart' as http;
 import 'package:velin/app/commands/commands.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/app/navigation/app_router.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
@@ -10,6 +9,7 @@ import 'package:velin/core/recent/recent.dart';
 import 'package:velin/data/document/document.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/shared/effects/effects.dart';
 import 'package:window_manager/window_manager.dart';
 
 void registerServiceDependencies() {

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// A compact filled search box for filtering a page's content; outlined in
 /// the accent colour while focused.

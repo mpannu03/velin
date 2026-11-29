@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'package:velin/app/navigation/app_navigation.dart';
-import 'package:velin/app/theme/theme.dart';
-import 'package:velin/shared/extensions/i10n_ext.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class MobileNavigation extends StatelessWidget {
   const MobileNavigation({

@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/widgets/file_selection/pdf_pages_preview.dart';
 import 'package:velin/l10n/app_localizations.dart';
-
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class SingleFilePicker extends StatelessWidget {
   const SingleFilePicker({

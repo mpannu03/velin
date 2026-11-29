@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// A flat 32px icon button for toolbars: no fill until hovered, a soft
 /// tonal fill when [isSelected] (for toggles such as panels and tools).

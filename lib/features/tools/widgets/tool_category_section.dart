@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/tools.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// One category of the Tools page as a column: a small heading over a
 /// hairline, then its tools as rows.
