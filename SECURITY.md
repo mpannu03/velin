@@ -17,9 +17,11 @@ Users are encouraged to keep Velin updated to the latest release.
 If you discover a security vulnerability in Velin, please report it
 privately rather than opening a public GitHub issue.
 
-You can report security vulnerabilities by contacting:
-
-**Email:** msppunjab@gmail.com
+Report it through GitHub's private vulnerability reporting: open the
+[Security tab](https://github.com/mpannu03/velin/security) and choose
+**Report a vulnerability**
+([direct link](https://github.com/mpannu03/velin/security/advisories/new)).
+Only the maintainers can see the report.
 
 Please include as much information as possible, including:
 
