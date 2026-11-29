@@ -118,4 +118,69 @@ void main() {
 
     expect(find.byType(DocumentWorkspaceView), findsOneWidget);
   });
+
+  testWidgets('creates its engine once across rebuilds', (tester) async {
+    when(() => bloc.state).thenReturn(
+      const DocumentWorkspaceLoaded(
+        currentPage: 1,
+        pageCount: 10,
+        currentZoom: 1,
+      ),
+    );
+    when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+
+    // A parent rebuild creates a new widget for the same page.
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+
+    verify(() => engineFactory.create(document)).called(1);
+  });
+
+  testWidgets('keeps the same viewer when the document finishes opening', (
+    tester,
+  ) async {
+    _CountingViewer.mounts = 0;
+    when(() => engine.buildViewer(config: any(named: 'config')))
+        .thenReturn(const _CountingViewer());
+    whenListen(
+      bloc,
+      Stream.fromIterable(const [
+        DocumentWorkspaceLoaded(currentPage: 1, pageCount: 10, currentZoom: 1),
+      ]),
+      initialState: const DocumentWorkspaceOpening(initialPageNumber: 1),
+    );
+
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    await tester.pump();
+
+    expect(find.byType(DocumentWorkspaceView), findsOneWidget);
+    expect(find.byType(_CountingViewer), findsOneWidget);
+    expect(_CountingViewer.mounts, 1);
+    verify(() => engine.buildViewer(config: any(named: 'config'))).called(1);
+    // The desktop layout is the one that shows the viewer.
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+}
+
+/// Stands in for the PDF viewer and counts how often it is mounted: a
+/// remount reloads the document and detaches the engine's controller.
+class _CountingViewer extends StatefulWidget {
+  const _CountingViewer();
+
+  static int mounts = 0;
+
+  @override
+  State<_CountingViewer> createState() => _CountingViewerState();
+}
+
+class _CountingViewerState extends State<_CountingViewer> {
+  @override
+  void initState() {
+    super.initState();
+    _CountingViewer.mounts++;
+  }
+
+  @override
+  Widget build(BuildContext context) => const Text('Document Viewer');
 }
