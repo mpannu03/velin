@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/sub_features/sub_features.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class VColorSwatch extends StatelessWidget {
   const VColorSwatch({

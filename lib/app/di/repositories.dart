@@ -1,9 +1,8 @@
+import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/data/document/document.dart';
 import 'package:velin/data/recent/recent.dart';
-
-import 'injection.dart';
 
 void registerRepositoryDependencies() {
   getIt.registerLazySingleton<DocumentRepository>(

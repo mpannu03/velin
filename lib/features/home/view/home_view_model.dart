@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/recent/recent.dart';
-import 'package:velin/features/tools/registry/registry.dart';
+import 'package:velin/features/tools/tools.dart';
 
 /// Signature for loading a cached cover image for a recent document.
 /// Provided by the smart layer so dumb widgets never touch repositories.

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// A titled section of a tool form.
 ///

@@ -1,0 +1,10 @@
+{
+  "$comment": "Copy-paste detector. threshold = max % of duplicated lines; it may only go down. Run: npx --yes jscpd@5.4.3",
+  "path": ["lib"],
+  "format": ["dart"],
+  "ignore": ["**/*.g.dart", "lib/l10n/**"],
+  "minTokens": 50,
+  "threshold": 4.0,
+  "reporters": ["console"],
+  "gitignore": true
+}

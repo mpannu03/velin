@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/app/commands/commands.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/shared/effects/effects.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../../helpers/helpers.dart';

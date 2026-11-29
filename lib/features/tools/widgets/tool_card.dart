@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/tools.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// A tool in its category column: icon, name and a short description.
 /// Hover and keyboard focus fill the row.

@@ -1,9 +1,9 @@
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
 import '../../bloc/bloc.dart';

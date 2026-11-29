@@ -1,19 +1,19 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
 import '../models/models.dart';
 import 'document_workspace_listener.dart';
 
+part 'dictionary_state.dart';
 part 'document_workspace_event.dart';
 part 'document_workspace_state.dart';
 part 'search_state.dart';
-part 'dictionary_state.dart';
 
 class DocumentWorkspaceBloc
     extends Bloc<DocumentWorkspaceEvent, DocumentWorkspaceState> {

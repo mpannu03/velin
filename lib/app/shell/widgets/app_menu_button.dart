@@ -1,8 +1,8 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/app/commands/commands.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// The app logo in the title bar; opens the application menu on Windows and
 /// Linux. (macOS uses the native menu bar instead.)

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/tools/sub_features/sub_features.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// One-tap swatches plus a free-form `#RRGGBB` field.
 class ColorPicker extends StatefulWidget {

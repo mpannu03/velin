@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/features/home/view/home_view_model.dart';
 import 'package:velin/features/home/widgets/recent_helpers.dart';
 import 'package:velin/features/home/widgets/recent_progress_bar.dart';
 import 'package:velin/features/home/widgets/recent_thumbnail.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// One row of page covers for the most recently opened documents; as many
 /// as fit the width ([itemsFor]), up to [maxItems].

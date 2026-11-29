@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// A section heading with the Home actions on the right: open a document
 /// and, optionally, go to the tools.

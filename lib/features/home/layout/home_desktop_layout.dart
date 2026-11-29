@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/home/view/home_view_model.dart';
 import 'package:velin/features/home/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
 /// Home on desktop: covers of the latest documents to jump back in and a

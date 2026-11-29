@@ -1,0 +1,65 @@
+# AGENTS.md
+
+Rules for anyone changing Velin, human or AI agent. [CONTRIBUTING.md](CONTRIBUTING.md)
+has the full setup, architecture and conventions. This file is the short list
+you must not break.
+
+## Project
+
+Velin is an open-source, all-in-one PDF app in Flutter (BLoC, get_it, pdfrx,
+drift). It ships on Windows, macOS and Linux equally; iOS and Android are
+planned. Never treat one desktop platform as "the" platform.
+
+Keep it light: binary size and memory are features. Don't add heavy
+dependencies or icon fonts without a reason that's been discussed first.
+
+## Architecture (enforced by `test/architecture/architecture_test.dart`)
+
+- Layers import downwards only: `app` / `main.dart` → `features` →
+  `shared`, `engine`, `services` → `core`. `data` and `engine` implement
+  `core` contracts. `core` imports nothing else.
+- Dependency wiring lives only in `lib/app/di`.
+- Features use each other only through `lib/features/<name>/<name>.dart`.
+- Feature `widgets/` are dumb: no bloc or `flutter_bloc` imports.
+- At most 300 lines per UI file, 400 for other files.
+- Allow-lists in that test may only shrink. When a check fails, fix the code,
+  never the check.
+
+## Code
+
+- Style only through `shared/theme` tokens and shared widgets; no ad-hoc
+  colours, paddings, gaps, radii or font sizes
+  (`test/architecture/theme_tokens_test.dart` enforces it).
+- Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`.
+- All user-facing text goes in `lib/l10n/app_en.arb`.
+- Expected failures cross layers as `Result` / `AppFailure`, not exceptions.
+- Every source file with logic gets a test next to its mirror path under
+  `test/`, in the same commit.
+- No copy-paste: extract a shared helper. jscpd fails CI when duplication
+  grows.
+
+## Checks before you push
+
+```
+dart format .
+flutter analyze
+dart pub global run bloc_tools:bloc lint .
+npx --yes jscpd@5.4.3
+flutter test --exclude-tags pdfium <touched test files>
+```
+
+`flutter analyze` and the IDE miss the bloc lint rules, so run the bloc CLI.
+While iterating, run only the tests for the files you touched; run the full
+suite (about 10 minutes, memory-hungry) once before opening a PR. CI runs
+everything on every PR.
+
+## Git
+
+- Never commit to `main`; branch and open a pull request. `main` is protected
+  and accepts squash merges only, so the PR title becomes the commit:
+  use conventional commits (`feat(reader): ...`, `fix`, `refactor`, `test`,
+  `docs`, `chore`, `ci`).
+- Small logical commits inside a PR; one cohesive change per PR.
+- Never bypass hooks (`--no-verify`). Enable them once per clone with
+  `git config core.hooksPath .githooks`.
+- Never commit secrets.

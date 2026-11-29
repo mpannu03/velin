@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/features/home/widgets/home_header.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 /// Home before anything was opened: a short invitation with the two ways
 /// in, centred in the page.

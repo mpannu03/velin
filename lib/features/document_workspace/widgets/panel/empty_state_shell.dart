@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class EmptyStateShell extends StatelessWidget {
   const EmptyStateShell({super.key, required this.icon, required this.message});

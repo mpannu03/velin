@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/app/theme/theme.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 
 class ImageEmptyState extends StatelessWidget {
   const ImageEmptyState({super.key, required this.onPickImage});

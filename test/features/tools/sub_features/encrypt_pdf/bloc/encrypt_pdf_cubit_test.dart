@@ -5,7 +5,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pdf_manipulator/pdf_manipulator.dart' hide PdfPermissions;
-import 'package:velin/app/effects/effects.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/result/result.dart';
@@ -13,6 +12,7 @@ import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/encrypt_pdf/encrypt_pdf.dart';
 import 'package:velin/l10n/app_localizations.dart';
+import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
