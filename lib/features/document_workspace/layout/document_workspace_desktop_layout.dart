@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../view/view.dart';
-import '../widgets/widgets.dart';
+import 'package:velin/features/document_workspace/view/view.dart';
+import 'package:velin/features/document_workspace/widgets/widgets.dart';
 
 /// Toolbar on top; the page fills the rest, with the selected panel docked
 /// on the right behind a hairline.

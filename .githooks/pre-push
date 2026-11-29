@@ -1,0 +1,33 @@
+#!/bin/sh
+# Runs before every push. Enable once per clone:
+#
+#   git config core.hooksPath .githooks
+#
+# 1. Refuses pushes to main: main only changes through pull requests.
+# 2. Runs the fast CI checks (format, analyze, bloc lint) so a push doesn't
+#    wait ten minutes for CI to report them. Tests run in CI and before
+#    opening a pull request, not here.
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Refusing to push to main. Push a branch and open a pull request."
+    exit 1
+  fi
+done
+
+echo "pre-push: checking formatting..."
+dart format --output=none --set-exit-if-changed . >/dev/null || {
+  echo "Unformatted files. Run: dart format ."
+  exit 1
+}
+
+echo "pre-push: flutter analyze..."
+flutter analyze --no-pub || exit 1
+
+echo "pre-push: bloc lint..."
+if dart pub global list 2>/dev/null | grep -q '^bloc_tools '; then
+  dart pub global run bloc_tools:bloc lint . </dev/null || exit 1
+else
+  echo "bloc_tools is not activated; skipping (CI still runs it). Activate:"
+  echo "  dart pub global activate bloc_tools 0.1.0-dev.25"
+fi

@@ -12,11 +12,11 @@ import 'package:window_manager/window_manager.dart';
 
 import '../../helpers/helpers.dart';
 
-class MockDocumentService extends Mock implements DocumentService {}
+class MockDocumentService extends Mock implements DocumentService;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
-class MockWindowManager extends Mock implements WindowManager {}
+class MockWindowManager extends Mock implements WindowManager;
 
 void main() {
   setUpAll(() {

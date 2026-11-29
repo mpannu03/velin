@@ -11,7 +11,6 @@ class RotatePdfViewModel {
     required this.outputFileName,
     required this.outputDirectory,
     required this.isSubmitting,
-    this.task,
     required this.canRotate,
     required this.onPickFile,
     required this.onDirectionChanged,
@@ -21,6 +20,7 @@ class RotatePdfViewModel {
     required this.onChooseOutputFolder,
     required this.onRotate,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

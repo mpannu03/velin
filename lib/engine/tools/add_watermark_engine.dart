@@ -11,7 +11,7 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/isolate/run_in_background.dart';
 
-import 'add_watermark_input.dart';
+import 'package:velin/engine/tools/add_watermark_input.dart';
 
 class AddWatermarkEngine {
   AddWatermarkEngine({required this._pdf});
@@ -24,7 +24,7 @@ class AddWatermarkEngine {
   }) async {
     _validate(input);
 
-    return writeAtomically(input.outputFile, (temporary) async {
+    return await writeAtomically(input.outputFile, (temporary) async {
       final source = FileSource(input.file);
       final output = await FileSink.create(temporary);
 

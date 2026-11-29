@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/decrypt_pdf/decrypt_pdf.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockDecryptPdfCubit extends MockCubit<DecryptPdfState>
-    implements DecryptPdfCubit {}
+    implements DecryptPdfCubit;
 
 void main() {
   late MockDecryptPdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<DecryptPdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('DecryptPdfPage', () {
     testWidgets('renders the decrypt PDF view', (tester) async {

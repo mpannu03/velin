@@ -15,13 +15,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockPdfToImageEngine extends Mock implements PdfToImageEngine {}
+class MockPdfToImageEngine extends Mock implements PdfToImageEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -34,7 +34,7 @@ void main() {
     registerFallbackValue(NotificationType.error);
     registerFallbackValue(const UnexpectedFailure());
     registerLocalizedMessageFallback();
-    registerFallbackValue(PdfToImageToolInput(filePath: 'input.pdf'));
+    registerFallbackValue(const PdfToImageToolInput(filePath: 'input.pdf'));
     registerFallbackValue(PdfToImageInput(file: File('input.pdf')));
     registerFallbackValue(File('input.pdf'));
     registerFallbackValue(Directory('input.pdf_images/'));
@@ -451,7 +451,6 @@ void main() {
           dpi: 300,
           quality: 80,
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -537,7 +536,6 @@ void main() {
         const PdfToImageState(
           inputFilePath: '/documents/input.pdf',
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -579,7 +577,6 @@ void main() {
         const PdfToImageState(
           inputFilePath: '/documents/input.pdf',
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {

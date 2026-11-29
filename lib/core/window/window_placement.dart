@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:window_manager/window_manager.dart';
@@ -10,6 +11,7 @@ import 'package:window_manager/window_manager.dart';
 final _log = Logger('velin.window');
 
 /// Where the main window was and whether it was maximized.
+@immutable
 class WindowPlacement {
   const WindowPlacement({required this.bounds, required this.isMaximized});
 
@@ -86,9 +88,9 @@ class WindowPlacementStore {
 
   Future<WindowPlacement?> load() async {
     try {
-      if (!await file.exists()) return null;
+      if (!file.existsSync()) return null;
       return WindowPlacement.fromJson(jsonDecode(await file.readAsString()));
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       // A broken file only costs the saved position.
       _log.warning('Could not read ${file.path}', error, stackTrace);
       return null;
@@ -101,7 +103,7 @@ class WindowPlacementStore {
         file,
         (temp) => temp.writeAsString(jsonEncode(placement.toJson())),
       );
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       _log.warning('Could not save ${file.path}', error, stackTrace);
     }
   }
@@ -147,7 +149,7 @@ class WindowPlacementKeeper with WindowListener {
           _log.info('Saved window position is off-screen; using the default');
         }
       }
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       _log.warning('Could not restore the window position', error, stackTrace);
     }
 
@@ -212,7 +214,7 @@ class WindowPlacementKeeper with WindowListener {
       await _store.save(
         WindowPlacement(bounds: bounds, isMaximized: _isMaximized),
       );
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       _log.warning('Could not save the window position', error, stackTrace);
     }
   }

@@ -27,9 +27,9 @@ void main() {
     group('with a document', () {
       late _FakePreviewRenderer renderer;
 
-      setUp(() {
+      setUp(() async {
         renderer = _FakePreviewRenderer();
-        getIt.unregister<PdfPageRenderer>();
+        await getIt.unregister<PdfPageRenderer>();
         getIt.registerSingleton<PdfPageRenderer>(renderer);
       });
 

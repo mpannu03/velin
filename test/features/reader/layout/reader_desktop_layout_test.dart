@@ -15,11 +15,11 @@ import '../../../helpers/helpers.dart';
 
 class MockDocumentWorkspaceBloc
     extends MockBloc<DocumentWorkspaceEvent, DocumentWorkspaceState>
-    implements DocumentWorkspaceBloc {}
+    implements DocumentWorkspaceBloc;
 
-class MockDocumentEngineFactory extends Mock implements DocumentEngineFactory {}
+class MockDocumentEngineFactory extends Mock implements DocumentEngineFactory;
 
-class MockDocumentEngine extends Mock implements DocumentEngine {}
+class MockDocumentEngine extends Mock implements DocumentEngine;
 
 void main() {
   final getIt = GetIt.instance;
@@ -34,7 +34,7 @@ void main() {
 
     setUpAll(() {
       registerFallbackValue(Document(path: '', type: DocumentType.pdf));
-      registerFallbackValue(DocumentEngineConfig());
+      registerFallbackValue(const DocumentEngineConfig());
     });
 
     setUp(() {
@@ -47,7 +47,7 @@ void main() {
       when(() => engineFactory.create(any())).thenReturn(engine);
 
       when(() => engine.buildViewer(config: any(named: 'config')))
-          .thenReturn(Text('Sample Content'));
+          .thenReturn(const Text('Sample Content'));
 
       getIt.registerLazySingleton<DocumentEngineFactory>(() => engineFactory);
 
@@ -66,9 +66,7 @@ void main() {
       );
     });
 
-    tearDown(() {
-      getIt.reset();
-    });
+    tearDown(getIt.reset);
 
     testWidgets('shows document tabs and selected document workspace', (
       tester,

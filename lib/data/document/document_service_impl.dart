@@ -32,7 +32,7 @@ class DocumentServiceImpl implements DocumentService {
         return Failure(failure);
       case Success(data: null):
         return const Success(null);
-      case Success(data: final String data):
+      case Success(:final String data):
         path = data;
     }
 
@@ -53,7 +53,7 @@ class DocumentServiceImpl implements DocumentService {
       return Failure(UnsupportedFileTypeFailure(path: path));
     }
 
-    if (!await File(path).exists()) {
+    if (!File(path).existsSync()) {
       return Failure(FileNotFoundFailure(path: path));
     }
 
@@ -64,7 +64,7 @@ class DocumentServiceImpl implements DocumentService {
   Future<Result<Document>> openRecent(RecentDocument recentDocument) async {
     final path = recentDocument.path;
 
-    if (!await File(path).exists()) {
+    if (!File(path).existsSync()) {
       return Failure(FileNotFoundFailure(path: path));
     }
 

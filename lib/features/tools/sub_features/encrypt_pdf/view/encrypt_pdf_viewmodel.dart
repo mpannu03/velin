@@ -12,7 +12,6 @@ class EncryptPdfViewModel {
     required this.level,
     required this.permissions,
     required this.isSubmitting,
-    this.task,
     required this.canProtect,
     required this.onPickFile,
     required this.onUserPasswordChanged,
@@ -23,6 +22,7 @@ class EncryptPdfViewModel {
     required this.onChooseOutputFolder,
     required this.onProtect,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

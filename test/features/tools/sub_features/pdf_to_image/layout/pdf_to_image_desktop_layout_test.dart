@@ -229,7 +229,6 @@ void main() {
       final viewModel = createViewModel(
         inputFilePath: '/documents/input.pdf',
         isSubmitting: true,
-        canConvert: false,
       );
 
       await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));

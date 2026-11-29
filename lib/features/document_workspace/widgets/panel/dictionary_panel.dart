@@ -1,13 +1,12 @@
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/document_workspace/bloc/bloc.dart';
+import 'package:velin/features/document_workspace/widgets/panel/empty_state_shell.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
-
-import '../../bloc/bloc.dart';
-import 'empty_state_shell.dart';
 
 class DictionaryPanel extends StatefulWidget {
   const DictionaryPanel({
@@ -44,7 +43,7 @@ class _DictionaryPanelState extends State<DictionaryPanel> {
     final next = widget.dictionaryState.query ?? '';
     if (next != oldWidget.dictionaryState.query &&
         next != _controller.text &&
-        _focusNode.hasFocus == false) {
+        !_focusNode.hasFocus) {
       _controller.text = next;
     }
   }

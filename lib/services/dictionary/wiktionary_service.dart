@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/result/result.dart';
 
-import 'dictionary.dart';
+import 'package:velin/services/dictionary/dictionary.dart';
 
 class WiktionaryService implements DictionaryService {
   WiktionaryService({required this._client});
@@ -45,7 +45,7 @@ class WiktionaryService implements DictionaryService {
             },
           )
           .timeout(_timeout);
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
 
@@ -78,7 +78,7 @@ class WiktionaryService implements DictionaryService {
           stackTrace: stackTrace,
         ),
       );
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
   }
@@ -93,8 +93,8 @@ class WiktionaryService implements DictionaryService {
           }
 
           final maps = items
-              .whereType<Map>()
-              .map((item) => Map<String, dynamic>.from(item))
+              .whereType<Map<dynamic, dynamic>>()
+              .map(Map<String, dynamic>.from)
               .toList(growable: false);
 
           if (maps.isEmpty) {

@@ -56,7 +56,6 @@ void main() {
               password: 'secret',
               outputFileName: 'unlocked.pdf',
               outputDirectory: '/documents',
-              isSubmitting: false,
               canDecrypt: true,
             ),
           ),
@@ -82,7 +81,6 @@ void main() {
         password: 'secret',
         outputFileName: 'unlocked.pdf',
         outputDirectory: '/documents',
-        isSubmitting: false,
         canDecrypt: true,
         onPickFile: () async {
           pickedFile = true;

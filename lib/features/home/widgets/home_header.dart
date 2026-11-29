@@ -69,7 +69,7 @@ class HomeOpenButton extends StatelessWidget {
   }
 }
 
-/// Heading of a Home section, with an optional muted [trailing] count.
+/// Heading of a Home section, with an optional muted `trailing` count.
 class HomeSectionTitle extends StatelessWidget {
   const HomeSectionTitle(this.title, {this.count, super.key});
 

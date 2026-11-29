@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -8,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:screen_retriever/screen_retriever.dart';
+import 'package:velin/app/app.dart';
 import 'package:velin/app/commands/commands.dart';
 import 'package:velin/app/di/configure_dependencies.dart';
 import 'package:velin/core/app_info/app_info.dart';
@@ -18,8 +20,6 @@ import 'package:velin/core/logging/logging.dart';
 import 'package:velin/core/platform/open_files_channel.dart';
 import 'package:velin/core/window/window_placement.dart';
 import 'package:window_manager/window_manager.dart';
-
-import 'app/app.dart';
 
 final _log = Logger('velin.main');
 
@@ -60,7 +60,7 @@ void main(List<String> arguments) async {
     });
   }
 
-  pdfrxFlutterInitialize();
+  unawaited(pdfrxFlutterInitialize());
 
   configureDependencies(logging: logging, appInfo: appInfo);
 
@@ -69,8 +69,8 @@ void main(List<String> arguments) async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     final handler = getIt<AppCommandHandler>();
 
-    handler.openPaths(filePathsFromArguments(arguments));
-    OpenFilesChannel().listen(handler.openPaths);
+    unawaited(handler.openPaths(filePathsFromArguments(arguments)));
+    unawaited(OpenFilesChannel().listen(handler.openPaths));
   });
 }
 
@@ -87,7 +87,7 @@ Future<WindowPlacementKeeper?> _createPlacementKeeper() async {
               (display.visibleSize ?? display.size),
       ],
     );
-  } catch (error, stackTrace) {
+  } on Object catch (error, stackTrace) {
     // Remembering the window position is a nicety; never block startup.
     _log.warning('Window placement disabled', error, stackTrace);
     return null;

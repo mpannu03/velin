@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
-import 'result_dialog.dart';
+import 'package:velin/shared/widgets/dialogs/result_dialog.dart';
 
 Future<String?> showPasswordDialog({required BuildContext context}) {
   return showResultDialog<String?>(

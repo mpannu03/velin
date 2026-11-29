@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/widgets/file_selection/selected_file_item.dart';
+import 'package:velin/features/tools/widgets/tool_section_card.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import '../tool_section_card.dart';
-import 'selected_file_item.dart';
 
 class MultiFilePicker extends StatelessWidget {
   const MultiFilePicker({

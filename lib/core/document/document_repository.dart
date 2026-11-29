@@ -1,6 +1,5 @@
+import 'package:velin/core/document/document.dart';
 import 'package:velin/core/result/result.dart';
-
-import 'document.dart';
 
 abstract interface class DocumentRepository {
   /// Opens the document at [path], or returns the already open document for

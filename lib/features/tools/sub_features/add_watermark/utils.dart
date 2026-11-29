@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'bloc/add_watermark_input.dart';
+import 'package:velin/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart';
 
 /// Parses `#RRGGBB`, falling back to the theme surface when the value is not
 /// a color the engine would accept.

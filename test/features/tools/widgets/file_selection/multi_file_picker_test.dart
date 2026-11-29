@@ -30,10 +30,7 @@ void main() {
 
     group('empty state', () {
       testWidgets('shows empty state when there are no files', (tester) async {
-        await pumpApp(
-          tester,
-          buildPicker(emptyStateDescription: 'Add PDF files to begin.'),
-        );
+        await pumpApp(tester, buildPicker());
 
         expect(find.text('No files added'), findsOneWidget);
         expect(find.text('Add PDF files to begin.'), findsOneWidget);

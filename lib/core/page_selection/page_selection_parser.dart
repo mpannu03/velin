@@ -1,4 +1,4 @@
-import 'page_selection.dart';
+import 'package:velin/core/page_selection/page_selection.dart';
 
 class PageSelectionParser {
   const PageSelectionParser();

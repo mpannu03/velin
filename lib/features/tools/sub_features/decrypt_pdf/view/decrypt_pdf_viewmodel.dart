@@ -8,7 +8,6 @@ class DecryptPdfViewModel {
     required this.outputDirectory,
     required this.password,
     required this.isSubmitting,
-    this.task,
     required this.canDecrypt,
     required this.onPickFile,
     required this.onPasswordChanged,
@@ -16,6 +15,7 @@ class DecryptPdfViewModel {
     required this.onChooseOutputFolder,
     required this.onUnlock,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

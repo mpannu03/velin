@@ -17,7 +17,7 @@ void main() {
       expect(const MergePdfState().hasInputFiles, isFalse);
 
       expect(
-        MergePdfState(
+        const MergePdfState(
           inputs: [MergePdfToolInput(filePath: '/documents/first.pdf')],
         ).hasInputFiles,
         isTrue,
@@ -70,7 +70,7 @@ void main() {
       });
 
       test('is true when file name contains a non-whitespace value', () {
-        const state = MergePdfState(outputFileName: 'merged.pdf');
+        const state = MergePdfState();
 
         expect(state.hasValidOutputFileName, isTrue);
       });
@@ -115,7 +115,6 @@ void main() {
         const state = MergePdfState(
           inputs: [MergePdfToolInput(filePath: '/documents/first.pdf')],
           outputDirectory: '/documents',
-          outputFileName: 'merged.pdf',
         );
 
         expect(state.canMerge, isTrue);
@@ -140,8 +139,8 @@ void main() {
         const state = MergePdfState();
 
         final inputs = [
-          MergePdfToolInput(filePath: '/documents/first.pdf'),
-          MergePdfToolInput(filePath: '/documents/second.pdf'),
+          const MergePdfToolInput(filePath: '/documents/first.pdf'),
+          const MergePdfToolInput(filePath: '/documents/second.pdf'),
         ];
 
         final result = state.copyWith(
@@ -176,7 +175,9 @@ void main() {
       test('updates inputs', () {
         const state = MergePdfState();
 
-        final inputs = [MergePdfToolInput(filePath: '/documents/first.pdf')];
+        final inputs = [
+          const MergePdfToolInput(filePath: '/documents/first.pdf'),
+        ];
 
         final result = state.copyWith(inputs: inputs);
 

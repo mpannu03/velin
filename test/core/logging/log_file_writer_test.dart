@@ -47,13 +47,10 @@ void main() {
   });
 
   test('rotates when the size limit is exceeded and keeps maxFiles', () {
-    final writer = LogFileWriter(directory: tempDir, maxBytes: 10, maxFiles: 3)
-      ..open();
+    final writer = LogFileWriter(directory: tempDir, maxBytes: 10)..open();
 
     // Each line is 9 bytes including the newline, so every write rotates.
-    for (final line in ['line-aaa', 'line-bbb', 'line-ccc', 'line-ddd']) {
-      writer.write(line);
-    }
+    ['line-aaa', 'line-bbb', 'line-ccc', 'line-ddd'].forEach(writer.write);
     writer.close();
 
     expect(logFile('velin.log').readAsLinesSync(), ['line-ddd']);

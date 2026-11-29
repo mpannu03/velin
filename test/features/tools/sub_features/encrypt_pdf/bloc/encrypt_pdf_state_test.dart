@@ -270,7 +270,6 @@ void main() {
             ownerPassword: 'new-owner',
             level: EncryptPdfEncryptionLevel.rc4,
             permissions: EncryptPdfPermissionPreset.none,
-            isSubmitting: false,
           ),
         );
       });

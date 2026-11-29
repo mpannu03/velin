@@ -10,7 +10,7 @@ import 'package:velin/core/page_selection/page_selection_error.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/isolate/run_in_background.dart';
 
-import 'pdf_to_image_input.dart';
+import 'package:velin/engine/tools/pdf_to_image_input.dart';
 
 class PdfToImageEngine {
   const PdfToImageEngine();

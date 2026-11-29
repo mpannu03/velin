@@ -18,13 +18,13 @@ import 'package:velin/shared/utils/utils.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockMergePdfEngine extends Mock implements MergePdfEngine {}
+class MockMergePdfEngine extends Mock implements MergePdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -37,7 +37,7 @@ void main() {
     registerFallbackValue(NotificationType.error);
     registerFallbackValue(const UnexpectedFailure());
     registerLocalizedMessageFallback();
-    registerFallbackValue(MergePdfToolInput(filePath: '/test.pdf'));
+    registerFallbackValue(const MergePdfToolInput(filePath: '/test.pdf'));
     registerFallbackValue(File('/output/result.pdf'));
   });
 
@@ -69,7 +69,6 @@ void main() {
     const readyState = MergePdfState(
       inputs: [MergePdfToolInput(filePath: '/docs/one.pdf')],
       outputDirectory: '/output',
-      outputFileName: 'merged.pdf',
     );
 
     blocTest<MergePdfCubit, MergePdfState>(
@@ -154,7 +153,6 @@ void main() {
     MergePdfState stateWritingTo(File output) => MergePdfState(
       inputs: const [MergePdfToolInput(filePath: '/docs/one.pdf')],
       outputDirectory: output.parent.path,
-      outputFileName: 'merged.pdf',
     );
 
     blocTest<MergePdfCubit, MergePdfState>(
@@ -173,7 +171,7 @@ void main() {
       },
       seed: () => stateWritingTo(existing),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(
@@ -304,7 +302,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFiles(),
-      expect: () => [],
+      expect: () => const <Object>[],
     );
 
     blocTest<MergePdfCubit, MergePdfState>(
@@ -316,7 +314,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFiles(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -336,7 +334,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFiles(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -354,7 +352,7 @@ void main() {
   group('removeFile', () {
     blocTest<MergePdfCubit, MergePdfState>(
       'removes file at index',
-      build: () => buildCubit(),
+      build: buildCubit,
       seed: () => const MergePdfState(
         inputs: [
           MergePdfToolInput(filePath: '/documents/one.pdf'),
@@ -377,7 +375,7 @@ void main() {
   group('reorderFiles', () {
     blocTest<MergePdfCubit, MergePdfState>(
       'moves file to the new index',
-      build: () => buildCubit(),
+      build: buildCubit,
       seed: () => const MergePdfState(
         inputs: [
           MergePdfToolInput(filePath: '/documents/one.pdf'),
@@ -401,7 +399,7 @@ void main() {
   group('updatePageSelection', () {
     blocTest<MergePdfCubit, MergePdfState>(
       'updates page selection for the requested file',
-      build: () => buildCubit(),
+      build: buildCubit,
       seed: () => const MergePdfState(
         inputs: [
           MergePdfToolInput(filePath: '/documents/one.pdf'),
@@ -424,7 +422,7 @@ void main() {
 
     blocTest<MergePdfCubit, MergePdfState>(
       'can replace an existing page selection',
-      build: () => buildCubit(),
+      build: buildCubit,
       seed: () => const MergePdfState(
         inputs: [
           MergePdfToolInput(
@@ -450,14 +448,14 @@ void main() {
   group('updateOutputFileName', () {
     blocTest<MergePdfCubit, MergePdfState>(
       'normalizes output file name',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.updateOutputFileName('merged'),
-      expect: () => [const MergePdfState(outputFileName: 'merged.pdf')],
+      expect: () => [const MergePdfState()],
     );
 
     blocTest<MergePdfCubit, MergePdfState>(
       'preserves an existing pdf extension',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.updateOutputFileName('final.pdf'),
       expect: () => [const MergePdfState(outputFileName: 'final.pdf')],
     );
@@ -485,7 +483,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -505,7 +503,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -525,7 +523,7 @@ void main() {
       'warns when no input files are selected',
       build: buildCubit,
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -554,7 +552,7 @@ void main() {
         inputs: [MergePdfToolInput(filePath: '/documents/one.pdf')],
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -577,7 +575,7 @@ void main() {
         outputFileName: '',
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -601,7 +599,7 @@ void main() {
         outputDirectory: '/output',
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -675,7 +673,6 @@ void main() {
           ],
           outputDirectory: '/output',
           outputFileName: 'result.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -753,7 +750,6 @@ void main() {
         const MergePdfState(
           inputs: [MergePdfToolInput(filePath: '/documents/one.pdf')],
           outputDirectory: '/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -796,7 +792,6 @@ void main() {
         const MergePdfState(
           inputs: [MergePdfToolInput(filePath: '/documents/one.pdf')],
           outputDirectory: '/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -821,7 +816,7 @@ void main() {
         isSubmitting: true,
       ),
       act: (cubit) => cubit.merge(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(

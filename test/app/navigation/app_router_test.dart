@@ -8,10 +8,10 @@ import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
-class MockHomeBloc extends MockBloc<HomeEvent, HomeState> implements HomeBloc {}
+class MockHomeBloc extends MockBloc<HomeEvent, HomeState> implements HomeBloc;
 
 class MockReaderBloc extends MockBloc<ReaderEvent, ReaderState>
-    implements ReaderBloc {}
+    implements ReaderBloc;
 
 void main() {
   late MockReaderBloc readerBloc;
@@ -21,14 +21,14 @@ void main() {
     readerBloc = MockReaderBloc();
     homeBloc = MockHomeBloc();
     when(() => readerBloc.state).thenReturn(ReaderLoaded.empty());
-    when(() => homeBloc.state).thenReturn(HomeState());
+    when(() => homeBloc.state).thenReturn(const HomeState());
     // when(() => readerBloc.stream).thenAnswer((_) => const Stream.empty());
     // when(() => readerBloc.close()).thenAnswer((_) async {});
     getIt.registerSingleton<ReaderBloc>(readerBloc);
     getIt.registerSingleton<HomeBloc>(homeBloc);
   });
 
-  tearDown(() async => getIt.reset());
+  tearDown(getIt.reset);
 
   group('AppRouter', () {
     testWidgets('opens Home at the initial location', (tester) async {
@@ -36,7 +36,7 @@ void main() {
         MaterialApp.router(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: Locale('en'),
+          locale: const Locale('en'),
           routerConfig: AppRouter.router,
         ),
       );
@@ -51,7 +51,7 @@ void main() {
         MaterialApp.router(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: Locale('en'),
+          locale: const Locale('en'),
           routerConfig: AppRouter.router,
         ),
       );

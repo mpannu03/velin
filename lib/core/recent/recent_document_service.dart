@@ -4,12 +4,11 @@ import 'dart:io';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 import 'package:velin/core/document/document.dart';
+import 'package:velin/core/recent/recent_document.dart';
+import 'package:velin/core/recent/recent_document_repository.dart';
+import 'package:velin/core/recent/thumbnail_repository.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/engine/rendering/rendering.dart';
-
-import 'recent_document.dart';
-import 'recent_document_repository.dart';
-import 'thumbnail_repository.dart';
 
 final _log = Logger('velin.recent');
 
@@ -150,7 +149,7 @@ class RecentDocumentService {
     final cached = await _thumbnailRepository.get(path);
     if (cached case Success(data: final File _)) return cached;
 
-    return Result.guard(() async {
+    return await Result.guard(() async {
       final temporaryDirectory = await Directory.systemTemp.createTemp(
         'velin-thumbnail-',
       );
@@ -175,7 +174,7 @@ class RecentDocumentService {
           Failure(:final failure) => throw failure,
         };
       } finally {
-        if (await temporaryDirectory.exists()) {
+        if (temporaryDirectory.existsSync()) {
           await temporaryDirectory.delete(recursive: true);
         }
       }

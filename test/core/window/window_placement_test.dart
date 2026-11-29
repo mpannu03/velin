@@ -8,7 +8,7 @@ import 'package:path/path.dart' as p;
 import 'package:velin/core/window/window_placement.dart';
 import 'package:window_manager/window_manager.dart';
 
-class MockWindowManager extends Mock implements WindowManager {}
+class MockWindowManager extends Mock implements WindowManager;
 
 void main() {
   setUpAll(() {

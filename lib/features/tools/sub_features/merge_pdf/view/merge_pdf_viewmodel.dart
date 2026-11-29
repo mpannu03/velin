@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 
-import '../merge_pdf.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/merge_pdf.dart';
 
 class MergePdfViewModel {
   const MergePdfViewModel({
@@ -16,9 +16,9 @@ class MergePdfViewModel {
     required this.onChooseOutputFolder,
     required this.onMerge,
     required this.isSubmitting,
-    this.task,
     required this.hasInputFiles,
     required this.canMerge,
+    this.task,
   });
 
   final List<MergePdfToolInput> inputs;

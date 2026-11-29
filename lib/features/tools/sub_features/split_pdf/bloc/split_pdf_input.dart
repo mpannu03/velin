@@ -6,6 +6,7 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Split PDF tool.
+@immutable
 class SplitPdfToolInput {
   const SplitPdfToolInput({
     required this.filePath,
@@ -55,7 +56,8 @@ extension SplitPdfMapper on SplitPdfToolInput {
           file: File(filePath),
           mode: mode,
           selections: [
-            for (final value in selections) PageSelectionParser().parse(value),
+            for (final value in selections)
+              const PageSelectionParser().parse(value),
           ],
         );
 

@@ -1,8 +1,9 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
-import 'decrypt_pdf_input.dart';
+import 'package:flutter/foundation.dart';
+import 'package:velin/features/tools/sub_features/decrypt_pdf/bloc/decrypt_pdf_input.dart';
 
+@immutable
 class DecryptPdfState {
   const DecryptPdfState({
     this.inputFilePath,

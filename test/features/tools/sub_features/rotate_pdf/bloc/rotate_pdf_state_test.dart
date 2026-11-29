@@ -67,7 +67,7 @@ void main() {
     });
 
     test('allows all pages without a selection', () {
-      const state = RotatePdfState(scope: RotatePdfPageScope.allPages);
+      const state = RotatePdfState();
 
       expect(state.hasValidScopeConfig, isTrue);
     });
@@ -162,12 +162,8 @@ void main() {
     test('copyWith updates all supplied values', () {
       const state = RotatePdfState(
         inputFilePath: '/documents/sample.pdf',
-        direction: RotatePdfDirection.clockwise90,
-        scope: RotatePdfPageScope.allPages,
-        selection: '',
         outputDirectory: '/documents/output',
         outputFileName: 'rotated.pdf',
-        isSubmitting: false,
       );
 
       final updated = state.copyWith(
@@ -234,7 +230,6 @@ void main() {
         selection: '1,3,5',
         outputDirectory: '/documents/output',
         outputFileName: 'rotated.pdf',
-        isSubmitting: false,
       );
 
       const second = RotatePdfState(
@@ -244,7 +239,6 @@ void main() {
         selection: '1,3,5',
         outputDirectory: '/documents/output',
         outputFileName: 'rotated.pdf',
-        isSubmitting: false,
       );
 
       expect(first, second);

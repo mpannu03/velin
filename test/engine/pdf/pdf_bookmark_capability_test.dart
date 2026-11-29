@@ -4,9 +4,9 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/engine/engine.dart';
 
-class MockPdfViewerController extends Mock implements PdfViewerController {}
+class MockPdfViewerController extends Mock implements PdfViewerController;
 
-class MockPdfDocument extends Mock implements PdfDocument {}
+class MockPdfDocument extends Mock implements PdfDocument;
 
 void main() {
   late MockPdfViewerController controller;
@@ -27,7 +27,7 @@ void main() {
   test('loads bookmarks from the PDF outline', () async {
     when(() => document.loadOutline()).thenAnswer(
       (_) async => [
-        PdfOutlineNode(title: 'Chapter 1', dest: null, children: const []),
+        const PdfOutlineNode(title: 'Chapter 1', dest: null, children: []),
       ],
     );
 
@@ -42,12 +42,12 @@ void main() {
   test('converts nested bookmarks with hierarchical ids', () async {
     when(() => document.loadOutline()).thenAnswer(
       (_) async => [
-        PdfOutlineNode(
+        const PdfOutlineNode(
           title: 'Chapter 1',
           dest: null,
           children: [
-            PdfOutlineNode(title: 'Section 1', dest: null, children: const []),
-            PdfOutlineNode(title: 'Section 2', dest: null, children: const []),
+            PdfOutlineNode(title: 'Section 1', dest: null, children: []),
+            PdfOutlineNode(title: 'Section 2', dest: null, children: []),
           ],
         ),
       ],
@@ -67,7 +67,7 @@ void main() {
   test('caches bookmarks after the first load', () async {
     when(() => document.loadOutline()).thenAnswer(
       (_) async => [
-        PdfOutlineNode(title: 'Chapter 1', dest: null, children: const []),
+        const PdfOutlineNode(title: 'Chapter 1', dest: null, children: []),
       ],
     );
 
@@ -80,12 +80,7 @@ void main() {
   });
 
   test('goes to the bookmark page', () {
-    final bookmark = Bookmark(
-      id: '0',
-      title: 'Chapter 1',
-      page: 5,
-      children: const [],
-    );
+    final bookmark = Bookmark(id: '0', title: 'Chapter 1', page: 5);
 
     capability.goto(bookmark);
 

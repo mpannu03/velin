@@ -1,10 +1,31 @@
 #!/bin/sh
-# Refuses a commit whose staged Dart files are not formatted, the same check
-# CI runs. Enable once per clone:
+# Runs before every commit. Enable once per clone:
 #
 #   git config core.hooksPath .githooks
 #
-# Fix with `dart format .` (or the files listed), then stage and commit again.
+# 1. Refuses commits on main: main only changes through pull requests.
+# 2. Scans the staged changes for secrets (gitleaks, if installed; CI scans
+#    the whole history either way).
+# 3. Refuses staged Dart files that are not formatted, the same check CI runs.
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ "$branch" = "main" ]; then
+  echo "Refusing to commit on main. Create a branch first:"
+  echo "  git switch -c <type>/<short-name>"
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks git --pre-commit --staged --redact --no-banner; then
+    echo
+    echo "gitleaks found a possible secret in the staged changes."
+    echo "Remove it (and rotate it if it is real), then commit again."
+    exit 1
+  fi
+else
+  echo "Note: gitleaks is not installed, so staged changes were not scanned"
+  echo "for secrets here (CI still scans). Install: https://github.com/gitleaks/gitleaks#installing"
+fi
 
 files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.dart')
 [ -z "$files" ] && exit 0

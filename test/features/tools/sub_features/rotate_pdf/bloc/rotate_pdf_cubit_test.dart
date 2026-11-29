@@ -15,13 +15,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockRotatePdfEngine extends Mock implements RotatePdfEngine {}
+class MockRotatePdfEngine extends Mock implements RotatePdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -36,7 +36,7 @@ void main() {
     registerLocalizedMessageFallback();
     registerFallbackValue(File('input.pdf'));
     registerFallbackValue(
-      RotatePdfToolInput(
+      const RotatePdfToolInput(
         filePath: '',
         direction: RotatePdfDirection.clockwise90,
       ),
@@ -445,7 +445,6 @@ void main() {
           direction: RotatePdfDirection.upsideDown,
           outputDirectory: '/documents/output',
           outputFileName: 'rotated.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -524,7 +523,6 @@ void main() {
           selection: '1-5,8',
           outputDirectory: '/documents/output',
           outputFileName: 'rotated.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -630,7 +628,6 @@ void main() {
           inputFilePath: '/documents/sample.pdf',
           outputDirectory: '/documents/output',
           outputFileName: 'rotated.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -676,7 +673,6 @@ void main() {
           inputFilePath: '/documents/sample.pdf',
           outputDirectory: '/documents/output',
           outputFileName: 'rotated.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {

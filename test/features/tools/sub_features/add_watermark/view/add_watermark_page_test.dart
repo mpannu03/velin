@@ -9,7 +9,7 @@ import 'package:velin/features/tools/tools.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockAddWatermarkCubit extends MockCubit<AddWatermarkState>
-    implements AddWatermarkCubit {}
+    implements AddWatermarkCubit;
 
 void main() {
   late MockAddWatermarkCubit cubit;
@@ -97,7 +97,6 @@ void main() {
       outputFileName: 'result.pdf',
       outputDirectory: '/documents/output',
       type: WatermarkType.image,
-      text: 'Confidential',
       imageFilePath: '/documents/logo.png',
       fontName: 'Helvetica',
       fontSize: 36,

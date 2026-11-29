@@ -1,9 +1,10 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Compress PDF tool.
+@immutable
 class CompressPdfToolInput {
   const CompressPdfToolInput({
     required this.filePath,

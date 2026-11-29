@@ -13,7 +13,6 @@ class ImageToPdfViewModel {
     required this.outputFileName,
     required this.outputDirectory,
     required this.isSubmitting,
-    this.task,
     required this.canConvert,
     required this.onAddImages,
     required this.onRemoveImage,
@@ -26,6 +25,7 @@ class ImageToPdfViewModel {
     required this.onChooseOutputFolder,
     required this.onConvert,
     required this.onBack,
+    this.task,
   });
 
   final List<ImageToPdfToolInput> inputs;

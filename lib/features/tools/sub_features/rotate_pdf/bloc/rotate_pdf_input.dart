@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -10,7 +11,7 @@ enum RotatePdfDirection {
   upsideDown(degrees: 180),
   counterClockwise90(degrees: 270);
 
-  const RotatePdfDirection({required this.degrees});
+  RotatePdfDirection({required this.degrees});
 
   /// Clockwise angle in degrees, as expected by [RotatePdfEngine].
   final int degrees;
@@ -25,6 +26,7 @@ enum RotatePdfPageScope {
 }
 
 /// User-facing model for the Rotate PDF tool.
+@immutable
 class RotatePdfToolInput {
   const RotatePdfToolInput({
     required this.filePath,
@@ -54,7 +56,7 @@ class RotatePdfToolInput {
       throw const EmptyPageSelectionError();
     }
 
-    return PageSelectionParser().parse(selection);
+    return const PageSelectionParser().parse(selection);
   }
 
   RotatePdfToolInput copyWith({

@@ -15,8 +15,7 @@ final class ReaderLoading extends ReaderState {
 final class ReaderLoaded extends ReaderState {
   const ReaderLoaded({required this.documents, this.selectedDocument});
 
-  factory ReaderLoaded.empty() =>
-      ReaderLoaded(documents: [], selectedDocument: null);
+  factory ReaderLoaded.empty() => const ReaderLoaded(documents: []);
 
   final List<Document> documents;
   final Document? selectedDocument;

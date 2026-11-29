@@ -34,11 +34,16 @@ Install dependencies:
 flutter pub get
 ```
 
-Turn on the repository's git hooks (once per clone). The pre-commit hook refuses commits with unformatted Dart files, the same check CI runs:
+Turn on the repository's git hooks (once per clone):
 
 ```
 git config core.hooksPath .githooks
 ```
+
+* **pre-commit** refuses commits on `main`, scans the staged changes for secrets with [gitleaks](https://github.com/gitleaks/gitleaks#installing) (install it; without it the hook only warns) and refuses unformatted Dart files.
+* **pre-push** refuses pushes to `main` and runs the fast checks: format, `flutter analyze` and bloc lint.
+
+Never skip them with `--no-verify`; fix what they report.
 
 Run the application:
 
@@ -55,6 +60,8 @@ Run static analysis:
 ```
 flutter analyze
 ```
+
+The rules are [very_good_analysis](https://pub.dev/packages/very_good_analysis) plus the analyzer's strict modes (`strict-casts`, `strict-inference`, `strict-raw-types`), so implicit `dynamic` doesn't compile cleanly. The few rules turned off in `analysis_options.yaml` say why. Fix findings instead of adding `// ignore:`; when an ignore is truly needed, put the reason in a comment above it.
 
 The bloc lint rules (`bloc_lint` in `analysis_options.yaml`) are not run by `flutter analyze` or the IDE; run them with the bloc CLI:
 

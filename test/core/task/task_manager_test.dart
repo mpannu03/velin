@@ -22,10 +22,12 @@ void main() {
 
     final subscription = taskManager.tasks.listen(states.add);
 
-    taskManager.submit(
-      id: 'task-1',
-      title: 'Merge PDF',
-      operation: (_) async {},
+    unawaited(
+      taskManager.submit(
+        id: 'task-1',
+        title: 'Merge PDF',
+        operation: (_) async {},
+      ),
     );
 
     await _waitUntil(
@@ -137,23 +139,27 @@ void main() {
 
     final firstCompleter = Completer<void>();
 
-    taskManager.submit(
-      id: 'task-1',
-      title: 'Task 1',
-      operation: (_) async {
-        events.add('task-1-started');
-        await firstCompleter.future;
-        events.add('task-1-finished');
-      },
+    unawaited(
+      taskManager.submit(
+        id: 'task-1',
+        title: 'Task 1',
+        operation: (_) async {
+          events.add('task-1-started');
+          await firstCompleter.future;
+          events.add('task-1-finished');
+        },
+      ),
     );
 
-    taskManager.submit(
-      id: 'task-2',
-      title: 'Task 2',
-      operation: (_) async {
-        events.add('task-2-started');
-        events.add('task-2-finished');
-      },
+    unawaited(
+      taskManager.submit(
+        id: 'task-2',
+        title: 'Task 2',
+        operation: (_) async {
+          events.add('task-2-started');
+          events.add('task-2-finished');
+        },
+      ),
     );
 
     await _waitUntil(() => events.contains('task-1-started'));
@@ -217,10 +223,12 @@ void main() {
       states.add(tasks.single.status);
     });
 
-    taskManager.submit(
-      id: 'task-1',
-      title: 'Merge PDF',
-      operation: (_) async {},
+    unawaited(
+      taskManager.submit(
+        id: 'task-1',
+        title: 'Merge PDF',
+        operation: (_) async {},
+      ),
     );
 
     await _waitUntil(() => states.contains(TaskStatus.completed));

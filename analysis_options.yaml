@@ -1,8 +1,12 @@
 include:
-  - package:flutter_lints/flutter.yaml
+  - package:very_good_analysis/analysis_options.yaml
   - package:bloc_lint/recommended.yaml
 
 analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
   exclude:
     - build/**
     # Written by flutter gen-l10n, which still references the localization
@@ -17,6 +21,17 @@ analyzer:
 
 linter:
   rules:
+    # very_good_analysis targets published packages; an app doesn't document
+    # every public member. Document non-obvious code instead.
+    public_member_api_docs: false
+    # Wants Dart 3.14's `const new(...)` constructor syntax. Flutter's docs,
+    # templates and most contributors still use `const ClassName(...)`;
+    # revisit when Flutter adopts the new form.
+    unnecessary_type_name_in_constructor: false
+    # Pure style: forces `a..x()..y()` even across unrelated steps (DI
+    # registrations, assign-then-configure), which reads worse than plain
+    # statements.
+    cascade_invocations: false
     # avoid_print: false
     # prefer_single_quotes: true
     directives_ordering: true

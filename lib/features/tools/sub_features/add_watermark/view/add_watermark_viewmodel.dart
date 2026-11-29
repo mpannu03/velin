@@ -24,7 +24,6 @@ class AddWatermarkViewModel {
     required this.scope,
     required this.selection,
     required this.isSubmitting,
-    this.task,
     required this.canApplyWatermark,
     required this.onPickFile,
     required this.onPickWatermarkImage,
@@ -47,6 +46,7 @@ class AddWatermarkViewModel {
     required this.onChooseOutputFolder,
     required this.onApplyWatermark,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

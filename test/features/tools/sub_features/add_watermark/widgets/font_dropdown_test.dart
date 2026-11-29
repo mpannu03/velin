@@ -24,7 +24,8 @@ void main() {
 
         expect(
           find.text(label),
-          findsWidgets, // at least one — the menu item, possibly also the closed button
+          // At least one: the menu item, possibly also the closed button.
+          findsWidgets,
           reason: 'Expected dropdown to contain "$label".',
         );
       }

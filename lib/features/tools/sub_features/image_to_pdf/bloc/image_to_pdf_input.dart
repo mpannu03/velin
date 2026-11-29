@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for a single image added to the Image to PDF tool.
+@immutable
 class ImageToPdfToolInput {
   const ImageToPdfToolInput({required this.filePath});
 

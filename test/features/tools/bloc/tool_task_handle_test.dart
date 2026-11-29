@@ -7,7 +7,7 @@ void main() {
   setUp(() => handle = ToolTaskHandle());
 
   test('starts idle and cannot be cancelled', () {
-    var cancelled = false;
+    const cancelled = false;
 
     expect(handle.status.value, ToolTaskStatus.idle);
 

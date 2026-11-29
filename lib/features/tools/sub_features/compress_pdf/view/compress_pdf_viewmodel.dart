@@ -8,7 +8,6 @@ class CompressPdfViewModel {
     required this.outputDirectory,
     required this.quality,
     required this.isSubmitting,
-    this.task,
     required this.canCompress,
     required this.onPickFile,
     required this.onQualityChanged,
@@ -16,6 +15,7 @@ class CompressPdfViewModel {
     required this.onChooseOutputFolder,
     required this.onCompress,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

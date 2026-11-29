@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'app_colors.dart';
-import 'app_radius.dart';
-import 'app_spacing.dart';
+import 'package:velin/shared/theme/app_colors.dart';
+import 'package:velin/shared/theme/app_radius.dart';
+import 'package:velin/shared/theme/app_spacing.dart';
 
 /// Velin's Material theme.
 ///

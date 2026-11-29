@@ -1,11 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/app/commands/app_command.dart';
+import 'package:velin/app/commands/app_command_handler.dart';
 import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/shared/extensions/extensions.dart';
-
-import 'app_command.dart';
-import 'app_command_handler.dart';
 
 /// Binds every [AppCommand] to its keyboard shortcut and handler for the
 /// whole app. Menus trigger commands with
@@ -35,7 +36,7 @@ class AppCommandScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget result = Actions(
+    final Widget result = Actions(
       actions: {
         AppCommandIntent: CallbackAction<AppCommandIntent>(
           onInvoke: (intent) {
@@ -45,7 +46,7 @@ class AppCommandScope extends StatelessWidget {
         ),
         OpenFilesIntent: CallbackAction<OpenFilesIntent>(
           onInvoke: (intent) {
-            handler.openPaths(intent.paths);
+            unawaited(handler.openPaths(intent.paths));
             return null;
           },
         ),
@@ -69,15 +70,15 @@ class AppCommandScope extends StatelessWidget {
   void _run(AppCommand command) {
     switch (command) {
       case AppCommand.openDocument:
-        handler.openDocument();
+        unawaited(handler.openDocument());
       case AppCommand.toggleFullScreen:
-        handler.toggleFullScreen();
+        unawaited(handler.toggleFullScreen());
       case AppCommand.openLogsFolder:
-        handler.openLogsFolder();
+        unawaited(handler.openLogsFolder());
       case AppCommand.about:
         _showAbout();
       case AppCommand.quit:
-        handler.quit();
+        unawaited(handler.quit());
     }
   }
 

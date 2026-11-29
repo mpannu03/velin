@@ -5,7 +5,7 @@ import 'package:pdf_manipulator/pdf_manipulator.dart' as manipulator;
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/task/task_context.dart';
 
-import 'encrypt_pdf_input.dart';
+import 'package:velin/engine/tools/encrypt_pdf_input.dart';
 
 class EncryptPdfEngine {
   const EncryptPdfEngine({required this._pdf});
@@ -15,7 +15,7 @@ class EncryptPdfEngine {
   Future<File> encrypt(EncryptPdfInput input, {TaskContext? context}) async {
     context?.throwIfCancelled();
 
-    if (!await input.inputFile.exists()) {
+    if (!input.inputFile.existsSync()) {
       throw FileSystemException('Input file not found.', input.inputFile.path);
     }
 
@@ -23,7 +23,7 @@ class EncryptPdfEngine {
     // input would destroy it before it is read.
     ensureOutputDiffersFromInputs(input.outputFile, [input.inputFile]);
 
-    return writeAtomically(input.outputFile, (temporary) async {
+    return await writeAtomically(input.outputFile, (temporary) async {
       final source = FileSource(input.inputFile);
       final output = await FileSink.create(temporary);
 

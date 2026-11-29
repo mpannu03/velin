@@ -4,13 +4,13 @@ enum ToolTaskPhase { idle, queued, running, cancelling }
 
 @immutable
 class ToolTaskStatus {
+  const ToolTaskStatus.running([double? progress])
+    : this._(ToolTaskPhase.running, progress);
+
   const ToolTaskStatus._(this.phase, this.progress);
 
   static const idle = ToolTaskStatus._(ToolTaskPhase.idle, null);
   static const queued = ToolTaskStatus._(ToolTaskPhase.queued, null);
-
-  const ToolTaskStatus.running([double? progress])
-    : this._(ToolTaskPhase.running, progress);
 
   final ToolTaskPhase phase;
 

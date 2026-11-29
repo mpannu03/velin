@@ -17,7 +17,7 @@ Future<T?> showResultDialog<T>({
         content: content,
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(null),
+            onPressed: () => Navigator.of(dialogContext).pop(),
             child: Text(cancelText ?? context.l10n.commonCancel),
           ),
           TextButton(

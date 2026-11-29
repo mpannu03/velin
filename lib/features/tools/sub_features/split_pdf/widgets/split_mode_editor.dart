@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/split_pdf/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import 'widgets.dart';
 
 class SplitModeEditor extends StatelessWidget {
   const SplitModeEditor({

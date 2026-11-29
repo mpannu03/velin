@@ -1,6 +1,6 @@
 import 'package:velin/core/document/engine/engine.dart';
 
-import 'document_workspace_bloc.dart';
+import 'package:velin/features/document_workspace/bloc/document_workspace_bloc.dart';
 
 class DocumentWorkspaceListener implements DocumentEngineListener {
   const DocumentWorkspaceListener({required this._bloc});

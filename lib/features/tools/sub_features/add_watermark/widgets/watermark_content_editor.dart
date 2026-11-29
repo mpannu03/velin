@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/add_watermark/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import 'widgets.dart';
 
 class WatermarkContentEditor extends StatelessWidget {
   const WatermarkContentEditor({

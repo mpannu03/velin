@@ -22,7 +22,7 @@ class FileThumbnailRepository implements ThumbnailRepository {
     return Result.guard(() async {
       final file = await _fileFor(path);
 
-      return await file.exists() ? file : null;
+      return file.existsSync() ? file : null;
     });
   }
 
@@ -41,7 +41,7 @@ class FileThumbnailRepository implements ThumbnailRepository {
   Future<void> remove(String path) async {
     final file = await _fileFor(path);
 
-    if (await file.exists()) {
+    if (file.existsSync()) {
       await file.delete();
     }
   }

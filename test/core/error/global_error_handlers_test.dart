@@ -33,7 +33,7 @@ void main() {
     FlutterErrorDetails? forwarded;
     FlutterError.onError = (details) => forwarded = details;
 
-    installGlobalErrorHandlers(replaceErrorWidget: false);
+    installGlobalErrorHandlers();
 
     final error = StateError('layout exploded');
     final details = FlutterErrorDetails(
@@ -52,7 +52,7 @@ void main() {
   test('logs uncaught async errors and marks them handled', () {
     PlatformDispatcher.instance.onError = null;
 
-    installGlobalErrorHandlers(replaceErrorWidget: false);
+    installGlobalErrorHandlers();
 
     final error = Exception('lost future');
     final handled = PlatformDispatcher.instance.onError!(

@@ -1,10 +1,9 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/features/document_workspace/widgets/panel/empty_state_shell.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import 'empty_state_shell.dart';
 
 class BookmarkPanel extends StatelessWidget {
   const BookmarkPanel({

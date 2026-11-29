@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/error/map_error.dart';
 
@@ -15,7 +16,7 @@ sealed class Result<T> {
   static Future<Result<T>> guard<T>(Future<T> Function() body) async {
     try {
       return Success(await body());
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
   }
@@ -24,7 +25,7 @@ sealed class Result<T> {
   static Result<T> guardSync<T>(T Function() body) {
     try {
       return Success(body());
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
   }
@@ -45,6 +46,7 @@ sealed class Result<T> {
   AppFailure? get failureOrNull => null;
 }
 
+@immutable
 final class Success<T> extends Result<T> {
   const Success(this.data);
 
@@ -63,6 +65,7 @@ final class Success<T> extends Result<T> {
   String toString() => 'Success($data)';
 }
 
+@immutable
 final class Failure<T> extends Result<T> {
   const Failure(this.failure);
 

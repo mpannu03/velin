@@ -4,7 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/engine/engine.dart';
 
-class MockPdfViewerController extends Mock implements PdfViewerController {}
+class MockPdfViewerController extends Mock implements PdfViewerController;
 
 void main() {
   late MockPdfViewerController controller;
@@ -57,11 +57,11 @@ void main() {
 
   group('zoom', () {
     test('zooms in by 0.2', () async {
-      final visibleRect = Rect.fromLTWH(0, 0, 100, 100);
+      const visibleRect = Rect.fromLTWH(0, 0, 100, 100);
 
-      when(() => controller.currentZoom).thenReturn(1.0);
+      when(() => controller.currentZoom).thenReturn(1);
       when(() => controller.minScale).thenReturn(0.5);
-      when(() => controller.maxScale).thenReturn(3.0);
+      when(() => controller.maxScale).thenReturn(3);
       when(() => controller.visibleRect).thenReturn(visibleRect);
 
       when(() => controller.setZoom(visibleRect.center, 1.2))
@@ -73,11 +73,11 @@ void main() {
     });
 
     test('zooms out by 0.2', () async {
-      final visibleRect = Rect.fromLTWH(0, 0, 100, 100);
+      const visibleRect = Rect.fromLTWH(0, 0, 100, 100);
 
-      when(() => controller.currentZoom).thenReturn(1.0);
+      when(() => controller.currentZoom).thenReturn(1);
       when(() => controller.minScale).thenReturn(0.5);
-      when(() => controller.maxScale).thenReturn(3.0);
+      when(() => controller.maxScale).thenReturn(3);
       when(() => controller.visibleRect).thenReturn(visibleRect);
 
       when(() => controller.setZoom(visibleRect.center, 0.8))
@@ -89,27 +89,27 @@ void main() {
     });
 
     test('clamps zoom in to maximum scale', () async {
-      final visibleRect = Rect.fromLTWH(0, 0, 100, 100);
+      const visibleRect = Rect.fromLTWH(0, 0, 100, 100);
 
       when(() => controller.currentZoom).thenReturn(2.9);
       when(() => controller.minScale).thenReturn(0.5);
-      when(() => controller.maxScale).thenReturn(3.0);
+      when(() => controller.maxScale).thenReturn(3);
       when(() => controller.visibleRect).thenReturn(visibleRect);
 
-      when(() => controller.setZoom(visibleRect.center, 3.0))
+      when(() => controller.setZoom(visibleRect.center, 3))
           .thenAnswer((_) async {});
 
       await actions.zoomIn();
 
-      verify(() => controller.setZoom(visibleRect.center, 3.0)).called(1);
+      verify(() => controller.setZoom(visibleRect.center, 3)).called(1);
     });
 
     test('clamps zoom out to minimum scale', () async {
-      final visibleRect = Rect.fromLTWH(0, 0, 100, 100);
+      const visibleRect = Rect.fromLTWH(0, 0, 100, 100);
 
       when(() => controller.currentZoom).thenReturn(0.6);
       when(() => controller.minScale).thenReturn(0.5);
-      when(() => controller.maxScale).thenReturn(3.0);
+      when(() => controller.maxScale).thenReturn(3);
       when(() => controller.visibleRect).thenReturn(visibleRect);
 
       when(() => controller.setZoom(visibleRect.center, 0.5))

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// The cipher the output document is written with.
@@ -12,7 +13,7 @@ enum EncryptPdfEncryptionLevel {
   aes128(PdfEncryptionLevel.aes128),
   rc4(PdfEncryptionLevel.rc4);
 
-  const EncryptPdfEncryptionLevel(this.level);
+  EncryptPdfEncryptionLevel(this.level);
 
   /// The engine level this option writes.
   final PdfEncryptionLevel level;
@@ -23,13 +24,14 @@ enum EncryptPdfPermissionPreset {
   readOnly(PdfPermissions.readOnly()),
   none(PdfPermissions.none());
 
-  const EncryptPdfPermissionPreset(this.permissions);
+  EncryptPdfPermissionPreset(this.permissions);
 
   /// The engine permissions this preset grants.
   final PdfPermissions permissions;
 }
 
 /// User-facing model for the Protect PDF tool.
+@immutable
 class EncryptPdfToolInput {
   const EncryptPdfToolInput({
     required this.filePath,

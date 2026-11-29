@@ -1,9 +1,10 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
+@immutable
 class MergePdfToolInput {
   const MergePdfToolInput({required this.filePath, this.pageSelection});
 
@@ -38,7 +39,7 @@ extension MergePdfMapper on MergePdfToolInput {
 
     return MergePdfInput(
       file: File(filePath),
-      selection: PageSelectionParser().parse(selectionText),
+      selection: const PageSelectionParser().parse(selectionText),
     );
   }
 }

@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/image_to_pdf/image_to_pdf.dart
 import '../../../../../helpers/helpers.dart';
 
 class MockImageToPdfCubit extends MockCubit<ImageToPdfState>
-    implements ImageToPdfCubit {}
+    implements ImageToPdfCubit;
 
 void main() {
   late MockImageToPdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<ImageToPdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('ImageToPdfPage', () {
     testWidgets('renders the image to PDF view', (tester) async {

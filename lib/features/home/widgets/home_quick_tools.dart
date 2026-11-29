@@ -15,7 +15,7 @@ class HomeQuickTools extends StatelessWidget {
   final ValueChanged<ToolDefinition> onToolSelected;
   final VoidCallback onBrowseTools;
 
-  static const tools = [
+  static const List<ToolDefinition> tools = [
     ToolRegistry.mergePdf,
     ToolRegistry.splitPdf,
     ToolRegistry.compressPdf,

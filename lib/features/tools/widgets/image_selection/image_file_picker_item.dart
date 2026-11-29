@@ -112,7 +112,6 @@ class ImageFilePickerItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (index != null) ...[
             ImageOrderBadge(index: index!),

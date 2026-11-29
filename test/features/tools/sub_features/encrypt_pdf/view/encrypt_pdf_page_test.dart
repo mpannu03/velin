@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/encrypt_pdf/encrypt_pdf.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockEncryptPdfCubit extends MockCubit<EncryptPdfState>
-    implements EncryptPdfCubit {}
+    implements EncryptPdfCubit;
 
 void main() {
   late MockEncryptPdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<EncryptPdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('EncryptPdfPage', () {
     testWidgets('renders the encrypt PDF view', (tester) async {

@@ -1,9 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart';
 
-import 'add_watermark_input.dart';
-
+@immutable
 class AddWatermarkState {
   const AddWatermarkState({
     this.inputFilePath,
@@ -73,8 +74,7 @@ class AddWatermarkState {
 
   bool get hasValidSelection => selection.trim().isNotEmpty;
 
-  bool get hasValidScopeConfig =>
-      scope.requiresSelection ? hasValidSelection : true;
+  bool get hasValidScopeConfig => !scope.requiresSelection || hasValidSelection;
 
   /// The image watermark is only used by [WatermarkType.image].
   bool get hasWatermarkContent => type == WatermarkType.text

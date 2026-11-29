@@ -3,7 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:velin/core/document/document.dart';
 
-import 'recent_documents_table.dart';
+import 'package:velin/data/recent/drift/recent_documents_table.dart';
 
 part 'recent_database.g.dart';
 
@@ -13,7 +13,7 @@ class RecentDatabase extends _$RecentDatabase {
     : super(
         driftDatabase(
           name: 'velin',
-          native: DriftNativeOptions(
+          native: const DriftNativeOptions(
             databaseDirectory: getApplicationSupportDirectory,
           ),
         ),

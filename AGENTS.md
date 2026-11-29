@@ -37,6 +37,10 @@ dependencies or icon fonts without a reason that's been discussed first.
   `test/`, in the same commit.
 - No copy-paste: extract a shared helper. jscpd fails CI when duplication
   grows.
+- Lints are very_good_analysis + strict analyzer modes. Fix findings; an
+  `// ignore:` needs a comment saying why.
+- Coverage may not drop below main's (Codecov status). CI also scans for
+  secrets (gitleaks) and vulnerable dependencies (OSV-Scanner).
 
 ## Checks before you push
 
@@ -61,5 +65,7 @@ everything on every PR.
   `docs`, `chore`, `ci`).
 - Small logical commits inside a PR; one cohesive change per PR.
 - Never bypass hooks (`--no-verify`). Enable them once per clone with
-  `git config core.hooksPath .githooks`.
+  `git config core.hooksPath .githooks`: pre-commit refuses commits on main
+  and runs gitleaks + format; pre-push refuses pushes to main and runs
+  format, analyze and bloc lint.
 - Never commit secrets.

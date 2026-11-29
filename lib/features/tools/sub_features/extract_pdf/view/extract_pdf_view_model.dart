@@ -8,7 +8,6 @@ class ExtractPdfViewModel {
     required this.outputFileName,
     required this.outputDirectory,
     required this.isSubmitting,
-    this.task,
     required this.canExtract,
     required this.onPickFile,
     required this.onSelectionChanged,
@@ -16,6 +15,7 @@ class ExtractPdfViewModel {
     required this.onChooseOutputFolder,
     required this.onExtract,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

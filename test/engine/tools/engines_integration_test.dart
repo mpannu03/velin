@@ -121,13 +121,12 @@ void main() {
         inputFile: samplePdf,
         outputFile: file('rotated.pdf'),
         degrees: 90,
-        selection: PageSelectionParser().parse('9'),
+        selection: const PageSelectionParser().parse('9'),
       ),
       // Engines may throw the raw selection error; the task boundary maps it.
       throwsA(
-        predicate(
-          (Object error) =>
-              mapError(error, null) is InvalidPageSelectionFailure,
+        predicate<Object>(
+          (error) => mapError(error, null) is InvalidPageSelectionFailure,
         ),
       ),
     );
@@ -179,7 +178,7 @@ void main() {
       await expectRejected(
         const ExtractPdfEngine().extract(
           inputFile: samplePdf,
-          selection: PageSelectionParser().parse('1'),
+          selection: const PageSelectionParser().parse('1'),
           outputFile: samplePdf,
         ),
       );

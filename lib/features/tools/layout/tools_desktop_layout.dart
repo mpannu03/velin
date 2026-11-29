@@ -68,7 +68,7 @@ class _CategoryColumns extends StatelessWidget {
   final ValueChanged<ToolDefinition> onToolTap;
 
   static const _minColumnWidth = 240.0;
-  static const _gap = AppSpacing.xl;
+  static const double _gap = AppSpacing.xl;
 
   @override
   Widget build(BuildContext context) {

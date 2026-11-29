@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -12,6 +13,7 @@ enum PdfToImagePageScope {
 }
 
 /// User-facing model for the PDF to Image tool.
+@immutable
 class PdfToImageToolInput {
   const PdfToImageToolInput({
     required this.filePath,
@@ -56,7 +58,7 @@ class PdfToImageToolInput {
       throw const EmptyPageSelectionError();
     }
 
-    return PageSelectionParser().parse(selection);
+    return const PageSelectionParser().parse(selection);
   }
 
   PdfToImageToolInput copyWith({

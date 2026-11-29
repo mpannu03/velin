@@ -6,11 +6,10 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
+import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_state.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
-
-import 'rotate_pdf_input.dart';
-import 'rotate_pdf_state.dart';
 
 class RotatePdfCubit extends Cubit<RotatePdfState>
     with ToolTaskRunner<RotatePdfState> {

@@ -13,14 +13,14 @@ void main() {
       path: '/docs/older.pdf',
       pageCount: 10,
       currentPage: 10,
-      lastOpenedAt: DateTime(2026, 1, 1),
+      lastOpenedAt: DateTime(2026),
       documentType: DocumentType.pdf,
     ),
     RecentDocument(
       path: '/docs/latest.pdf',
       pageCount: 40,
       currentPage: 10,
-      lastOpenedAt: DateTime(2026, 2, 1),
+      lastOpenedAt: DateTime(2026, 2),
       documentType: DocumentType.pdf,
     ),
   ];

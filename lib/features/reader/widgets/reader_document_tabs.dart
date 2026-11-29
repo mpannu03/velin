@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/document.dart';
+import 'package:velin/features/reader/widgets/reader_document_tab.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
-
-import 'reader_document_tab.dart';
 
 class ReaderDocumentTabs extends StatelessWidget {
   const ReaderDocumentTabs({

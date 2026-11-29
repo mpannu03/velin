@@ -19,7 +19,7 @@ void main() {
     });
 
     test('supportsQuality is false for PNG', () {
-      const state = PdfToImageState(format: PdfImageFormat.png);
+      const state = PdfToImageState();
 
       expect(state.supportsQuality, isFalse);
     });
@@ -110,7 +110,7 @@ void main() {
 
     group('hasValidScopeConfig', () {
       test('is true for all pages without a selection', () {
-        const state = PdfToImageState(scope: PdfToImagePageScope.allPages);
+        const state = PdfToImageState();
 
         expect(state.hasValidScopeConfig, isTrue);
       });

@@ -95,14 +95,18 @@ void expectNoNewViolations({
 
   final problems = [
     if (added.isNotEmpty)
-      'New violations of "$rule". Fix the code (see AGENTS.md):\n'
-          '${added.map((v) => '  $v').join('\n')}',
+      _section(
+        'New violations of "$rule". Fix the code (see AGENTS.md):',
+        added,
+      ),
     if (fixed.isNotEmpty)
-      'Fixed, so remove these from the allow-list of "$rule":\n'
-          '${fixed.map((v) => '  $v').join('\n')}',
+      _section('Fixed, so remove these from the allow-list of "$rule":', fixed),
   ];
 
   if (problems.isNotEmpty) {
     throw StateError(problems.join('\n\n'));
   }
 }
+
+String _section(String title, List<String> items) =>
+    [title, ...items.map((v) => '  $v')].join('\n');

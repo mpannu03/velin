@@ -17,7 +17,6 @@ class ReaderEmptyState extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 360),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               width: 72,

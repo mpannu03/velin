@@ -1,9 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/app/shell/widgets/widgets.dart';
 import 'package:velin/shared/theme/theme.dart';
 import 'package:window_manager/window_manager.dart';
-
-import 'widgets/widgets.dart';
 
 /// Desktop window chrome: a single title bar holding the app menu, the
 /// section [navigation] and the window controls, above the page content.

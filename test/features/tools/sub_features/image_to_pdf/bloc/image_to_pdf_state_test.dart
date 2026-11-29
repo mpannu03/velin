@@ -22,8 +22,8 @@ void main() {
       expect(const ImageToPdfState().hasImages, isFalse);
 
       expect(
-        ImageToPdfState(
-          inputs: [const ImageToPdfToolInput(filePath: '/images/photo.png')],
+        const ImageToPdfState(
+          inputs: [ImageToPdfToolInput(filePath: '/images/photo.png')],
         ).hasImages,
         isTrue,
       );

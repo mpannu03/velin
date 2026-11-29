@@ -5,12 +5,11 @@ import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/engine/engine.dart';
 
-class MockPdfViewerController extends Mock implements PdfViewerController {}
+class MockPdfViewerController extends Mock implements PdfViewerController;
 
-class MockDocumentEngineListener extends Mock
-    implements DocumentEngineListener {}
+class MockDocumentEngineListener extends Mock implements DocumentEngineListener;
 
-class MockDocument extends Mock implements Document {}
+class MockDocument extends Mock implements Document;
 
 void main() {
   late MockPdfViewerController controller;
@@ -53,7 +52,7 @@ void main() {
     test('returns null when there is no current page', () {
       when(() => controller.pageNumber).thenReturn(null);
       when(() => controller.pageCount).thenReturn(10);
-      when(() => controller.currentZoom).thenReturn(1.0);
+      when(() => controller.currentZoom).thenReturn(1);
 
       final snapshot = engine.snapshot;
 

@@ -6,11 +6,10 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_state.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
-
-import 'pdf_to_image_input.dart';
-import 'pdf_to_image_state.dart';
 
 class PdfToImageCubit extends Cubit<PdfToImageState>
     with ToolTaskRunner<PdfToImageState> {

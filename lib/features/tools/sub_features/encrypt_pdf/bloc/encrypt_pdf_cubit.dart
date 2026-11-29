@@ -4,11 +4,10 @@ import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
+import 'package:velin/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_state.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
-
-import 'encrypt_pdf_input.dart';
-import 'encrypt_pdf_state.dart';
 
 class EncryptPdfCubit extends Cubit<EncryptPdfState>
     with ToolTaskRunner<EncryptPdfState> {

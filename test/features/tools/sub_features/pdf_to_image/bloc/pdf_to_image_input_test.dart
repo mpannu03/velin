@@ -50,10 +50,7 @@ void main() {
     });
 
     test('does not support quality for PNG', () {
-      const input = PdfToImageToolInput(
-        filePath: '/documents/input.pdf',
-        format: PdfImageFormat.png,
-      );
+      const input = PdfToImageToolInput(filePath: '/documents/input.pdf');
 
       expect(input.supportsQuality, isFalse);
     });
@@ -62,14 +59,13 @@ void main() {
       test('returns null for all pages', () {
         const input = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
-          scope: PdfToImagePageScope.allPages,
           selection: '1-5',
         );
 
         expect(input.parsedSelection, isNull);
       });
 
-      test('throws EmptyPageSelectionError for selected pages with empty selection', () {
+      test('throws EmptyPageSelectionError for an empty page selection', () {
         const input = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
           scope: PdfToImagePageScope.selectedPages,
@@ -202,10 +198,7 @@ void main() {
       });
 
       test('is not equal when scope differs', () {
-        const first = PdfToImageToolInput(
-          filePath: '/documents/input.pdf',
-          scope: PdfToImagePageScope.allPages,
-        );
+        const first = PdfToImageToolInput(filePath: '/documents/input.pdf');
         const second = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
           scope: PdfToImagePageScope.selectedPages,
@@ -228,10 +221,7 @@ void main() {
       });
 
       test('is not equal when format differs', () {
-        const first = PdfToImageToolInput(
-          filePath: '/documents/input.pdf',
-          format: PdfImageFormat.png,
-        );
+        const first = PdfToImageToolInput(filePath: '/documents/input.pdf');
         const second = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
           format: PdfImageFormat.jpeg,
@@ -241,10 +231,7 @@ void main() {
       });
 
       test('is not equal when color mode differs', () {
-        const first = PdfToImageToolInput(
-          filePath: '/documents/input.pdf',
-          colorMode: PdfImageColorMode.color,
-        );
+        const first = PdfToImageToolInput(filePath: '/documents/input.pdf');
         const second = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
           colorMode: PdfImageColorMode.grayscale,
@@ -254,10 +241,7 @@ void main() {
       });
 
       test('is not equal when DPI differs', () {
-        const first = PdfToImageToolInput(
-          filePath: '/documents/input.pdf',
-          dpi: 150,
-        );
+        const first = PdfToImageToolInput(filePath: '/documents/input.pdf');
         const second = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
           dpi: 300,
@@ -271,10 +255,7 @@ void main() {
           filePath: '/documents/input.pdf',
           quality: 80,
         );
-        const second = PdfToImageToolInput(
-          filePath: '/documents/input.pdf',
-          quality: 90,
-        );
+        const second = PdfToImageToolInput(filePath: '/documents/input.pdf');
 
         expect(first, isNot(second));
       });
@@ -307,7 +288,6 @@ void main() {
         scope: PdfToImagePageScope.selectedPages,
         selection: '1-5, 8',
         format: PdfImageFormat.webp,
-        colorMode: PdfImageColorMode.color,
         dpi: 600,
         quality: 80,
       );

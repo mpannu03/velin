@@ -1,6 +1,6 @@
 import 'package:material_symbols_icons/symbols.dart';
 
-import 'tool_definition.dart';
+import 'package:velin/features/tools/registry/tool_definition.dart';
 
 abstract final class ToolRegistry {
   static const mergePdf = ToolDefinition(
@@ -73,7 +73,7 @@ abstract final class ToolRegistry {
     route: '/tools/watermark',
   );
 
-  static const all = [
+  static const List<ToolDefinition> all = [
     mergePdf,
     splitPdf,
     extractPdf,

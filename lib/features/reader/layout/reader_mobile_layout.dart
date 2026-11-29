@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'package:velin/features/reader/view/view.dart';
+import 'package:velin/features/reader/widgets/mobile_document_switcher.dart';
 import 'package:velin/shared/widgets/widgets.dart';
-
-import '../widgets/mobile_document_switcher.dart';
 
 class ReaderMobileLayout extends StatelessWidget {
   const ReaderMobileLayout({super.key, required this.viewModel});

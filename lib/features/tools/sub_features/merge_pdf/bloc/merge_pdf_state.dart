@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 
-import 'merge_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/bloc/merge_pdf_input.dart';
 
+@immutable
 class MergePdfState {
   const MergePdfState({
     this.inputs = const [],

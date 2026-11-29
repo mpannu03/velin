@@ -16,13 +16,13 @@ import 'package:velin/shared/utils/utils.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockImageToPdfEngine extends Mock implements ImageToPdfEngine {}
+class MockImageToPdfEngine extends Mock implements ImageToPdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -35,7 +35,7 @@ void main() {
     registerFallbackValue(NotificationType.error);
     registerFallbackValue(const UnexpectedFailure());
     registerLocalizedMessageFallback();
-    registerFallbackValue(ImageToPdfInput(images: []));
+    registerFallbackValue(const ImageToPdfInput(images: []));
     registerFallbackValue(File('/documents/converted.pdf'));
   });
 
@@ -539,7 +539,6 @@ void main() {
           fit: ImageToPdfFit.cover,
           outputDirectory: '/documents',
           outputFileName: 'converted.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -616,7 +615,6 @@ void main() {
         const ImageToPdfState(
           inputs: [ImageToPdfToolInput(filePath: '/images/photo.png')],
           outputDirectory: '/documents',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -669,7 +667,6 @@ void main() {
         const ImageToPdfState(
           inputs: [ImageToPdfToolInput(filePath: '/images/photo.png')],
           outputDirectory: '/documents',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {

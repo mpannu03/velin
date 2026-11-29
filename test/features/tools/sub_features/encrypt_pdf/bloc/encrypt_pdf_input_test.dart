@@ -7,7 +7,7 @@ void main() {
   late EncryptPdfToolInput input;
 
   setUp(() {
-    input = EncryptPdfToolInput(
+    input = const EncryptPdfToolInput(
       filePath: '/documents/input.pdf',
       outputFilePath: '/documents/protected.pdf',
     );
@@ -151,14 +151,17 @@ void main() {
 
   group('EncryptPdfPermissionPreset', () {
     test('maps each UI preset to the corresponding engine permissions', () {
-      expect(EncryptPdfPermissionPreset.all.permissions, PdfPermissions.all());
+      expect(
+        EncryptPdfPermissionPreset.all.permissions,
+        const PdfPermissions.all(),
+      );
       expect(
         EncryptPdfPermissionPreset.readOnly.permissions,
-        PdfPermissions.readOnly(),
+        const PdfPermissions.readOnly(),
       );
       expect(
         EncryptPdfPermissionPreset.none.permissions,
-        PdfPermissions.none(),
+        const PdfPermissions.none(),
       );
     });
   });
@@ -180,7 +183,7 @@ void main() {
       expect(result.outputFile.path, '/documents/protected.pdf');
       expect(result.userPassword, 'user-secret');
       expect(result.ownerPassword, 'owner-secret');
-      expect(result.permissions, PdfPermissions.readOnly());
+      expect(result.permissions, const PdfPermissions.readOnly());
       expect(result.level, PdfEncryptionLevel.aes128);
     });
 

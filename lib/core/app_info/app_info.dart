@@ -13,7 +13,7 @@ class AppInfo {
     try {
       final info = await PackageInfo.fromPlatform();
       return AppInfo(version: info.version, buildNumber: info.buildNumber);
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       Logger('velin.app_info')
           .warning('Could not read the app version', error, stackTrace);
       return unknown;

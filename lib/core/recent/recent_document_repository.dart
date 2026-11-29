@@ -1,6 +1,5 @@
+import 'package:velin/core/recent/recent_document.dart';
 import 'package:velin/core/result/result.dart';
-
-import 'recent_document.dart';
 
 abstract interface class RecentDocumentRepository {
   Stream<Result<List<RecentDocument>>> watchRecent({int limit = 10});

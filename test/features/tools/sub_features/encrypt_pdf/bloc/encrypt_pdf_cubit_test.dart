@@ -16,13 +16,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockEncryptPdfEngine extends Mock implements EncryptPdfEngine {}
+class MockEncryptPdfEngine extends Mock implements EncryptPdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -65,7 +65,7 @@ void main() {
     blocTest<EncryptPdfCubit, EncryptPdfState>(
       'starts with default state',
       build: buildCubit,
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (cubit) {
         expect(cubit.state, const EncryptPdfState());
       },
@@ -122,7 +122,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFile(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -142,7 +142,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickFile(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -205,7 +205,7 @@ void main() {
       'does not emit when level is unchanged',
       build: buildCubit,
       act: (cubit) => cubit.changeLevel(EncryptPdfEncryptionLevel.aes256),
-      expect: () => [],
+      expect: () => const <Object>[],
     );
   });
 
@@ -224,7 +224,7 @@ void main() {
       'does not emit when permissions are unchanged',
       build: buildCubit,
       act: (cubit) => cubit.changePermissions(EncryptPdfPermissionPreset.all),
-      expect: () => [],
+      expect: () => const <Object>[],
     );
   });
 
@@ -268,7 +268,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => effectController.notifyUser(
@@ -288,7 +288,7 @@ void main() {
         return buildCubit();
       },
       act: (cubit) => cubit.pickOutputDirectory(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -336,7 +336,7 @@ void main() {
       'warns when input file is missing',
       build: buildCubit,
       act: (cubit) => cubit.protect(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -367,7 +367,7 @@ void main() {
         userPassword: 'secret',
       ),
       act: (cubit) => cubit.protect(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -390,7 +390,7 @@ void main() {
         userPassword: 'secret',
       ),
       act: (cubit) => cubit.protect(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -413,7 +413,7 @@ void main() {
         outputFileName: 'protected.pdf',
       ),
       act: (cubit) => cubit.protect(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -438,7 +438,7 @@ void main() {
         ownerPassword: 'same-secret',
       ),
       act: (cubit) => cubit.protect(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verify(
           () => effectController.notifyUser(
@@ -481,7 +481,7 @@ void main() {
         );
         expect(input.userPassword, 'user-secret');
         expect(input.level, PdfEncryptionLevel.aes256);
-        expect(input.permissions, PdfPermissions.all());
+        expect(input.permissions, const PdfPermissions.all());
 
         expect(input.ownerPassword, isNotEmpty);
         expect(input.ownerPassword.length, 32);
@@ -539,7 +539,7 @@ void main() {
 
         when(
           () => encryptPdfEngine.encrypt(any(), context: any(named: 'context')),
-        ).thenThrow(PdfPasswordRequired());
+        ).thenThrow(const PdfPasswordRequired());
 
         return buildCubit();
       },
@@ -640,7 +640,7 @@ void main() {
       build: buildCubit,
       seed: () => validState.copyWith(isSubmitting: true),
       act: (cubit) => cubit.protect(),
-      expect: () => [],
+      expect: () => const <Object>[],
       verify: (_) {
         verifyNever(
           () => taskManager.submit(

@@ -8,6 +8,6 @@ class ToolsMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text('Mobile Tools Layout');
+    return const Text('Mobile Tools Layout');
   }
 }

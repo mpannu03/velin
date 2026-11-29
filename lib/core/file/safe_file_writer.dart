@@ -31,9 +31,9 @@ Future<File> writeAtomically(
   try {
     await write(temporary);
     return await temporary.rename(target.path);
-  } catch (_) {
+  } on Object catch (_) {
     try {
-      if (await temporary.exists()) await temporary.delete();
+      if (temporary.existsSync()) await temporary.delete();
     } on FileSystemException {
       // Best effort: the original error is what matters.
     }
@@ -77,7 +77,7 @@ Future<T> discardOnCancel<T>(
   } on CancelledFailure {
     for (final file in written) {
       try {
-        if (await file.exists()) await file.delete();
+        if (file.existsSync()) await file.delete();
       } on FileSystemException {
         // Best effort.
       }
@@ -102,7 +102,7 @@ Future<void> confirmOverwrites(
 
   final existing = [
     for (final file in planned)
-      if (await file.exists()) file,
+      if (file.existsSync()) file,
   ];
 
   if (existing.isNotEmpty && !await confirm(existing)) {

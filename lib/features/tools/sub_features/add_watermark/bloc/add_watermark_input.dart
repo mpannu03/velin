@@ -67,7 +67,7 @@ class AddWatermarkToolInput {
 
   /// Fonts offered by the dropdown. The engine falls back to its default
   /// sans-serif font when `fontName` is null, which the empty entry maps to.
-  static const supportedFonts = [
+  static const List<String?> supportedFonts = [
     null,
     'Helvetica',
     'Helvetica-Bold',
@@ -163,7 +163,7 @@ class AddWatermarkToolInput {
       throw const EmptyPageSelectionError();
     }
 
-    return PageSelectionParser().parse(selection);
+    return const PageSelectionParser().parse(selection);
   }
 
   AddWatermarkToolInput copyWith({

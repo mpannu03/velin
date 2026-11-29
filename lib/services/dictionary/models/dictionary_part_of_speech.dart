@@ -1,12 +1,26 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'models.dart';
+import 'package:velin/services/dictionary/models/models.dart';
 
+@immutable
 class DictionaryPartOfSpeech {
   const DictionaryPartOfSpeech({required this.name, required this.definitions});
+
+  factory DictionaryPartOfSpeech.fromMap(Map<String, dynamic> map) {
+    return DictionaryPartOfSpeech(
+      name: map['name'] as String,
+      definitions: (map['definitions'] as List)
+          .map((x) => DictionaryDefinition.fromMap(x as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  factory DictionaryPartOfSpeech.fromJson(String source) =>
+      DictionaryPartOfSpeech.fromMap(
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   /// e.g. `Noun`, `Verb`, `Adjective`.
   final String name;
@@ -20,21 +34,7 @@ class DictionaryPartOfSpeech {
     };
   }
 
-  factory DictionaryPartOfSpeech.fromMap(Map<String, dynamic> map) {
-    return DictionaryPartOfSpeech(
-      name: map['name'] as String,
-      definitions: (map['definitions'] as List)
-          .map((x) => DictionaryDefinition.fromMap(x as Map<String, dynamic>))
-          .toList(),
-    );
-  }
-
   String toJson() => json.encode(toMap());
-
-  factory DictionaryPartOfSpeech.fromJson(String source) =>
-      DictionaryPartOfSpeech.fromMap(
-        json.decode(source) as Map<String, dynamic>,
-      );
 
   @override
   String toString() =>

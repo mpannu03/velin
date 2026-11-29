@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:velin/engine/engine.dart';
 
+@immutable
 class SplitPdfState {
   const SplitPdfState({
     this.inputFilePath,

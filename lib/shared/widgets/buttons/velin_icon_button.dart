@@ -30,7 +30,7 @@ class VelinIconButton extends StatelessWidget {
               ? colorScheme.onPrimary
               : colorScheme.primary,
         ),
-        padding: EdgeInsets.all(AppSpacing.sm),
+        padding: const EdgeInsets.all(AppSpacing.sm),
         style: IconButton.styleFrom(
           minimumSize: Size.zero,
           backgroundColor: isSelected ?? false

@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:velin/core/error/error.dart';
+import 'package:velin/shared/effects/app_effect.dart';
 import 'package:velin/shared/extensions/app_failure_ext.dart';
-
-import 'app_effect.dart';
 
 class AppEffectController {
   AppEffectController();

@@ -136,7 +136,7 @@ class _PageInputFieldState extends State<_PageInputField> {
             style: (textTheme.bodyMedium ?? const TextStyle()).copyWith(
               color: colorScheme.onSurface,
               fontSize: 14,
-              height: 1.0,
+              height: 1,
             ),
             cursorColor: colorScheme.primary,
             backgroundCursorColor: colorScheme.surface,

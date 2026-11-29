@@ -37,11 +37,15 @@ void main() {
     });
 
     testWidgets('does not call onPressed when disabled', (tester) async {
-      var pressed = false;
+      const pressed = false;
 
       await pumpApp(
         tester,
-        VelinIconButton(icon: Icons.close, tooltip: 'Close', onPressed: null),
+        const VelinIconButton(
+          icon: Icons.close,
+          tooltip: 'Close',
+          onPressed: null,
+        ),
       );
 
       await tester.tap(find.byIcon(Icons.close));

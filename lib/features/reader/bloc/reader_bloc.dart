@@ -35,7 +35,7 @@ class ReaderBloc extends Bloc<ReaderEvent, ReaderState> {
       emit.onEach<List<Document>>(
         _documentService.watch(),
         onData: (documents) => _onDocumentsChanged(documents, emit),
-        onError: (Object error, StackTrace stackTrace) {
+        onError: (error, stackTrace) {
           emit(ReaderError(mapError(error, stackTrace)));
         },
       ),

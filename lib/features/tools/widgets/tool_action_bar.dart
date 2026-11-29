@@ -69,7 +69,7 @@ class ToolActionBar extends StatelessWidget {
     return Tooltip(message: canAction ? '' : hintText, child: button);
   }
 
-  static final _fullWidth = FilledButton.styleFrom(
+  static final ButtonStyle _fullWidth = FilledButton.styleFrom(
     minimumSize: const Size.fromHeight(40),
   );
 

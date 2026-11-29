@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 
-import '../view/reader_view_model.dart';
-import '../widgets/widgets.dart';
+import 'package:velin/features/reader/view/reader_view_model.dart';
+import 'package:velin/features/reader/widgets/widgets.dart';
 
 class ReaderDesktopLayout extends StatelessWidget {
   const ReaderDesktopLayout({super.key, required this.viewModel});

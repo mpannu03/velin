@@ -11,9 +11,9 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../helpers/helpers.dart';
 
-class MockDocumentService extends Mock implements DocumentService {}
+class MockDocumentService extends Mock implements DocumentService;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   setUpAll(() {
@@ -269,7 +269,7 @@ void main() {
         act: (bloc) {
           bloc.add(ReaderDocumentSelected(secondDocument));
         },
-        expect: () => [],
+        expect: () => const <Object>[],
       );
 
       blocTest<ReaderBloc, ReaderState>(
@@ -278,7 +278,7 @@ void main() {
         act: (bloc) {
           bloc.add(ReaderDocumentSelected(firstDocument));
         },
-        expect: () => [],
+        expect: () => const <Object>[],
       );
     });
 
@@ -293,7 +293,7 @@ void main() {
         act: (bloc) {
           bloc.add(const ReaderDocumentOpened());
         },
-        expect: () => [],
+        expect: () => const <Object>[],
         verify: (_) {
           verify(() => documentService.open()).called(1);
           verifyNever(
@@ -316,7 +316,7 @@ void main() {
         act: (bloc) {
           bloc.add(const ReaderDocumentOpened());
         },
-        expect: () => [],
+        expect: () => const <Object>[],
         verify: (_) {
           verify(() => documentService.open()).called(1);
 
@@ -340,7 +340,7 @@ void main() {
         act: (bloc) {
           bloc.add(ReaderDocumentClosed(firstDocument));
         },
-        expect: () => [],
+        expect: () => const <Object>[],
         verify: (_) {
           verify(() => documentService.close(firstDocument)).called(1);
 
@@ -363,7 +363,7 @@ void main() {
         act: (bloc) {
           bloc.add(ReaderDocumentClosed(firstDocument));
         },
-        expect: () => [],
+        expect: () => const <Object>[],
         verify: (_) {
           verify(() => documentService.close(firstDocument)).called(1);
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
@@ -29,14 +31,14 @@ class PdfAnnotationCapability implements AnnotationCapability {
   void goto(Annotation annotation) {
     final dest = _destById[annotation.id];
     if (dest != null) {
-      _controller.goToDest(dest);
+      unawaited(_controller.goToDest(dest));
     }
   }
 
   List<Annotation> _convert(List<PdfLink> list, int pageNumber) {
     final annotations = <Annotation>[];
 
-    for (int i = 0; i < list.length; i++) {
+    for (var i = 0; i < list.length; i++) {
       final link = list[i];
       if (link.annotation != null) {
         final id = '$pageNumber-$i';

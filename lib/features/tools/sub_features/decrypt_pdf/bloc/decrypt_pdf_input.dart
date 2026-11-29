@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Unlock PDF tool.
+@immutable
 class DecryptPdfToolInput {
   const DecryptPdfToolInput({
     required this.filePath,

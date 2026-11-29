@@ -161,7 +161,6 @@ void main() {
             pageSelection: '2,4,6',
             outputDirectory: '/documents/new',
             outputFileName: 'pages.pdf',
-            isSubmitting: false,
           ),
         );
       });

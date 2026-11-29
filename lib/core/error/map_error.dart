@@ -6,9 +6,8 @@ import 'package:logging/logging.dart';
 import 'package:pdf_cos/pdf_cos.dart' as cos;
 import 'package:pdf_manipulator/pdf_manipulator.dart' as manipulator;
 import 'package:pdfrx_engine/pdfrx_engine.dart' as pdfrx;
+import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/page_selection/page_selection_error.dart';
-
-import 'app_failure.dart';
 
 final _log = Logger('velin.error');
 

@@ -20,8 +20,8 @@ void main() {
 
     testWidgets('displays bookmark titles', (tester) async {
       final bookmarks = [
-        Bookmark(id: "1", title: 'Introduction', children: const [], page: 1),
-        Bookmark(id: "2", title: 'Chapter 1', children: const [], page: 2),
+        Bookmark(id: '1', title: 'Introduction', page: 1),
+        Bookmark(id: '2', title: 'Chapter 1', page: 2),
       ];
 
       await pumpApp(
@@ -34,12 +34,7 @@ void main() {
     });
 
     testWidgets('calls callback when a bookmark is selected', (tester) async {
-      final bookmark = Bookmark(
-        id: "3",
-        title: 'Introduction',
-        children: const [],
-        page: 3,
-      );
+      final bookmark = Bookmark(id: '3', title: 'Introduction', page: 3);
 
       Bookmark? selectedBookmark;
 
@@ -62,14 +57,7 @@ void main() {
           id: '1',
           title: 'Chapter 1',
           page: 2,
-          children: [
-            Bookmark(
-              id: '1.1',
-              title: 'Section 1.1',
-              page: 2,
-              children: const [],
-            ),
-          ],
+          children: [Bookmark(id: '1.1', title: 'Section 1.1', page: 2)],
         ),
       ];
 
@@ -92,12 +80,7 @@ void main() {
     });
 
     testWidgets('selects a nested bookmark', (tester) async {
-      final child = Bookmark(
-        id: '1.1',
-        title: 'Section 1.1',
-        page: 2,
-        children: const [],
-      );
+      final child = Bookmark(id: '1.1', title: 'Section 1.1', page: 2);
 
       final bookmarks = [
         Bookmark(id: '1', title: 'Chapter 1', page: 2, children: [child]),

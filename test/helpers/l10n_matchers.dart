@@ -6,7 +6,7 @@ import 'package:velin/l10n/app_localizations.dart';
 import 'package:velin/shared/effects/effects.dart';
 
 /// English localizations, for resolving [LocalizedMessage]s in tests.
-final testL10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations testL10n = lookupAppLocalizations(const Locale('en'));
 
 /// Matches a [LocalizedMessage] that resolves to [expected] in English.
 ///

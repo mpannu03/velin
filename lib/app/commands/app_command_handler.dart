@@ -9,7 +9,7 @@ import 'package:window_manager/window_manager.dart';
 
 final _log = Logger('velin.commands');
 
-/// Carries out the [AppCommand]s that need no widget context.
+/// Carries out the `AppCommand`s that need no widget context.
 ///
 /// UI-only commands (the About dialog) are handled by `AppCommandScope`.
 class AppCommandHandler {
