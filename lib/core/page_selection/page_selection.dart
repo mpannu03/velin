@@ -1,5 +1,5 @@
-import 'page_selection_error.dart';
-import 'page_selection_item.dart';
+import 'package:velin/core/page_selection/page_selection_error.dart';
+import 'package:velin/core/page_selection/page_selection_item.dart';
 
 export 'page_selection_error.dart';
 export 'page_selection_item.dart';

@@ -1,7 +1,6 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
-import 'compress_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart';
 
 class CompressPdfState {
   const CompressPdfState({

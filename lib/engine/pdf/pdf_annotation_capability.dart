@@ -36,7 +36,7 @@ class PdfAnnotationCapability implements AnnotationCapability {
   List<Annotation> _convert(List<PdfLink> list, int pageNumber) {
     final annotations = <Annotation>[];
 
-    for (int i = 0; i < list.length; i++) {
+    for (var i = 0; i < list.length; i++) {
       final link = list[i];
       if (link.annotation != null) {
         final id = '$pageNumber-$i';

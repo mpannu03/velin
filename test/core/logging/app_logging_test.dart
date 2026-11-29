@@ -7,15 +7,7 @@ import 'package:velin/core/logging/logging.dart';
 void main() {
   group('formatLogRecord', () {
     test('formats a plain record on one line', () {
-      final record = LogRecord(
-        Level.INFO,
-        'Opened document',
-        'velin.reader',
-        null,
-        null,
-        null,
-        null,
-      );
+      final record = LogRecord(Level.INFO, 'Opened document', 'velin.reader');
 
       final line = formatLogRecord(record);
 
@@ -30,8 +22,6 @@ void main() {
         'velin.task',
         const FileSystemException('Access denied', 'C:/out.pdf'),
         StackTrace.fromString('#0 main (file.dart:1)\n#1 run (file.dart:2)'),
-        null,
-        null,
       );
 
       final lines = formatLogRecord(record).split('\n');

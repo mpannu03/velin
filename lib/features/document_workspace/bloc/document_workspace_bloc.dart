@@ -3,12 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/features/document_workspace/bloc/document_workspace_listener.dart';
+import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
-
-import '../models/models.dart';
-import 'document_workspace_listener.dart';
 
 part 'dictionary_state.dart';
 part 'document_workspace_event.dart';
@@ -91,7 +90,7 @@ class DocumentWorkspaceBloc
       return;
     }
 
-    List<Bookmark> bookmarks = const [];
+    var bookmarks = const <Bookmark>[];
 
     if (_engine.capabilities.bookmarks) {
       bookmarks = await _engine.bookmark!.bookmarks;
@@ -348,11 +347,7 @@ class DocumentWorkspaceBloc
 
     emit(
       currentState.copyWith(
-        dictionaryState: DictionaryState(
-          query: event.text,
-          result: null,
-          isLoading: true,
-        ),
+        dictionaryState: DictionaryState(query: event.text, isLoading: true),
       ),
     );
 
@@ -369,11 +364,7 @@ class DocumentWorkspaceBloc
     _emitLoaded(
       emit,
       (loaded) => loaded.copyWith(
-        dictionaryState: DictionaryState(
-          query: event.text,
-          result: entry,
-          isLoading: false,
-        ),
+        dictionaryState: DictionaryState(query: event.text, result: entry),
       ),
     );
 
@@ -411,13 +402,7 @@ class DocumentWorkspaceBloc
     }
 
     emit(
-      currentState.copyWith(
-        dictionaryState: DictionaryState(
-          query: "",
-          result: null,
-          isLoading: false,
-        ),
-      ),
+      currentState.copyWith(dictionaryState: const DictionaryState(query: '')),
     );
   }
 

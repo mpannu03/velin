@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/split_pdf/split_pdf.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockSplitPdfCubit extends MockCubit<SplitPdfState>
-    implements SplitPdfCubit {}
+    implements SplitPdfCubit;
 
 void main() {
   late MockSplitPdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<SplitPdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('SplitPdfPage', () {
     testWidgets('renders the split pdf view', (tester) async {

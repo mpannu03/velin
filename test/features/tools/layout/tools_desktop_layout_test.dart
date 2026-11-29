@@ -53,7 +53,7 @@ void main() {
       await pumpLayout(tester, onToolTap: (tool) => tappedTool = tool);
 
       final context = tester.element(find.byType(ToolsDesktopLayout));
-      final tool = ToolRegistry.mergePdf;
+      const tool = ToolRegistry.mergePdf;
 
       await tester.tap(find.text(tool.title(context)));
       await tester.pump();

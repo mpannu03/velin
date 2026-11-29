@@ -10,17 +10,17 @@ import 'package:velin/features/document_workspace/document_workspace.dart';
 
 import '../../../helpers/helpers.dart';
 
-class MockDocumentEngineFactory extends Mock implements DocumentEngineFactory {}
+class MockDocumentEngineFactory extends Mock implements DocumentEngineFactory;
 
-class MockDocumentEngine extends Mock implements DocumentEngine {}
+class MockDocumentEngine extends Mock implements DocumentEngine;
 
-class MockDocumentEngineActions extends Mock implements DocumentEngineActions {}
+class MockDocumentEngineActions extends Mock implements DocumentEngineActions;
 
 class MockDocumentWorkspaceBloc
     extends MockBloc<DocumentWorkspaceEvent, DocumentWorkspaceState>
-    implements DocumentWorkspaceBloc {}
+    implements DocumentWorkspaceBloc;
 
-class FakeDocument extends Fake implements Document {}
+class FakeDocument extends Fake implements Document;
 
 void main() {
   late MockDocumentEngineFactory engineFactory;
@@ -31,8 +31,8 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(FakeDocument());
-    registerFallbackValue(DocumentEngineConfig());
-    registerFallbackValue(DocumentWorkspaceStarted());
+    registerFallbackValue(const DocumentEngineConfig());
+    registerFallbackValue(const DocumentWorkspaceStarted());
   });
 
   setUp(() {
@@ -59,7 +59,7 @@ void main() {
 
     when(() => engine.document).thenReturn(document);
     when(() => engine.snapshot).thenReturn(
-      const DocumentEngineSnapshot(currentPage: 0, pageCount: 0, zoom: 1.0),
+      const DocumentEngineSnapshot(currentPage: 0, pageCount: 0, zoom: 1),
     );
   });
 
@@ -110,11 +110,6 @@ void main() {
         currentPage: 1,
         pageCount: 10,
         currentZoom: 1,
-        selectedTool: WorkspaceTool.select,
-        selectedPanel: null,
-        searchState: SearchState(),
-        bookmarks: [],
-        annotations: [],
       ),
     );
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());

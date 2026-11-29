@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/compress_pdf/compress_pdf.dart
 import '../../../../../helpers/helpers.dart';
 
 class MockCompressPdfCubit extends MockCubit<CompressPdfState>
-    implements CompressPdfCubit {}
+    implements CompressPdfCubit;
 
 void main() {
   late MockCompressPdfCubit cubit;
@@ -26,7 +26,7 @@ void main() {
 
   group('CompressPdfPage', () {
     testWidgets('renders the compress PDF view', (tester) async {
-      when(() => cubit.state).thenReturn(CompressPdfState());
+      when(() => cubit.state).thenReturn(const CompressPdfState());
 
       await pumpApp(tester, const CompressPdfPage());
 

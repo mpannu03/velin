@@ -5,6 +5,6 @@ class HomeMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text('Home Mobile Layout');
+    return const Text('Home Mobile Layout');
   }
 }

@@ -55,7 +55,8 @@ extension SplitPdfMapper on SplitPdfToolInput {
           file: File(filePath),
           mode: mode,
           selections: [
-            for (final value in selections) PageSelectionParser().parse(value),
+            for (final value in selections)
+              const PageSelectionParser().parse(value),
           ],
         );
 

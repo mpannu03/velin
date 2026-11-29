@@ -1,6 +1,6 @@
 import 'package:uuid/uuid.dart';
 
-import 'document_type.dart';
+import 'package:velin/core/document/document_type.dart';
 
 export 'document_repository.dart';
 export 'document_service.dart';

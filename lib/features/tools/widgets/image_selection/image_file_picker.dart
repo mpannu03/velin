@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/widgets/image_selection/image_file_picker_grid.dart';
+import 'package:velin/features/tools/widgets/image_selection/image_file_picker_item.dart';
+import 'package:velin/features/tools/widgets/image_selection/image_picker_view_mode.dart';
+import 'package:velin/features/tools/widgets/tool_section_card.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import '../tool_section_card.dart';
-import 'image_file_picker_grid.dart';
-import 'image_file_picker_item.dart';
-import 'image_picker_view_mode.dart';
 
 /// Picker for image based tools.
 ///

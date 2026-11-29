@@ -31,10 +31,7 @@ void main() {
     });
 
     test('validates input file', () {
-      expect(
-        const AddWatermarkState(inputFilePath: null).hasInputFile,
-        isFalse,
-      );
+      expect(const AddWatermarkState().hasInputFile, isFalse);
       expect(const AddWatermarkState(inputFilePath: '').hasInputFile, isFalse);
       expect(
         const AddWatermarkState(inputFilePath: '   ').hasInputFile,
@@ -71,7 +68,7 @@ void main() {
     });
 
     test('validates selection according to scope', () {
-      const allPages = AddWatermarkState(scope: WatermarkPageScope.allPages);
+      const allPages = AddWatermarkState();
 
       expect(allPages.hasValidSelection, isFalse);
       expect(allPages.hasValidScopeConfig, isTrue);
@@ -93,37 +90,16 @@ void main() {
     });
 
     test('validates text watermark content', () {
-      expect(
-        const AddWatermarkState(
-          type: WatermarkType.text,
-          text: 'CONFIDENTIAL',
-        ).hasWatermarkContent,
-        isTrue,
-      );
+      expect(const AddWatermarkState().hasWatermarkContent, isTrue);
 
-      expect(
-        const AddWatermarkState(
-          type: WatermarkType.text,
-          text: '',
-        ).hasWatermarkContent,
-        isFalse,
-      );
+      expect(const AddWatermarkState(text: '').hasWatermarkContent, isFalse);
 
-      expect(
-        const AddWatermarkState(
-          type: WatermarkType.text,
-          text: '   ',
-        ).hasWatermarkContent,
-        isFalse,
-      );
+      expect(const AddWatermarkState(text: '   ').hasWatermarkContent, isFalse);
     });
 
     test('validates image watermark content', () {
       expect(
-        const AddWatermarkState(
-          type: WatermarkType.image,
-          imageFilePath: null,
-        ).hasWatermarkContent,
+        const AddWatermarkState(type: WatermarkType.image).hasWatermarkContent,
         isFalse,
       );
 
@@ -166,8 +142,6 @@ void main() {
         inputFilePath: '/input/source.pdf',
         outputDirectory: '/output',
         outputFileName: 'watermarked.pdf',
-        text: 'CONFIDENTIAL',
-        colorHex: '#808080',
       );
 
       expect(state.canApplyWatermark, isTrue);
@@ -211,7 +185,6 @@ void main() {
         inputFilePath: '  /input/source.pdf  ',
         outputDirectory: '  /output/  ',
         outputFileName: '  result.pdf  ',
-        text: 'CONFIDENTIAL',
         colorHex: '#ff0000',
       );
 

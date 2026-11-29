@@ -167,7 +167,6 @@ void main() {
             outputFileName: 'converted.pdf',
             outputDirectory: '/documents',
             isSubmitting: true,
-            canConvert: false,
           ),
         ),
       );

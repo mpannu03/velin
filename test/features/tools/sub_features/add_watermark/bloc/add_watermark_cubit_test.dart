@@ -15,15 +15,15 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockAddWatermarkEngine extends Mock implements AddWatermarkEngine {}
+class MockAddWatermarkEngine extends Mock implements AddWatermarkEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
-class FakeAddWatermarkInput extends Fake implements AddWatermarkInput {}
+class FakeAddWatermarkInput extends Fake implements AddWatermarkInput;
 
 void main() {
   late MockDocumentFilePicker filePicker;
@@ -244,7 +244,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeType updates type',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeType(WatermarkType.image),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -257,14 +257,14 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeType does nothing when unchanged',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeType(WatermarkType.text),
       expect: () => <AddWatermarkState>[],
     );
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'updateText updates text',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.updateText('DRAFT'),
       expect: () => [
         isA<AddWatermarkState>().having((state) => state.text, 'text', 'DRAFT'),
@@ -273,7 +273,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeFontName updates font',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeFontName('Helvetica-Bold'),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -286,7 +286,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeFontSize clamps value',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeFontSize(500),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -299,7 +299,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeOpacity clamps value',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeOpacity(-1),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -312,7 +312,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeRotation clamps value',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeRotation(500),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -325,7 +325,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changePosition updates position',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changePosition(WatermarkPosition.topLeft),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -338,7 +338,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeXOffset clamps value',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeXOffset(500),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -351,7 +351,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeYOffset clamps value',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeYOffset(-500),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -364,7 +364,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeImageWidthPercent clamps value',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeImageWidthPercent(500),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -377,7 +377,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeLayer updates layer',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeLayer(WatermarkLayer.background),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -390,7 +390,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'changeScope updates scope',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeScope(WatermarkPageScope.selectedPages),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -403,7 +403,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'updateSelection updates selection',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.updateSelection('1-3,7'),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -416,7 +416,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'updateOutputFileName normalizes filename',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.updateOutputFileName('output'),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -431,7 +431,7 @@ void main() {
   group('changeColorHex', () {
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'normalizes a valid color',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.changeColorHex('  #ff00aa  '),
       expect: () => [
         isA<AddWatermarkState>().having(
@@ -444,8 +444,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'rejects an invalid color and shows warning',
-      build: () =>
-          buildCubit(state: const AddWatermarkState(colorHex: '#808080')),
+      build: buildCubit,
       act: (cubit) => cubit.changeColorHex('not-a-color'),
       expect: () => <AddWatermarkState>[],
       verify: (_) {
@@ -551,7 +550,7 @@ void main() {
 
     blocTest<AddWatermarkCubit, AddWatermarkState>(
       'shows warning when input file is missing',
-      build: () => buildCubit(),
+      build: buildCubit,
       act: (cubit) => cubit.applyWatermark(),
       expect: () => <AddWatermarkState>[],
       verify: (_) {
@@ -627,7 +626,6 @@ void main() {
         state: const AddWatermarkState(
           inputFilePath: '/documents/input.pdf',
           scope: WatermarkPageScope.selectedPages,
-          selection: '',
         ),
       ),
       act: (cubit) => cubit.applyWatermark(),

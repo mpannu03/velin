@@ -111,7 +111,6 @@ void main() {
           viewModel: createViewModel(
             inputFilePath: '/documents/sample.pdf',
             isSubmitting: true,
-            canExtract: false,
           ),
         ),
       );

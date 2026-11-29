@@ -5,7 +5,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 
-import '../home.dart';
+import 'package:velin/features/home/home.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -25,7 +25,7 @@ class HomePage extends StatelessWidget {
               viewModel: HomeViewModel(
                 recentDocuments: state.recentDocuments,
                 isOpening: state.isOpening,
-                onRecentDocumentSelected: (RecentDocument document) {
+                onRecentDocumentSelected: (document) {
                   bloc.add(HomeRecentDocumentSelected(document));
                 },
                 onOpenDocument: () => bloc.add(const HomeOpenRequested()),

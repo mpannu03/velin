@@ -9,15 +9,15 @@ import 'package:velin/features/document_workspace/document_workspace.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/shared/effects/effects.dart';
 
-class MockDocumentEngine extends Mock implements DocumentEngine {}
+class MockDocumentEngine extends Mock implements DocumentEngine;
 
-class MockTextSearchCapability extends Mock implements TextSearchCapability {}
+class MockTextSearchCapability extends Mock implements TextSearchCapability;
 
-class MockRecentDocumentService extends Mock implements RecentDocumentService {}
+class MockRecentDocumentService extends Mock implements RecentDocumentService;
 
-class MockDictionaryService extends Mock implements DictionaryService {}
+class MockDictionaryService extends Mock implements DictionaryService;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late MockDocumentEngine engine;
@@ -54,7 +54,7 @@ void main() {
         .thenReturn(Document(path: '/test/path.pdf', type: DocumentType.pdf));
 
     when(() => engine.snapshot).thenReturn(
-      const DocumentEngineSnapshot(currentPage: 0, pageCount: 0, zoom: 1.0),
+      const DocumentEngineSnapshot(currentPage: 0, pageCount: 0, zoom: 1),
     );
 
     when(() => engine.capabilities)
@@ -86,7 +86,7 @@ void main() {
 
   blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
     'starts with an empty loaded workspace',
-    build: () => buildBloc(),
+    build: buildBloc,
     act: (bloc) => bloc.add(const DocumentWorkspaceStarted()),
     expect: () => [isA<DocumentWorkspaceOpening>()],
   );

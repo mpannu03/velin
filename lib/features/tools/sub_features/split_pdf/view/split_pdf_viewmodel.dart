@@ -10,7 +10,6 @@ class SplitPdfViewModel {
     required this.pageCount,
     required this.outputDirectory,
     required this.isSubmitting,
-    this.task,
     required this.canSplit,
     required this.onPickFile,
     required this.onModeChanged,
@@ -20,6 +19,7 @@ class SplitPdfViewModel {
     required this.onRemoveSelection,
     required this.onChooseOutputFolder,
     required this.onSplit,
+    this.task,
   });
 
   final String? inputFilePath;

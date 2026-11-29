@@ -240,7 +240,6 @@ void main() {
           viewModel: createViewModel(
             inputFilePath: '/documents/input.pdf',
             isSubmitting: true,
-            canProtect: false,
           ),
         ),
       );

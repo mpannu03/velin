@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
-import '../bloc/bloc.dart';
-import '../models/models.dart';
+import 'package:velin/features/document_workspace/bloc/bloc.dart';
+import 'package:velin/features/document_workspace/models/models.dart';
 
 class DocumentWorkspaceViewModel {
   const DocumentWorkspaceViewModel({

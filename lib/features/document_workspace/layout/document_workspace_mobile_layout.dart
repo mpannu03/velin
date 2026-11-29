@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../view/view.dart';
+import 'package:velin/features/document_workspace/view/view.dart';
 
 class DocumentWorkspaceMobileLayout extends StatelessWidget {
   const DocumentWorkspaceMobileLayout({required this.viewModel, super.key});

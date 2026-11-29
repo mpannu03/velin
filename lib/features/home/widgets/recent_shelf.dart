@@ -23,7 +23,7 @@ class RecentShelf extends StatelessWidget {
   final int maxItems;
 
   static const _minItemWidth = 148.0;
-  static const _gap = AppSpacing.xl;
+  static const double _gap = AppSpacing.xl;
 
   /// How many covers fit in [width]; the layout uses it to leave those
   /// documents out of the table below.

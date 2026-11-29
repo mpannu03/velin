@@ -10,9 +10,9 @@ void main() {
     testWidgets('renders nothing when tools are empty', (tester) async {
       await pumpApp(
         tester,
-        ToolCategorySection(
+        const ToolCategorySection(
           category: ToolCategory.edit,
-          tools: const [],
+          tools: [],
           onToolTap: _noop,
         ),
       );

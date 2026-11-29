@@ -7,7 +7,7 @@ import 'package:velin/app/shell/widgets/widgets.dart';
 import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
-class MockAppCommandHandler extends Mock implements AppCommandHandler {}
+class MockAppCommandHandler extends Mock implements AppCommandHandler;
 
 void main() {
   late MockAppCommandHandler handler;

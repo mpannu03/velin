@@ -8,7 +8,7 @@ import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/isolate/run_in_background.dart';
 
-import 'image_to_pdf_input.dart';
+import 'package:velin/engine/tools/image_to_pdf_input.dart';
 
 class ImageToPdfEngine {
   const ImageToPdfEngine();

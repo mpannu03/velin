@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:velin/engine/engine.dart';
 
-import 'add_watermark_input.dart';
+import 'package:velin/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart';
 
 class AddWatermarkState {
   const AddWatermarkState({
@@ -73,8 +73,7 @@ class AddWatermarkState {
 
   bool get hasValidSelection => selection.trim().isNotEmpty;
 
-  bool get hasValidScopeConfig =>
-      scope.requiresSelection ? hasValidSelection : true;
+  bool get hasValidScopeConfig => !scope.requiresSelection || hasValidSelection;
 
   /// The image watermark is only used by [WatermarkType.image].
   bool get hasWatermarkContent => type == WatermarkType.text

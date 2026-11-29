@@ -10,7 +10,7 @@ enum RotatePdfDirection {
   upsideDown(degrees: 180),
   counterClockwise90(degrees: 270);
 
-  const RotatePdfDirection({required this.degrees});
+  RotatePdfDirection({required this.degrees});
 
   /// Clockwise angle in degrees, as expected by [RotatePdfEngine].
   final int degrees;
@@ -54,7 +54,7 @@ class RotatePdfToolInput {
       throw const EmptyPageSelectionError();
     }
 
-    return PageSelectionParser().parse(selection);
+    return const PageSelectionParser().parse(selection);
   }
 
   RotatePdfToolInput copyWith({

@@ -16,13 +16,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockExtractPdfEngine extends Mock implements ExtractPdfEngine {}
+class MockExtractPdfEngine extends Mock implements ExtractPdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -36,7 +36,7 @@ void main() {
     registerFallbackValue(const UnexpectedFailure());
     registerLocalizedMessageFallback();
     registerFallbackValue(File('input.pdf'));
-    registerFallbackValue(PageSelection([]));
+    registerFallbackValue(const PageSelection([]));
   });
 
   setUp(() {
@@ -425,7 +425,6 @@ void main() {
           pageSelection: '1-3,5',
           outputDirectory: '/documents/',
           outputFileName: 'extracted.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -555,7 +554,6 @@ void main() {
           pageSelection: '1-3',
           outputDirectory: '/documents',
           outputFileName: 'extracted.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -610,7 +608,6 @@ void main() {
           pageSelection: '1',
           outputDirectory: '/documents',
           outputFileName: 'extracted.pdf',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {

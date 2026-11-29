@@ -9,7 +9,7 @@ void main() {
     testWidgets('renders title and child', (tester) async {
       await pumpApp(
         tester,
-        PanelShell(title: 'Bookmarks', child: const Text('Panel content')),
+        const PanelShell(title: 'Bookmarks', child: Text('Panel content')),
       );
 
       expect(find.text('Bookmarks'), findsOneWidget);
@@ -19,10 +19,10 @@ void main() {
     testWidgets('renders trailing widget when provided', (tester) async {
       await pumpApp(
         tester,
-        PanelShell(
+        const PanelShell(
           title: 'Bookmarks',
-          trailing: const Icon(Icons.close),
-          child: const SizedBox(),
+          trailing: Icon(Icons.close),
+          child: SizedBox(),
         ),
       );
 
@@ -34,7 +34,7 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        PanelShell(title: 'Bookmarks', child: const SizedBox()),
+        const PanelShell(title: 'Bookmarks', child: SizedBox()),
       );
 
       expect(find.byIcon(Icons.close), findsNothing);

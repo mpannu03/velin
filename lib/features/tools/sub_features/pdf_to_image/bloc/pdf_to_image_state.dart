@@ -1,6 +1,6 @@
 import 'package:velin/engine/engine.dart';
 
-import 'pdf_to_image_input.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart';
 
 class PdfToImageState {
   const PdfToImageState({
@@ -42,8 +42,7 @@ class PdfToImageState {
 
   bool get hasValidSelection => selection.trim().isNotEmpty;
 
-  bool get hasValidScopeConfig =>
-      scope.requiresSelection ? hasValidSelection : true;
+  bool get hasValidScopeConfig => !scope.requiresSelection || hasValidSelection;
 
   bool get canConvert =>
       hasInputFile &&

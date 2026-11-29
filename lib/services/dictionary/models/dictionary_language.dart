@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'models.dart';
+import 'package:velin/services/dictionary/models/models.dart';
 
 class DictionaryLanguage {
   const DictionaryLanguage({
@@ -10,6 +10,18 @@ class DictionaryLanguage {
     required this.name,
     required this.partsOfSpeech,
   });
+  factory DictionaryLanguage.fromMap(Map<String, dynamic> map) {
+    return DictionaryLanguage(
+      code: map['code'] as String,
+      name: map['name'] as String,
+      partsOfSpeech: (map['partsOfSpeech'] as List)
+          .map((x) => DictionaryPartOfSpeech.fromMap(x as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  factory DictionaryLanguage.fromJson(String source) =>
+      DictionaryLanguage.fromMap(json.decode(source) as Map<String, dynamic>);
 
   /// ISO language code returned by Wiktionary, e.g. `en`.
   final String code;
@@ -27,20 +39,7 @@ class DictionaryLanguage {
     };
   }
 
-  factory DictionaryLanguage.fromMap(Map<String, dynamic> map) {
-    return DictionaryLanguage(
-      code: map['code'] as String,
-      name: map['name'] as String,
-      partsOfSpeech: (map['partsOfSpeech'] as List)
-          .map((x) => DictionaryPartOfSpeech.fromMap(x as Map<String, dynamic>))
-          .toList(),
-    );
-  }
-
   String toJson() => json.encode(toMap());
-
-  factory DictionaryLanguage.fromJson(String source) =>
-      DictionaryLanguage.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
   String toString() =>

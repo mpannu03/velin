@@ -2,10 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/reader/bloc/bloc.dart';
+import 'package:velin/features/reader/view/reader_view.dart';
+import 'package:velin/features/reader/view/reader_view_model.dart';
 import 'package:velin/shared/extensions/extensions.dart';
-
-import 'reader_view.dart';
-import 'reader_view_model.dart';
 
 class ReaderPage extends StatelessWidget {
   const ReaderPage({super.key});

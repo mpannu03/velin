@@ -53,7 +53,7 @@ void main() {
     testWidgets('hides output controls when there are no input files', (
       tester,
     ) async {
-      final viewModel = createViewModel(inputs: const [], hasInputFiles: false);
+      final viewModel = createViewModel();
 
       await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
@@ -125,7 +125,6 @@ void main() {
         inputs: [input('/documents/source.pdf')],
         hasInputFiles: true,
         isSubmitting: true,
-        canMerge: false,
       );
 
       await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
@@ -229,7 +228,7 @@ void main() {
       tester,
     ) async {
       final viewModel = createViewModel(
-        inputs: [MergePdfToolInput(filePath: '/documents/source.pdf')],
+        inputs: [const MergePdfToolInput(filePath: '/documents/source.pdf')],
         hasInputFiles: true,
       );
 

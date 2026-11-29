@@ -103,7 +103,7 @@ void main() {
 
     group('hasPassword', () {
       test('returns false for an empty password', () {
-        const state = DecryptPdfState(password: '');
+        const state = DecryptPdfState();
 
         expect(state.hasPassword, isFalse);
       });
@@ -137,7 +137,6 @@ void main() {
           inputFilePath: '/documents/protected.pdf',
           outputDirectory: '/documents/output',
           outputFileName: 'unlocked.pdf',
-          password: '',
         );
 
         expect(state.canDecrypt, isTrue);
@@ -227,7 +226,7 @@ void main() {
 
         expect(
           input.outputFilePath,
-          'C:\\documents\\output'
+          r'C:\documents\output'
           '${Platform.pathSeparator}'
           'unlocked.pdf',
         );

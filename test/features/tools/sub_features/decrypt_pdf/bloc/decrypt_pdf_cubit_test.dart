@@ -16,13 +16,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockDecryptPdfEngine extends Mock implements DecryptPdfEngine {}
+class MockDecryptPdfEngine extends Mock implements DecryptPdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -169,7 +169,7 @@ void main() {
       build: buildCubit,
       seed: () => const DecryptPdfState(password: 'secret'),
       act: (cubit) => cubit.updatePassword(null),
-      expect: () => [const DecryptPdfState(password: '')],
+      expect: () => [const DecryptPdfState()],
     );
   });
 

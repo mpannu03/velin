@@ -1,13 +1,12 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/document_workspace/models/models.dart';
+import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
+import 'package:velin/features/document_workspace/widgets/panel/page_indicator.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/utils/utils.dart';
 import 'package:velin/shared/widgets/widgets.dart';
-
-import '../models/models.dart';
-import '../view/document_workspace_view_model.dart';
-import 'panel/page_indicator.dart';
 
 /// The reader's single toolbar:
 ///

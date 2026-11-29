@@ -6,7 +6,7 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/task/task_context.dart';
 
-import 'decrypt_pdf_input.dart';
+import 'package:velin/engine/tools/decrypt_pdf_input.dart';
 
 class DecryptPdfEngine {
   const DecryptPdfEngine({required this._pdf});

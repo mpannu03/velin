@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'encrypt_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_input.dart';
 
 class EncryptPdfState {
   const EncryptPdfState({

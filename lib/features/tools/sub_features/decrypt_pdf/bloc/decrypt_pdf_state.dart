@@ -1,7 +1,6 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
-import 'decrypt_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/decrypt_pdf/bloc/decrypt_pdf_input.dart';
 
 class DecryptPdfState {
   const DecryptPdfState({

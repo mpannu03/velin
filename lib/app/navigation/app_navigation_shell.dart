@@ -1,13 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:velin/app/navigation/app_navigation.dart';
+import 'package:velin/app/navigation/desktop_navigation.dart';
+import 'package:velin/app/navigation/mobile_navigation.dart';
 import 'package:velin/app/shell/desktop_shell.dart';
 import 'package:velin/app/shell/mobile_shell.dart';
 import 'package:velin/core/platform/platform.dart';
-
-import 'app_navigation.dart';
-import 'desktop_navigation.dart';
-import 'mobile_navigation.dart';
 
 class AppNavigationShell extends StatelessWidget {
   const AppNavigationShell({required this.navigationShell, super.key});

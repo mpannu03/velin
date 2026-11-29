@@ -7,7 +7,7 @@ import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/page_selection/page_selection_error.dart';
 import 'package:velin/core/task/task_context.dart';
 
-import 'split_pdf_input.dart';
+import 'package:velin/engine/tools/split_pdf_input.dart';
 
 class SplitPdfEngine {
   const SplitPdfEngine();

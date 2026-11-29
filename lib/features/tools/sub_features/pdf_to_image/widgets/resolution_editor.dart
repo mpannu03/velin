@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/bloc.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/widgets/widgets.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import '../bloc/bloc.dart';
-import 'widgets.dart';
 
 class ResolutionEditor extends StatelessWidget {
   const ResolutionEditor({

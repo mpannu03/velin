@@ -31,7 +31,7 @@ class _MinimiseButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _WindowButtonShell(
       icon: Icons.remove,
-      onPressed: () => windowManager.minimize(),
+      onPressed: windowManager.minimize,
     );
   }
 }
@@ -122,7 +122,7 @@ class _CloseButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _WindowButtonShell(
       icon: Icons.close,
-      onPressed: () => windowManager.close(),
+      onPressed: windowManager.close,
       // The Windows close-button red, with a white glyph.
       hoverColor: const Color(0xFFC42B1C),
       hoverIconColor: Colors.white,

@@ -5,7 +5,7 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
-import 'pdf.dart';
+import 'package:velin/engine/pdf/pdf.dart';
 
 class PdfDocumentEngine implements DocumentEngine {
   PdfDocumentEngine({required this.document, PdfViewerController? controller})
@@ -39,7 +39,6 @@ class PdfDocumentEngine implements DocumentEngine {
         textSelection: true,
         search: true,
         bookmarks: true,
-        comments: false,
       );
 
   @override

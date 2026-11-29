@@ -11,7 +11,7 @@ import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/isolate/run_in_background.dart';
 
-import 'add_watermark_input.dart';
+import 'package:velin/engine/tools/add_watermark_input.dart';
 
 class AddWatermarkEngine {
   AddWatermarkEngine({required this._pdf});

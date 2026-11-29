@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
 import 'package:velin/core/page_selection/page_selection.dart';
@@ -38,7 +37,7 @@ extension MergePdfMapper on MergePdfToolInput {
 
     return MergePdfInput(
       file: File(filePath),
-      selection: PageSelectionParser().parse(selectionText),
+      selection: const PageSelectionParser().parse(selectionText),
     );
   }
 }

@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/merge_pdf/merge_pdf.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockMergePdfCubit extends MockCubit<MergePdfState>
-    implements MergePdfCubit {}
+    implements MergePdfCubit;
 
 void main() {
   late MockMergePdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<MergePdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('MergePdfPage', () {
     testWidgets('renders the merge PDF view', (tester) async {

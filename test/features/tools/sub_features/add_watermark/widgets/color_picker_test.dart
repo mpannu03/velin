@@ -101,11 +101,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          home: const Scaffold(
+          locale: Locale('en'),
+          home: Scaffold(
             body: ColorPicker(colorHex: '#ABCDEF', onColorHexChanged: _noop),
           ),
         ),

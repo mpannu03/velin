@@ -37,11 +37,7 @@ void main() {
       onPanelSelected: (panel) => calls.add('panel:${panel.name}'),
       onGotoPage: (page) => calls.add('goto:$page'),
       onPanelClosed: () => calls.add('panelClosed'),
-      searchState: SearchState(
-        results: const [],
-        currentIndex: null,
-        isLoading: false,
-      ),
+      searchState: const SearchState(),
       onTextSearch: (_, _) {},
       onClearSearch: () {},
       onTextSearchResultSelected: (_) {},
@@ -49,7 +45,7 @@ void main() {
       onBookmarkSelected: (_) {},
       annotations: const [],
       onAnnotationSelected: (_) {},
-      dictionaryState: DictionaryState(),
+      dictionaryState: const DictionaryState(),
       onDictionaryLookup: (_) {},
       onClearDictionary: () {},
     );

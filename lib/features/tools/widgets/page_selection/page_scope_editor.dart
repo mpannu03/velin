@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
+import 'package:velin/features/tools/widgets/helper_text.dart';
+import 'package:velin/features/tools/widgets/page_selection/page_selection_field.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import '../helper_text.dart';
-import 'page_selection_field.dart';
 
 /// Which-pages selector shared by every tool that can operate on a subset of
 /// pages.

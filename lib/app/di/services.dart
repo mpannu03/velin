@@ -36,7 +36,7 @@ void registerServiceDependencies() {
     () => AppCommandHandler(
       documentService: getIt<DocumentService>(),
       appEffectController: getIt<AppEffectController>(),
-      navigate: (location) => AppRouter.router.go(location),
+      navigate: AppRouter.router.go,
       windowManager: windowManager,
       logDirectory: getIt<AppLogging>().logDirectory,
     ),

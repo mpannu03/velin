@@ -3,7 +3,7 @@ import 'package:velin/core/recent/recent_document.dart';
 import 'package:velin/core/recent/recent_document_repository.dart';
 import 'package:velin/core/result/result.dart';
 
-import 'recent_database.dart';
+import 'package:velin/data/recent/drift/recent_database.dart';
 
 class DriftRecentDocumentRepository implements RecentDocumentRepository {
   DriftRecentDocumentRepository(this._database);

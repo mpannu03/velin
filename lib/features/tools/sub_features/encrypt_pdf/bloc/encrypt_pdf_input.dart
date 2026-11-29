@@ -12,7 +12,7 @@ enum EncryptPdfEncryptionLevel {
   aes128(PdfEncryptionLevel.aes128),
   rc4(PdfEncryptionLevel.rc4);
 
-  const EncryptPdfEncryptionLevel(this.level);
+  EncryptPdfEncryptionLevel(this.level);
 
   /// The engine level this option writes.
   final PdfEncryptionLevel level;
@@ -23,7 +23,7 @@ enum EncryptPdfPermissionPreset {
   readOnly(PdfPermissions.readOnly()),
   none(PdfPermissions.none());
 
-  const EncryptPdfPermissionPreset(this.permissions);
+  EncryptPdfPermissionPreset(this.permissions);
 
   /// The engine permissions this preset grants.
   final PdfPermissions permissions;

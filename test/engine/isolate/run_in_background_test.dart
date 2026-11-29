@@ -21,7 +21,7 @@ void main() {
     expect(await runInBackground(_sum, [1, 2, 3]), 6);
   });
 
-  test('ignores unsendable objects in the caller\'s scope', () async {
+  test("ignores unsendable objects in the caller's scope", () async {
     // A ReceivePort cannot be sent to another isolate. An inline
     // Isolate.run closure in this async function could capture it; the
     // helper's closure cannot.

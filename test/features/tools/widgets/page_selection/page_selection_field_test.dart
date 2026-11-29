@@ -155,11 +155,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          home: const Scaffold(body: PageSelectionField(value: '2-8, last')),
+          locale: Locale('en'),
+          home: Scaffold(body: PageSelectionField(value: '2-8, last')),
         ),
       );
 
@@ -177,11 +177,11 @@ void main() {
       await tester.enterText(find.byType(TextField), '1-5, 8');
 
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          home: const Scaffold(body: PageSelectionField(value: '1-5, 8')),
+          locale: Locale('en'),
+          home: Scaffold(body: PageSelectionField(value: '1-5, 8')),
         ),
       );
 

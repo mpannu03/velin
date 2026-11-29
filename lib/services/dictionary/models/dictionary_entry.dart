@@ -2,10 +2,21 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'models.dart';
+import 'package:velin/services/dictionary/models/models.dart';
 
 class DictionaryEntry {
   const DictionaryEntry({required this.word, required this.languages});
+  factory DictionaryEntry.fromMap(Map<String, dynamic> map) {
+    return DictionaryEntry(
+      word: map['word'] as String,
+      languages: (map['languages'] as List)
+          .map((x) => DictionaryLanguage.fromMap(x as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  factory DictionaryEntry.fromJson(String source) =>
+      DictionaryEntry.fromMap(json.decode(source) as Map<String, dynamic>);
 
   final String word;
   final List<DictionaryLanguage> languages;
@@ -17,19 +28,7 @@ class DictionaryEntry {
     };
   }
 
-  factory DictionaryEntry.fromMap(Map<String, dynamic> map) {
-    return DictionaryEntry(
-      word: map['word'] as String,
-      languages: (map['languages'] as List)
-          .map((x) => DictionaryLanguage.fromMap(x as Map<String, dynamic>))
-          .toList(),
-    );
-  }
-
   String toJson() => json.encode(toMap());
-
-  factory DictionaryEntry.fromJson(String source) =>
-      DictionaryEntry.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
   String toString() => 'DictionaryEntry(word: $word, languages: $languages)';

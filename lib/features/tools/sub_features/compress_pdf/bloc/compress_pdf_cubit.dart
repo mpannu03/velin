@@ -6,11 +6,10 @@ import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/bloc/compress_pdf_state.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
-
-import 'compress_pdf_input.dart';
-import 'compress_pdf_state.dart';
 
 class CompressPdfCubit extends Cubit<CompressPdfState>
     with ToolTaskRunner<CompressPdfState> {

@@ -56,7 +56,7 @@ class PdfToImageToolInput {
       throw const EmptyPageSelectionError();
     }
 
-    return PageSelectionParser().parse(selection);
+    return const PageSelectionParser().parse(selection);
   }
 
   PdfToImageToolInput copyWith({

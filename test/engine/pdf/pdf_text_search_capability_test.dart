@@ -4,7 +4,7 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/engine/engine.dart';
 
-class MockPdfTextSearcher extends Mock implements PdfTextSearcher {}
+class MockPdfTextSearcher extends Mock implements PdfTextSearcher;
 
 void main() {
   late MockPdfTextSearcher textSearcher;
@@ -48,8 +48,7 @@ void main() {
 
     verify(() => textSearcher.resetTextSearch()).called(1);
 
-    verify(() => textSearcher.startTextSearch('hello', caseInsensitive: true))
-        .called(1);
+    verify(() => textSearcher.startTextSearch('hello')).called(1);
 
     listener();
   });

@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/app/commands/app_command.dart';
+import 'package:velin/app/commands/app_command_handler.dart';
 import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/shared/extensions/extensions.dart';
-
-import 'app_command.dart';
-import 'app_command_handler.dart';
 
 /// Binds every [AppCommand] to its keyboard shortcut and handler for the
 /// whole app. Menus trigger commands with
@@ -35,7 +34,7 @@ class AppCommandScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget result = Actions(
+    final Widget result = Actions(
       actions: {
         AppCommandIntent: CallbackAction<AppCommandIntent>(
           onInvoke: (intent) {

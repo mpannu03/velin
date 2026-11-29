@@ -41,10 +41,7 @@ void main() {
     });
 
     testWidgets('shows page count editor for page count mode', (tester) async {
-      await pumpApp(
-        tester,
-        buildEditor(mode: SplitPdfMode.byPageCount, pageCount: '15'),
-      );
+      await pumpApp(tester, buildEditor(pageCount: '15'));
 
       expect(find.byType(ByPageCountEditor), findsOneWidget);
       expect(

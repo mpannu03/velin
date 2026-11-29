@@ -153,14 +153,8 @@ void main() {
 
     group('hasValidModeConfig', () {
       test('uses page count validation for page count mode', () {
-        const valid = SplitPdfState(
-          mode: SplitPdfMode.byPageCount,
-          pageCount: '10',
-        );
-        const invalid = SplitPdfState(
-          mode: SplitPdfMode.byPageCount,
-          pageCount: '0',
-        );
+        const valid = SplitPdfState(pageCount: '10');
+        const invalid = SplitPdfState(pageCount: '0');
 
         expect(valid.hasValidModeConfig, isTrue);
         expect(invalid.hasValidModeConfig, isFalse);
@@ -260,11 +254,9 @@ void main() {
       test('replaces provided values', () {
         const state = SplitPdfState(
           inputFilePath: '/documents/input.pdf',
-          mode: SplitPdfMode.byPageCount,
           selections: ['1-5'],
           pageCount: '10',
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         );
 
         final copied = state.copyWith(
@@ -328,7 +320,6 @@ void main() {
         selections: ['1-5', '10'],
         pageCount: '10',
         outputDirectory: '/documents/output',
-        isSubmitting: false,
       );
       const second = SplitPdfState(
         inputFilePath: '/documents/input.pdf',
@@ -336,7 +327,6 @@ void main() {
         selections: ['1-5', '10'],
         pageCount: '10',
         outputDirectory: '/documents/output',
-        isSubmitting: false,
       );
 
       expect(first, second);

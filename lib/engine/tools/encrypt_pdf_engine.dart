@@ -5,7 +5,7 @@ import 'package:pdf_manipulator/pdf_manipulator.dart' as manipulator;
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/task/task_context.dart';
 
-import 'encrypt_pdf_input.dart';
+import 'package:velin/engine/tools/encrypt_pdf_input.dart';
 
 class EncryptPdfEngine {
   const EncryptPdfEngine({required this._pdf});

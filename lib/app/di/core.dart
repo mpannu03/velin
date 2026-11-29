@@ -8,17 +8,15 @@ import 'package:velin/data/recent/recent.dart';
 import 'package:velin/shared/effects/effects.dart';
 
 void registerCoreDependencies() {
-  getIt.registerLazySingleton<DocumentFilePicker>(
-    () => DocumentFilePickerImpl(),
-  );
+  getIt.registerLazySingleton<DocumentFilePicker>(DocumentFilePickerImpl.new);
 
-  getIt.registerLazySingleton<AppEffectController>(() => AppEffectController());
+  getIt.registerLazySingleton<AppEffectController>(AppEffectController.new);
 
-  getIt.registerLazySingleton<TaskManager>(() => TaskManager());
+  getIt.registerLazySingleton<TaskManager>(TaskManager.new);
 
-  getIt.registerLazySingleton<Pdf>(() => Pdf());
+  getIt.registerLazySingleton<Pdf>(Pdf.new);
 
-  getIt.registerLazySingleton<RecentDatabase>(() => RecentDatabase());
+  getIt.registerLazySingleton<RecentDatabase>(RecentDatabase.new);
 
-  getIt.registerLazySingleton<http.Client>(() => http.Client());
+  getIt.registerLazySingleton<http.Client>(http.Client.new);
 }

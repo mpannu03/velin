@@ -15,7 +15,6 @@ class PdfToImageViewModel {
     required this.supportsQuality,
     required this.outputDirectory,
     required this.isSubmitting,
-    this.task,
     required this.canConvert,
     required this.onPickFile,
     required this.onScopeChanged,
@@ -27,6 +26,7 @@ class PdfToImageViewModel {
     required this.onChooseOutputFolder,
     required this.onConvert,
     required this.onBack,
+    this.task,
   });
 
   final String? inputFilePath;

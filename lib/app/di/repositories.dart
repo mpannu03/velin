@@ -6,7 +6,7 @@ import 'package:velin/data/recent/recent.dart';
 
 void registerRepositoryDependencies() {
   getIt.registerLazySingleton<DocumentRepository>(
-    () => DocumentRepositoryImpl(),
+    DocumentRepositoryImpl.new,
     dispose: (repository) => (repository as DocumentRepositoryImpl).dispose(),
   );
 
@@ -14,7 +14,5 @@ void registerRepositoryDependencies() {
     () => DriftRecentDocumentRepository(getIt<RecentDatabase>()),
   );
 
-  getIt.registerLazySingleton<ThumbnailRepository>(
-    () => FileThumbnailRepository(),
-  );
+  getIt.registerLazySingleton<ThumbnailRepository>(FileThumbnailRepository.new);
 }

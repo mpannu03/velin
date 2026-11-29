@@ -11,9 +11,9 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../helpers/helpers.dart';
 
-class MockDocumentService extends Mock implements DocumentService {}
+class MockDocumentService extends Mock implements DocumentService;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   setUpAll(() {

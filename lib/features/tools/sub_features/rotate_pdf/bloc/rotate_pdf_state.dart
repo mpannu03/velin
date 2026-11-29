@@ -1,4 +1,4 @@
-import 'rotate_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
 
 class RotatePdfState {
   const RotatePdfState({
@@ -33,8 +33,7 @@ class RotatePdfState {
 
   bool get hasValidSelection => selection.trim().isNotEmpty;
 
-  bool get hasValidScopeConfig =>
-      scope.requiresSelection ? hasValidSelection : true;
+  bool get hasValidScopeConfig => !scope.requiresSelection || hasValidSelection;
 
   bool get canRotate =>
       hasInputFile &&

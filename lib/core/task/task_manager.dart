@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:logging/logging.dart';
 import 'package:velin/core/error/error.dart';
 
-import 'task.dart';
+import 'package:velin/core/task/task.dart';
 
 final _log = Logger('velin.task');
 

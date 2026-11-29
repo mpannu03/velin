@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:screen_retriever/screen_retriever.dart';
+import 'package:velin/app/app.dart';
 import 'package:velin/app/commands/commands.dart';
 import 'package:velin/app/di/configure_dependencies.dart';
 import 'package:velin/core/app_info/app_info.dart';
@@ -18,8 +19,6 @@ import 'package:velin/core/logging/logging.dart';
 import 'package:velin/core/platform/open_files_channel.dart';
 import 'package:velin/core/window/window_placement.dart';
 import 'package:window_manager/window_manager.dart';
-
-import 'app/app.dart';
 
 final _log = Logger('velin.main');
 

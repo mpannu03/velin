@@ -10,13 +10,13 @@ import 'package:velin/features/reader/reader.dart';
 import '../../../helpers/helpers.dart';
 
 class MockReaderBloc extends MockBloc<ReaderEvent, ReaderState>
-    implements ReaderBloc {}
+    implements ReaderBloc;
 
 void main() {
   final getIt = GetIt.instance;
 
   setUpAll(() {
-    registerFallbackValue(ReaderStarted());
+    registerFallbackValue(const ReaderStarted());
   });
 
   group('ReaderPage', () {
@@ -55,7 +55,7 @@ void main() {
       whenListen(
         bloc,
         const Stream<ReaderState>.empty(),
-        initialState: ReaderLoaded(documents: []),
+        initialState: const ReaderLoaded(documents: []),
       );
 
       await pumpApp(tester, const ReaderPage());
@@ -80,7 +80,7 @@ void main() {
       whenListen(
         bloc,
         const Stream<ReaderState>.empty(),
-        initialState: ReaderLoaded(documents: []),
+        initialState: const ReaderLoaded(documents: []),
       );
 
       await pumpApp(tester, const ReaderPage());

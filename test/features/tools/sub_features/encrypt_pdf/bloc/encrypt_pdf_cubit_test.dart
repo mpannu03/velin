@@ -16,13 +16,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockEncryptPdfEngine extends Mock implements EncryptPdfEngine {}
+class MockEncryptPdfEngine extends Mock implements EncryptPdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -481,7 +481,7 @@ void main() {
         );
         expect(input.userPassword, 'user-secret');
         expect(input.level, PdfEncryptionLevel.aes256);
-        expect(input.permissions, PdfPermissions.all());
+        expect(input.permissions, const PdfPermissions.all());
 
         expect(input.ownerPassword, isNotEmpty);
         expect(input.ownerPassword.length, 32);
@@ -539,7 +539,7 @@ void main() {
 
         when(
           () => encryptPdfEngine.encrypt(any(), context: any(named: 'context')),
-        ).thenThrow(PdfPasswordRequired());
+        ).thenThrow(const PdfPasswordRequired());
 
         return buildCubit();
       },

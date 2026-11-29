@@ -1,4 +1,4 @@
-import 'task_status.dart';
+import 'package:velin/core/task/task_status.dart';
 
 export 'task_context.dart';
 export 'task_manager.dart';

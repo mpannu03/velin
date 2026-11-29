@@ -16,8 +16,8 @@ class DesktopNavigation extends StatelessWidget {
   static const _containerPadding = 3.0;
   static const _iconSize = 16.0;
   static const _horizontalItemPadding = 12.0;
-  static const _radius = AppRadius.lg;
-  static const _segmentRadius = AppRadius.md;
+  static const double _radius = AppRadius.lg;
+  static const double _segmentRadius = AppRadius.md;
 
   /// Measures the widest segment so the pill has a uniform width.
   double _measureSegmentWidth(TextStyle? textStyle, BuildContext context) {

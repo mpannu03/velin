@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/platform/platform.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
-import 'app_effect.dart';
-import 'app_effect_controller.dart';
+import 'package:velin/shared/effects/app_effect.dart';
+import 'package:velin/shared/effects/app_effect_controller.dart';
 
 class AppEffectListener extends StatefulWidget {
   const AppEffectListener({

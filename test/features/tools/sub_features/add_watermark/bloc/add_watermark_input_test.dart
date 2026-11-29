@@ -43,7 +43,6 @@ void main() {
         const AddWatermarkToolInput(
           filePath: filePath,
           outputFilePath: outputPath,
-          type: WatermarkType.text,
           text: 'Draft',
         ).hasWatermarkContent,
         isTrue,
@@ -53,7 +52,6 @@ void main() {
         const AddWatermarkToolInput(
           filePath: filePath,
           outputFilePath: outputPath,
-          type: WatermarkType.text,
           text: '   ',
         ).hasWatermarkContent,
         isFalse,
@@ -115,8 +113,6 @@ void main() {
       const input = AddWatermarkToolInput(
         filePath: filePath,
         outputFilePath: outputPath,
-        scope: WatermarkPageScope.allPages,
-        selection: '',
       );
 
       expect(input.parsedSelection, isNull);
@@ -219,7 +215,6 @@ void main() {
       const input = AddWatermarkToolInput(
         filePath: filePath,
         outputFilePath: outputPath,
-        type: WatermarkType.text,
         text: 'Confidential',
         fontName: 'Helvetica',
         fontSize: 36,

@@ -8,6 +8,6 @@ class MergePdfMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text('Mobile Layout');
+    return const Text('Mobile Layout');
   }
 }

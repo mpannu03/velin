@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/features/document_workspace/bloc/bloc.dart';
+import 'package:velin/features/document_workspace/models/models.dart';
+import 'package:velin/features/document_workspace/widgets/panel/panel.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/widgets/widgets.dart';
-
-import '../../bloc/bloc.dart';
-import '../../models/models.dart';
-import 'panel.dart';
 
 class DocumentWorkspacePanel extends StatelessWidget {
   const DocumentWorkspacePanel({

@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/widgets/image_selection/image_file_picker_item.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-
-import 'image_file_picker_item.dart';
 
 /// Grid presentation of the selected images.
 ///
@@ -23,7 +22,7 @@ class ImageFilePickerGrid extends StatelessWidget {
 
   final double maxCrossAxisExtent;
 
-  static const _spacing = AppSpacing.sm;
+  static const double _spacing = AppSpacing.sm;
   static const _maxColumns = 6;
 
   @override

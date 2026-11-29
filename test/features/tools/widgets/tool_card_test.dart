@@ -61,7 +61,7 @@ void main() {
 }
 
 ToolDefinition _createTool() {
-  return ToolDefinition(
+  return const ToolDefinition(
     id: ToolId.mergePdf,
     category: ToolCategory.edit,
     icon: Icons.merge_type,

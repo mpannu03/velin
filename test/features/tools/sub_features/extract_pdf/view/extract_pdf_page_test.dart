@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/extract_pdf/extract_pdf.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockExtractPdfCubit extends MockCubit<ExtractPdfState>
-    implements ExtractPdfCubit {}
+    implements ExtractPdfCubit;
 
 void main() {
   late MockExtractPdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<ExtractPdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('ExtractPdfPage', () {
     testWidgets('renders the extract PDF view', (tester) async {

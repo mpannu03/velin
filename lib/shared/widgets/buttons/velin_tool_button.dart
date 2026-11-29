@@ -24,7 +24,7 @@ class VelinToolButton extends StatelessWidget {
       child: IconButton(
         onPressed: onPressed,
         icon: Icon(icon, size: 16),
-        padding: EdgeInsets.all(AppSpacing.xs),
+        padding: const EdgeInsets.all(AppSpacing.xs),
         style: IconButton.styleFrom(
           minimumSize: Size.zero,
           shape: RoundedRectangleBorder(

@@ -7,7 +7,7 @@ Future<void> pumpApp(WidgetTester tester, Widget child) async {
     MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: Locale('en'),
+      locale: const Locale('en'),
       home: Scaffold(body: child),
     ),
   );

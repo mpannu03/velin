@@ -1,7 +1,7 @@
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
-import 'pdf/pdf_document_engine.dart';
+import 'package:velin/engine/pdf/pdf_document_engine.dart';
 
 class DocumentEngineFactory {
   const DocumentEngineFactory();

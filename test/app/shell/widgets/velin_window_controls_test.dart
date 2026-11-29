@@ -4,7 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:velin/app/shell/widgets/widgets.dart';
 import 'package:window_manager/window_manager.dart';
 
-class MockWindowManager extends Mock implements WindowManager {}
+class MockWindowManager extends Mock implements WindowManager;
 
 void main() {
   late MockWindowManager windowManager;

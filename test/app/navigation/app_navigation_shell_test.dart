@@ -52,7 +52,7 @@ void main() {
       MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: Locale('en'),
+        locale: const Locale('en'),
         routerConfig: router,
       ),
     );

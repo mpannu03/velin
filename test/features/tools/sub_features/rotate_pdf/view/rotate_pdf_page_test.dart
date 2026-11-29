@@ -8,7 +8,7 @@ import 'package:velin/features/tools/sub_features/rotate_pdf/rotate_pdf.dart';
 import '../../../../../helpers/helpers.dart';
 
 class MockRotatePdfCubit extends MockCubit<RotatePdfState>
-    implements RotatePdfCubit {}
+    implements RotatePdfCubit;
 
 void main() {
   late MockRotatePdfCubit cubit;
@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<RotatePdfCubit>(() => cubit);
   });
 
-  tearDown(() {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('RotatePdfPage', () {
     testWidgets('renders the rotate pdf view', (tester) async {

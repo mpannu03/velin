@@ -10,9 +10,9 @@ import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/data/document/document_service_impl.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockDocumentRepository extends Mock implements DocumentRepository {}
+class MockDocumentRepository extends Mock implements DocumentRepository;
 
 void main() {
   late MockDocumentFilePicker filePicker;
@@ -231,7 +231,7 @@ void main() {
 
   group('watch', () {
     test('returns repository stream', () {
-      final stream = Stream<List<Document>>.empty();
+      const stream = Stream<List<Document>>.empty();
 
       when(() => repository.watch()).thenAnswer((_) => stream);
 

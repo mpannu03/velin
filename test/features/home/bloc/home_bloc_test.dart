@@ -10,11 +10,11 @@ import 'package:velin/core/result/result.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/shared/effects/effects.dart';
 
-class MockRecentDocumentService extends Mock implements RecentDocumentService {}
+class MockRecentDocumentService extends Mock implements RecentDocumentService;
 
-class MockDocumentService extends Mock implements DocumentService {}
+class MockDocumentService extends Mock implements DocumentService;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late MockRecentDocumentService recentDocumentService;
@@ -26,7 +26,7 @@ void main() {
     path: '/docs/report.pdf',
     pageCount: 12,
     currentPage: 3,
-    lastOpenedAt: DateTime(2026, 11, 1),
+    lastOpenedAt: DateTime(2026, 11),
     documentType: DocumentType.pdf,
   );
   final document = Document(path: '/docs/report.pdf', type: DocumentType.pdf);

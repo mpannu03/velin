@@ -5,15 +5,15 @@ abstract interface class BookmarkCapability {
 }
 
 class Bookmark {
-  final String id;
-  final String title;
-  final int page;
-  final List<Bookmark> children;
-
   Bookmark({
     required this.id,
     required this.title,
     required this.page,
     this.children = const [],
   });
+
+  final String id;
+  final String title;
+  final int page;
+  final List<Bookmark> children;
 }

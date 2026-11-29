@@ -15,13 +15,13 @@ import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';
 
-class MockDocumentFilePicker extends Mock implements DocumentFilePicker {}
+class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
-class MockSplitPdfEngine extends Mock implements SplitPdfEngine {}
+class MockSplitPdfEngine extends Mock implements SplitPdfEngine;
 
-class MockTaskManager extends Mock implements TaskManager {}
+class MockTaskManager extends Mock implements TaskManager;
 
-class MockAppEffectController extends Mock implements AppEffectController {}
+class MockAppEffectController extends Mock implements AppEffectController;
 
 void main() {
   late AppLocalizations l10n;
@@ -35,7 +35,9 @@ void main() {
     registerFallbackValue(const UnexpectedFailure());
     registerLocalizedMessageFallback();
     registerFallbackValue(File('input.pdf'));
-    registerFallbackValue(SplitPdfToolInput(filePath: '/documents/input.pdf'));
+    registerFallbackValue(
+      const SplitPdfToolInput(filePath: '/documents/input.pdf'),
+    );
     registerFallbackValue(
       SplitPdfInput(file: File('input.pdf'), mode: SplitPdfMode.byPageCount),
     );
@@ -477,7 +479,6 @@ void main() {
       },
       seed: () => const SplitPdfState(
         inputFilePath: '/documents/input.pdf',
-        mode: SplitPdfMode.byPageCount,
         pageCount: '10',
         outputDirectory: '/documents/output',
       ),
@@ -485,17 +486,14 @@ void main() {
       expect: () => [
         const SplitPdfState(
           inputFilePath: '/documents/input.pdf',
-          mode: SplitPdfMode.byPageCount,
           pageCount: '10',
           outputDirectory: '/documents/output',
           isSubmitting: true,
         ),
         const SplitPdfState(
           inputFilePath: '/documents/input.pdf',
-          mode: SplitPdfMode.byPageCount,
           pageCount: '10',
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -577,7 +575,6 @@ void main() {
           mode: SplitPdfMode.bySelection,
           selections: ['1-5', '10', 'odd'],
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -643,7 +640,6 @@ void main() {
           inputFilePath: '/documents/input.pdf',
           mode: SplitPdfMode.extractAllPages,
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -707,7 +703,6 @@ void main() {
           inputFilePath: '/documents/input.pdf',
           pageCount: '10',
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {
@@ -753,7 +748,6 @@ void main() {
           inputFilePath: '/documents/input.pdf',
           pageCount: '10',
           outputDirectory: '/documents/output',
-          isSubmitting: false,
         ),
       ],
       verify: (_) {

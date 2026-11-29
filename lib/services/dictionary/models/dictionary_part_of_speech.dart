@@ -1,9 +1,9 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// ignore_for_file: sort_constructors_first
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'models.dart';
+import 'package:velin/services/dictionary/models/models.dart';
 
 class DictionaryPartOfSpeech {
   const DictionaryPartOfSpeech({required this.name, required this.definitions});

@@ -32,7 +32,7 @@ class DocumentServiceImpl implements DocumentService {
         return Failure(failure);
       case Success(data: null):
         return const Success(null);
-      case Success(data: final String data):
+      case Success(:final String data):
         path = data;
     }
 
