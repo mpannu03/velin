@@ -71,6 +71,14 @@ flutter test --exclude-tags pdfium
 
 Tests tagged `pdfium` load the real native PDF libraries. Run them with `flutter test --tags pdfium test/engine`; CI runs them on Windows, macOS and Linux.
 
+Check for copy-pasted code (needs Node.js; CI runs it too):
+
+```
+npx --yes jscpd@5.4.3
+```
+
+It fails when duplicated lines grow past the `threshold` in `.jscpd.json`. Extract a shared helper instead of copying; lower the threshold when you remove duplication.
+
 Format the code:
 
 ```
@@ -101,11 +109,12 @@ lib/
 
 Contains application-level concerns such as:
 
-* Application configuration
-* Routing
-* Theme
-* Application effects
+* Application configuration and the dependency-injection composition root (`app/di`)
+* Routing and navigation
+* The desktop shell and app commands
 * Global application behavior
+
+`app` is the only layer (with `main.dart`) that may import every other layer.
 
 ### `core`
 
@@ -173,9 +182,21 @@ User-facing strings should be defined through the project's ARB localization fil
 
 ### `shared`
 
-Contains reusable UI components, extensions, and utilities that are appropriate for use across multiple features.
+Contains reusable UI components, the theme and design tokens (`shared/theme`), app effects such as snackbars and confirmations (`shared/effects`), extensions, and utilities that are appropriate for use across multiple features.
 
 Avoid placing feature-specific code in `shared`.
+
+### Enforced rules
+
+`test/architecture/architecture_test.dart` checks these on every test run:
+
+* **Layers import downwards only.** `core` imports only `core`; `engine`, `data` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `engine`, `services` and `l10n`.
+* **Features use each other only through their public barrel**, `lib/features/<name>/<name>.dart`, never another feature's internals.
+* **Feature widgets are dumb.** Files under a feature's `widgets/` never import a bloc or `flutter_bloc`; they get data and callbacks through constructor arguments. Only `view/` (and `layout/`) connect to blocs.
+* **Files stay short**: at most 300 lines for UI (`widgets/`, `view/`, `layout/`, `shell/`, `navigation/`) and 400 for everything else. Split the file when it grows.
+* **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`.
+
+Existing violations are listed in allow-lists at the top of that test. The lists may only shrink: when you fix an entry, the test fails until you remove it. Never add to them to make a change pass; fix the code instead.
 
 ## State Management
 
@@ -195,7 +216,7 @@ Avoid introducing another state-management framework unless there is a strong ar
 
 Velin uses `get_it` for dependency injection.
 
-Dependencies should be registered through the existing application dependency-injection setup rather than instantiated directly throughout the UI.
+Dependencies are registered in the composition root, `lib/app/di`, rather than instantiated directly throughout the UI. Pages read them from the `getIt` locator in `lib/core/di/injection.dart`.
 
 Pages are responsible for creating the feature-level orchestration needed by that page, while reusable services, data components, and engines should be provided through dependency injection.
 
