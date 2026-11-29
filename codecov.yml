@@ -1,13 +1,11 @@
+# Reports only. The coverage floor is enforced in CI by
+# tool/check_coverage.dart against tool/coverage_floor.txt.
 coverage:
   status:
-    # Floor: total coverage may not drop below main's. The small threshold
-    # absorbs rounding, not real drops.
     project:
       default:
-        target: auto
-        threshold: 0.1%
-    # Coverage of the lines a pull request adds or changes: reported, not
-    # enforced (the project floor already catches untested changes).
+        informational: true
+    # Coverage of the lines a pull request adds or changes.
     patch:
       default:
         informational: true

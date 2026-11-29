@@ -83,9 +83,12 @@ jobs:
       - name: Test
         run: flutter test --exclude-tags pdfium --coverage
 
-      # The coverage floor is enforced by Codecov's status (codecov.yml). Pull
-      # requests from forks get no OIDC token, so a failed upload never fails
-      # the job.
+      # Unit-test line coverage may not drop below tool/coverage_floor.txt.
+      - name: Coverage floor
+        run: dart tool/check_coverage.dart
+
+      # Reports only; the floor above is the gate. Pull requests from forks
+      # get no OIDC token, so a failed upload never fails the job.
       - name: Upload coverage
         uses: codecov/codecov-action@v7
         with:
