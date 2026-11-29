@@ -1,12 +1,11 @@
 import 'package:http/http.dart' as http;
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/app/effects/effects.dart';
+import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/task/task.dart';
 import 'package:velin/data/file/file_picker_impl.dart';
 import 'package:velin/data/recent/recent.dart';
-
-import 'injection.dart';
 
 void registerCoreDependencies() {
   getIt.registerLazySingleton<DocumentFilePicker>(

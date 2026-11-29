@@ -9,9 +9,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:screen_retriever/screen_retriever.dart';
 import 'package:velin/app/commands/commands.dart';
+import 'package:velin/app/di/configure_dependencies.dart';
 import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/core/bloc/bloc.dart';
-import 'package:velin/core/di/injection.dart' as di;
+import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/error/global_error_handlers.dart';
 import 'package:velin/core/logging/logging.dart';
 import 'package:velin/core/platform/open_files_channel.dart';
@@ -61,12 +62,12 @@ void main(List<String> arguments) async {
 
   pdfrxFlutterInitialize();
 
-  di.configureDependencies(logging: logging, appInfo: appInfo);
+  configureDependencies(logging: logging, appInfo: appInfo);
 
   runApp(const VelinApp());
 
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    final handler = di.getIt<AppCommandHandler>();
+    final handler = getIt<AppCommandHandler>();
 
     handler.openPaths(filePathsFromArguments(arguments));
     OpenFilesChannel().listen(handler.openPaths);
