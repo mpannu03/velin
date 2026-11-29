@@ -20,9 +20,7 @@ void main() {
     getIt.registerFactory<CompressPdfCubit>(() => cubit);
   });
 
-  tearDown(() async {
-    getIt.reset();
-  });
+  tearDown(getIt.reset);
 
   group('CompressPdfPage', () {
     testWidgets('renders the compress PDF view', (tester) async {

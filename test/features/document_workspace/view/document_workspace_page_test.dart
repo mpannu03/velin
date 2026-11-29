@@ -35,14 +35,14 @@ void main() {
     registerFallbackValue(const DocumentWorkspaceStarted());
   });
 
-  setUp(() {
+  setUp(() async {
     engineFactory = MockDocumentEngineFactory();
     engine = MockDocumentEngine();
     actions = MockDocumentEngineActions();
     bloc = MockDocumentWorkspaceBloc();
     document = FakeDocument();
 
-    getIt.reset();
+    await getIt.reset();
 
     getIt.registerSingleton<DocumentEngineFactory>(engineFactory);
 

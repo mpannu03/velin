@@ -21,7 +21,7 @@ class PdfDocumentEngineActions implements DocumentEngineActions {
 
   @override
   Future<void> zoomIn() async {
-    return _zoomByStep(_zoomStep);
+    return await _zoomByStep(_zoomStep);
   }
 
   @override

@@ -45,7 +45,7 @@ class WiktionaryService implements DictionaryService {
             },
           )
           .timeout(_timeout);
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
 
@@ -78,7 +78,7 @@ class WiktionaryService implements DictionaryService {
           stackTrace: stackTrace,
         ),
       );
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
   }
@@ -93,7 +93,7 @@ class WiktionaryService implements DictionaryService {
           }
 
           final maps = items
-              .whereType<Map>()
+              .whereType<Map<dynamic, dynamic>>()
               .map(Map<String, dynamic>.from)
               .toList(growable: false);
 

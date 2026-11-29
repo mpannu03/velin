@@ -16,7 +16,7 @@ sealed class Result<T> {
   static Future<Result<T>> guard<T>(Future<T> Function() body) async {
     try {
       return Success(await body());
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
   }
@@ -25,7 +25,7 @@ sealed class Result<T> {
   static Result<T> guardSync<T>(T Function() body) {
     try {
       return Success(body());
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       return Failure(mapError(error, stackTrace));
     }
   }

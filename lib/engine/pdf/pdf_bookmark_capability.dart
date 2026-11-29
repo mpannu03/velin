@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
@@ -24,7 +26,7 @@ class PdfBookmarkCapability implements BookmarkCapability {
   @override
   void goto(Bookmark bookmark) {
     // final dest = _destById[bookmark.id];
-    _controller.goToPage(pageNumber: bookmark.page);
+    unawaited(_controller.goToPage(pageNumber: bookmark.page));
     // if (dest != null) {
     //   _controller.goToDest(dest);
     // } else {

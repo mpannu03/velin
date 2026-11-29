@@ -33,12 +33,14 @@ class AppLogging {
     try {
       final logDirectory = directory ?? await _defaultLogDirectory();
       writer = LogFileWriter(directory: logDirectory)..open();
-    } catch (error) {
+    } on Object catch (error) {
       // Logging must never prevent the app from starting.
       debugPrint('Velin: file logging disabled ($error)');
       writer = null;
     }
 
+    // Cancelled in dispose().
+    // ignore: cancel_subscriptions
     final subscription = Logger.root.onRecord.listen((record) {
       writer?.write(formatLogRecord(record));
 

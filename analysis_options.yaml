@@ -28,6 +28,10 @@ linter:
     # templates and most contributors still use `const ClassName(...)`;
     # revisit when Flutter adopts the new form.
     unnecessary_type_name_in_constructor: false
+    # Pure style: forces `a..x()..y()` even across unrelated steps (DI
+    # registrations, assign-then-configure), which reads worse than plain
+    # statements.
+    cascade_invocations: false
     # avoid_print: false
     # prefer_single_quotes: true
     directives_ordering: true

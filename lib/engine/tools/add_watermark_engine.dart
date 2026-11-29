@@ -24,7 +24,7 @@ class AddWatermarkEngine {
   }) async {
     _validate(input);
 
-    return writeAtomically(input.outputFile, (temporary) async {
+    return await writeAtomically(input.outputFile, (temporary) async {
       final source = FileSource(input.file);
       final output = await FileSink.create(temporary);
 

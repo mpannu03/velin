@@ -1,6 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:meta/meta.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
@@ -410,6 +410,6 @@ class DocumentWorkspaceBloc
   @override
   Future<void> close() async {
     await _recentDocumentService.flush(_engine.document.path);
-    return super.close();
+    return await super.close();
   }
 }

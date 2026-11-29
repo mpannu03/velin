@@ -28,7 +28,7 @@ void main() {
     getIt.registerSingleton<HomeBloc>(homeBloc);
   });
 
-  tearDown(() async => getIt.reset());
+  tearDown(getIt.reset);
 
   group('AppRouter', () {
     testWidgets('opens Home at the initial location', (tester) async {

@@ -125,9 +125,8 @@ void main() {
       ),
       // Engines may throw the raw selection error; the task boundary maps it.
       throwsA(
-        predicate(
-          (Object error) =>
-              mapError(error, null) is InvalidPageSelectionFailure,
+        predicate<Object>(
+          (error) => mapError(error, null) is InvalidPageSelectionFailure,
         ),
       ),
     );

@@ -27,7 +27,7 @@ class DocumentWorkspacePanel extends StatelessWidget {
   final WorkspacePanel panel;
 
   final SearchState searchState;
-  final Function(String text, bool caseInsensitive) onTextSearch;
+  final void Function(String text, bool caseInsensitive) onTextSearch;
   final VoidCallback onClearSearch;
   final ValueChanged<TextSearchResult> onTextSearchResultSelected;
 

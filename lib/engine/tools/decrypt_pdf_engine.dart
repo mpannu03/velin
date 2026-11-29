@@ -16,7 +16,7 @@ class DecryptPdfEngine {
   Future<File> decrypt(DecryptPdfInput input, {TaskContext? context}) async {
     context?.throwIfCancelled();
 
-    if (!await input.inputFile.exists()) {
+    if (!input.inputFile.existsSync()) {
       throw FileSystemException('Input file not found.', input.inputFile.path);
     }
 
@@ -24,7 +24,7 @@ class DecryptPdfEngine {
     // input would destroy it before it is read.
     ensureOutputDiffersFromInputs(input.outputFile, [input.inputFile]);
 
-    return writeAtomically(input.outputFile, (temporary) async {
+    return await writeAtomically(input.outputFile, (temporary) async {
       final source = FileSource(input.inputFile);
       final output = await FileSink.create(temporary);
 
@@ -33,9 +33,10 @@ class DecryptPdfEngine {
 
         // Throwing here discards the temporary file, so nothing is saved.
         context?.throwIfCancelled();
+        // pdf_manipulator raises a StateError when the document has no
+        // /Encrypt entry: a wrong pick, not a crash.
+        // ignore: avoid_catching_errors
       } on StateError catch (error, stackTrace) {
-        // Raised when the document has no /Encrypt entry: a wrong pick, not
-        // a crash.
         throw DocumentNotEncryptedFailure(cause: error, stackTrace: stackTrace);
       } finally {
         await output.close();

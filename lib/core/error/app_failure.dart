@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show objectRuntimeType;
 import 'package:velin/core/page_selection/page_selection_error.dart';
 
 /// Every way an operation in Velin can fail, as seen by the rest of the app.
@@ -29,7 +30,10 @@ sealed class AppFailure implements Exception {
   bool get isCancellation => false;
 
   @override
-  String toString() => cause == null ? '$runtimeType' : '$runtimeType($cause)';
+  String toString() {
+    final type = objectRuntimeType(this, 'AppFailure');
+    return cause == null ? type : '$type($cause)';
+  }
 }
 
 // ---------------------------------------------------------------------------

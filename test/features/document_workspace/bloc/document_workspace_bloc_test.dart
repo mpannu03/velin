@@ -37,7 +37,7 @@ void main() {
   }
 
   setUpAll(() {
-    registerFallbackValue(const Duration());
+    registerFallbackValue(Duration.zero);
     registerFallbackValue(DocumentType.pdf);
   });
 

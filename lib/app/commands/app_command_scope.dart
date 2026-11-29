@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,7 +46,7 @@ class AppCommandScope extends StatelessWidget {
         ),
         OpenFilesIntent: CallbackAction<OpenFilesIntent>(
           onInvoke: (intent) {
-            handler.openPaths(intent.paths);
+            unawaited(handler.openPaths(intent.paths));
             return null;
           },
         ),
@@ -68,15 +70,15 @@ class AppCommandScope extends StatelessWidget {
   void _run(AppCommand command) {
     switch (command) {
       case AppCommand.openDocument:
-        handler.openDocument();
+        unawaited(handler.openDocument());
       case AppCommand.toggleFullScreen:
-        handler.toggleFullScreen();
+        unawaited(handler.toggleFullScreen());
       case AppCommand.openLogsFolder:
-        handler.openLogsFolder();
+        unawaited(handler.openLogsFolder());
       case AppCommand.about:
         _showAbout();
       case AppCommand.quit:
-        handler.quit();
+        unawaited(handler.quit());
     }
   }
 

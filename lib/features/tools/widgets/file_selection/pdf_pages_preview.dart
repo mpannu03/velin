@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -31,7 +32,7 @@ class _PdfPagesPreviewState extends State<PdfPagesPreview> {
   @override
   void initState() {
     super.initState();
-    _open();
+    unawaited(_open());
   }
 
   @override
@@ -40,7 +41,7 @@ class _PdfPagesPreviewState extends State<PdfPagesPreview> {
     if (oldWidget.filePath != widget.filePath) {
       _close();
       _failed = false;
-      _open();
+      unawaited(_open());
     }
   }
 
@@ -70,7 +71,7 @@ class _PdfPagesPreviewState extends State<PdfPagesPreview> {
   }
 
   void _close() {
-    _document?.dispose();
+    unawaited(_document?.dispose());
     _document = null;
   }
 
@@ -149,13 +150,15 @@ class _PageThumbnailState extends State<_PageThumbnail> {
 
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     final width = (PdfPagesPreview.pageWidth * pixelRatio).ceil();
-    widget.document.renderPage(widget.page, width: width).then((image) {
-      if (!mounted) {
-        image?.dispose();
-        return;
-      }
-      setState(() => _image = image);
-    }, onError: (Object _) {});
+    unawaited(
+      widget.document.renderPage(widget.page, width: width).then((image) {
+        if (!mounted) {
+          image?.dispose();
+          return;
+        }
+        setState(() => _image = image);
+      }, onError: (Object _) {}),
+    );
   }
 
   @override

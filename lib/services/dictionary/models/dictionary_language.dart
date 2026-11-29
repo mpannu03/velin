@@ -44,7 +44,8 @@ class DictionaryLanguage {
 
   @override
   String toString() =>
-      'DictionaryLanguage(code: $code, name: $name, partsOfSpeech: $partsOfSpeech)';
+      'DictionaryLanguage(code: $code, name: $name, '
+      'partsOfSpeech: $partsOfSpeech)';
 
   @override
   bool operator ==(covariant DictionaryLanguage other) {

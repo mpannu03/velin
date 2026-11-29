@@ -22,8 +22,8 @@ class LogFileWriter {
     this.baseName = 'velin',
     this.maxBytes = 1024 * 1024,
     this.maxFiles = 3,
-  }) : assert(maxBytes > 0),
-       assert(maxFiles >= 1);
+  }) : assert(maxBytes > 0, 'maxBytes must be positive'),
+       assert(maxFiles >= 1, 'keep at least one log file');
 
   final Directory directory;
   final String baseName;

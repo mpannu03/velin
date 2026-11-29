@@ -17,7 +17,7 @@ class SearchPanel extends StatefulWidget {
     required this.isLoading,
   });
 
-  final Function(String text, bool caseInsensitive) onTextSearch;
+  final void Function(String text, bool caseInsensitive) onTextSearch;
   final VoidCallback onClearSearch;
   final ValueChanged<TextSearchResult> onTextSearchResultSelected;
 

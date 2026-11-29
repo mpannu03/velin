@@ -65,7 +65,7 @@ void main() {
         expect(input.parsedSelection, isNull);
       });
 
-      test('throws EmptyPageSelectionError for selected pages with empty selection', () {
+      test('throws EmptyPageSelectionError for an empty page selection', () {
         const input = PdfToImageToolInput(
           filePath: '/documents/input.pdf',
           scope: PdfToImagePageScope.selectedPages,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
@@ -29,7 +31,7 @@ class PdfAnnotationCapability implements AnnotationCapability {
   void goto(Annotation annotation) {
     final dest = _destById[annotation.id];
     if (dest != null) {
-      _controller.goToDest(dest);
+      unawaited(_controller.goToDest(dest));
     }
   }
 

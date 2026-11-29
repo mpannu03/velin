@@ -26,9 +26,12 @@ class AddWatermarkInput {
     this.imageWidthPercent = 30,
     this.layer = WatermarkLayer.foreground,
     this.selection,
-  }) : assert(fontSize > 0),
-       assert(opacity >= 0.05 && opacity <= 1),
-       assert(imageWidthPercent > 0 && imageWidthPercent <= 100);
+  }) : assert(fontSize > 0, 'fontSize must be positive'),
+       assert(opacity >= 0.05 && opacity <= 1, 'opacity must be 0.05-1'),
+       assert(
+         imageWidthPercent > 0 && imageWidthPercent <= 100,
+         'imageWidthPercent must be 1-100',
+       );
 
   final File file;
   final File outputFile;

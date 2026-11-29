@@ -31,7 +31,7 @@ class ImageFilePicker extends StatelessWidget {
   final VoidCallback onAddFiles;
   final ValueChanged<int> onRemoveFile;
 
-  /// Called with the old and new index. [newIndex] is an insertion point,
+  /// Called with the old and new index. `newIndex` is an insertion point,
   /// matching `ReorderableListView.onReorder` semantics.
   final void Function(int oldIndex, int newIndex) onReorderItem;
 

@@ -9,7 +9,10 @@ import 'package:velin/engine/isolate/run_in_background.dart';
 
 class CompressPdfInput {
   const CompressPdfInput({required this.file, this.compressionLevel = 75})
-    : assert(compressionLevel >= 0 && compressionLevel <= 100);
+    : assert(
+        compressionLevel >= 0 && compressionLevel <= 100,
+        'compressionLevel must be 0-100',
+      );
 
   final File file;
   final int compressionLevel;
@@ -51,7 +54,7 @@ class CompressPdfEngine {
     // saving anything.
     context?.throwIfCancelled();
 
-    return writeBytesAtomically(outputFile, outputBytes);
+    return await writeBytesAtomically(outputFile, outputBytes);
   }
 }
 

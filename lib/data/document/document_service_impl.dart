@@ -53,7 +53,7 @@ class DocumentServiceImpl implements DocumentService {
       return Failure(UnsupportedFileTypeFailure(path: path));
     }
 
-    if (!await File(path).exists()) {
+    if (!File(path).existsSync()) {
       return Failure(FileNotFoundFailure(path: path));
     }
 
@@ -64,7 +64,7 @@ class DocumentServiceImpl implements DocumentService {
   Future<Result<Document>> openRecent(RecentDocument recentDocument) async {
     final path = recentDocument.path;
 
-    if (!await File(path).exists()) {
+    if (!File(path).existsSync()) {
       return Failure(FileNotFoundFailure(path: path));
     }
 

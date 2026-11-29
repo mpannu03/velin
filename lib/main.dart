@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -59,7 +60,7 @@ void main(List<String> arguments) async {
     });
   }
 
-  pdfrxFlutterInitialize();
+  unawaited(pdfrxFlutterInitialize());
 
   configureDependencies(logging: logging, appInfo: appInfo);
 
@@ -68,8 +69,8 @@ void main(List<String> arguments) async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     final handler = getIt<AppCommandHandler>();
 
-    handler.openPaths(filePathsFromArguments(arguments));
-    OpenFilesChannel().listen(handler.openPaths);
+    unawaited(handler.openPaths(filePathsFromArguments(arguments)));
+    unawaited(OpenFilesChannel().listen(handler.openPaths));
   });
 }
 
@@ -86,7 +87,7 @@ Future<WindowPlacementKeeper?> _createPlacementKeeper() async {
               (display.visibleSize ?? display.size),
       ],
     );
-  } catch (error, stackTrace) {
+  } on Object catch (error, stackTrace) {
     // Remembering the window position is a nicety; never block startup.
     _log.warning('Window placement disabled', error, stackTrace);
     return null;

@@ -95,11 +95,11 @@ mixin ToolTaskRunner<S> on Cubit<S> {
   /// Returns `true` when it is fine to write (the file does not exist, or
   /// the user agreed to replace it).
   Future<bool> confirmOverwrite(File output) async {
-    if (!await output.exists()) return true;
+    if (!output.existsSync()) return true;
 
     final fileName = p.basename(output.path);
 
-    return appEffectController.confirm(
+    return await appEffectController.confirm(
       title: (l10n) => l10n.toolsOverwriteTitle,
       message: (l10n) => l10n.toolsOverwriteMessage(fileName),
       confirmLabel: (l10n) => l10n.toolsOverwriteConfirm,
@@ -157,7 +157,7 @@ mixin ToolTaskRunner<S> on Cubit<S> {
           return operation(context.observedBy(task.running));
         },
       );
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       final failure = mapError(error, stackTrace);
 
       if (failure.isCancellation) {

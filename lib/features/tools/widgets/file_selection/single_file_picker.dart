@@ -17,7 +17,7 @@ class SingleFilePicker extends StatelessWidget {
   final VoidCallback onPickFile;
 
   /// Tool-specific copy shown in the empty state.
-  /// Falls back to [l10n.toolsChooseFileHint] when null.
+  /// Falls back to `l10n.toolsChooseFileHint` when null.
   final String? emptyStateDescription;
 
   /// Whether to show the first pages of the selected file under it.

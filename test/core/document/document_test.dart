@@ -46,11 +46,8 @@ void main() {
 
       expect(
         document.toString(),
-        'Document('
-        'id: ${document.id}, '
-        'path: /documents/test.pdf, '
-        'type: DocumentType.pdf'
-        ')',
+        'Document(id: ${document.id}, path: /documents/test.pdf, '
+        'type: DocumentType.pdf)',
       );
     });
   });

@@ -15,7 +15,7 @@ class EncryptPdfEngine {
   Future<File> encrypt(EncryptPdfInput input, {TaskContext? context}) async {
     context?.throwIfCancelled();
 
-    if (!await input.inputFile.exists()) {
+    if (!input.inputFile.existsSync()) {
       throw FileSystemException('Input file not found.', input.inputFile.path);
     }
 
@@ -23,7 +23,7 @@ class EncryptPdfEngine {
     // input would destroy it before it is read.
     ensureOutputDiffersFromInputs(input.outputFile, [input.inputFile]);
 
-    return writeAtomically(input.outputFile, (temporary) async {
+    return await writeAtomically(input.outputFile, (temporary) async {
       final source = FileSource(input.inputFile);
       final output = await FileSink.create(temporary);
 

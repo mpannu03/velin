@@ -149,7 +149,7 @@ class RecentDocumentService {
     final cached = await _thumbnailRepository.get(path);
     if (cached case Success(data: final File _)) return cached;
 
-    return Result.guard(() async {
+    return await Result.guard(() async {
       final temporaryDirectory = await Directory.systemTemp.createTemp(
         'velin-thumbnail-',
       );
@@ -174,7 +174,7 @@ class RecentDocumentService {
           Failure(:final failure) => throw failure,
         };
       } finally {
-        if (await temporaryDirectory.exists()) {
+        if (temporaryDirectory.existsSync()) {
           await temporaryDirectory.delete(recursive: true);
         }
       }

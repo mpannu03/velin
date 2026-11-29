@@ -322,9 +322,7 @@ void main() {
           outputFile: any(named: 'outputFile'),
           context: any(named: 'context'),
         ),
-      ).thenAnswer((invocation) async {
-        return Future.value(File('/documents/output/compressed.pdf'));
-      });
+      ).thenAnswer((_) async => File('/documents/output/compressed.pdf'));
 
       await cubit.compress();
 

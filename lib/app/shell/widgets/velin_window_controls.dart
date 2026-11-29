@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/shared/theme/app_dimensions.dart';
 import 'package:window_manager/window_manager.dart';
@@ -52,7 +54,7 @@ class _ResizeButtonState extends State<_ResizeButton> with WindowListener {
   void initState() {
     super.initState();
     widget.windowManager.addListener(this);
-    _load();
+    unawaited(_load());
   }
 
   @override
@@ -78,7 +80,7 @@ class _ResizeButtonState extends State<_ResizeButton> with WindowListener {
 
   void _syncState() {
     if (!mounted) return;
-    _load();
+    unawaited(_load());
   }
 
   Future<void> _load() async {

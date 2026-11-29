@@ -41,7 +41,7 @@ class PdfTextSearchCapability implements TextSearchCapability {
         scheduleMicrotask(() {
           if (!controller.isClosed) {
             _textSearcher.removeListener(listener);
-            controller.close();
+            unawaited(controller.close());
           }
         });
       }

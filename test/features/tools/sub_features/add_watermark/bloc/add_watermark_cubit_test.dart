@@ -71,7 +71,7 @@ void main() {
   }
 
   group('initial state', () {
-    test('uses default state', () {
+    test('uses default state', () async {
       final cubit = AddWatermarkCubit(
         filePicker: filePicker,
         addWatermarkEngine: engine,
@@ -81,7 +81,7 @@ void main() {
 
       expect(cubit.state, const AddWatermarkState());
 
-      cubit.close();
+      await cubit.close();
     });
   });
 
