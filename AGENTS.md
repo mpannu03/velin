@@ -39,7 +39,9 @@ dependencies or icon fonts without a reason that's been discussed first.
   grows.
 - Lints are very_good_analysis + strict analyzer modes. Fix findings; an
   `// ignore:` needs a comment saying why.
-- Coverage may not drop below main's (Codecov status). CI also scans for
+- Unit-test coverage may not drop below `tool/coverage_floor.txt`
+  (`dart tool/check_coverage.dart` after `flutter test --coverage`);
+  raise the floor when coverage rises, never lower it. CI also scans for
   secrets (gitleaks) and vulnerable dependencies (OSV-Scanner).
 
 ## Checks before you push
