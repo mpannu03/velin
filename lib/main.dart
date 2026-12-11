@@ -16,9 +16,9 @@ import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/core/bloc/bloc.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/error/global_error_handlers.dart';
-import 'package:velin/core/logging/logging.dart';
-import 'package:velin/core/platform/open_files_channel.dart';
-import 'package:velin/core/window/window_placement.dart';
+import 'package:velin/platform/logging/logging.dart';
+import 'package:velin/platform/open_files_channel.dart';
+import 'package:velin/platform/window/window_placement.dart';
 import 'package:window_manager/window_manager.dart';
 
 final _log = Logger('velin.main');

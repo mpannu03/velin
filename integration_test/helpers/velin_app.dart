@@ -11,11 +11,11 @@ import 'package:velin/app/app.dart';
 import 'package:velin/app/di/configure_dependencies.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/file/file_picker.dart';
-import 'package:velin/core/logging/logging.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/data/recent/recent.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/l10n/app_localizations_en.dart';
+import 'package:velin/platform/logging/logging.dart';
 import 'package:window_manager/window_manager.dart';
 
 /// English strings, to find widgets the way a user reads them.

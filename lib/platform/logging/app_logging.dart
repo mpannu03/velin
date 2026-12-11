@@ -7,7 +7,7 @@ import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'package:velin/core/logging/log_file_writer.dart';
+import 'package:velin/platform/logging/log_file_writer.dart';
 
 /// Routes every [Logger] record in the app to a rotating log file (and to the
 /// debugger console in debug builds).

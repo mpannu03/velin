@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:logging/logging.dart';
 import 'package:velin/core/document/document.dart';
-import 'package:velin/core/platform/file_manager.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/platform/file/file_manager.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:window_manager/window_manager.dart';
 

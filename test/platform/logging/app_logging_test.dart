@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
-import 'package:velin/core/logging/logging.dart';
+import 'package:velin/platform/logging/logging.dart';
 
 void main() {
   group('formatLogRecord', () {
