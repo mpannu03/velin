@@ -8,6 +8,7 @@ import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/features/home/home.dart';
+import 'package:velin/services/recent/recent.dart';
 import 'package:velin/shared/effects/effects.dart';
 
 class MockRecentDocumentService extends Mock implements RecentDocumentService;

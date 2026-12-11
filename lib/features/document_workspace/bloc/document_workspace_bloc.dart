@@ -7,6 +7,7 @@ import 'package:velin/core/result/result.dart';
 import 'package:velin/features/document_workspace/bloc/document_workspace_listener.dart';
 import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/services/recent/recent.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 

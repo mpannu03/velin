@@ -33,9 +33,7 @@ const _maxLines = 400;
 // Existing debt. These lists may only shrink: the test fails when an entry
 // is fixed until it is removed here.
 
-const _layerAllowList = {
-  'lib/core/recent/recent_document_service.dart -> lib/engine/rendering/rendering.dart',
-};
+const _layerAllowList = <String>{};
 
 const _dumbWidgetAllowList = {
   'lib/features/document_workspace/widgets/panel/dictionary_panel.dart -> lib/features/document_workspace/bloc/bloc.dart',

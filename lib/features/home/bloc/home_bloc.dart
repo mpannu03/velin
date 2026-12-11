@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/services/recent/recent.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
