@@ -56,7 +56,7 @@ void main() {
     test('has expected string representation', () {
       expect(
         const Failure<int>(DiskFullFailure()).toString(),
-        'Failure(DiskFullFailure)',
+        'Failure(DiskFullFailure [DISK_FULL])',
       );
     });
   });

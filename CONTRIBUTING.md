@@ -259,6 +259,36 @@ When an operation crosses a layer or represents an expected failure case, prefer
 
 Follow the existing `core/result` implementation and conventions when adding new operations.
 
+### Failure codes
+
+Every `AppFailure` has a stable UPPER_SNAKE `code`. It appears in logs and in
+`toString()`, so a bug report can name the exact failure. Codes are not
+user-facing text: the UI picks a localized message with a `switch` over the
+sealed type. Never rename or reuse a code. When you add a failure, give it a new
+code, list it here, and add it to `test/core/error/app_failure_test.dart`.
+
+| Code | Failure | Meaning |
+| --- | --- | --- |
+| `FILE_NOT_FOUND` | `FileNotFoundFailure` | The file or folder does not exist. |
+| `FILE_ACCESS_DENIED` | `FileAccessDeniedFailure` | The OS refused access to the file. |
+| `FILE_IN_USE` | `FileInUseFailure` | Another program has the file locked. |
+| `DISK_FULL` | `DiskFullFailure` | No space left to write. |
+| `FILE_SYSTEM_ERROR` | `FileSystemFailure` | Any other file system error. |
+| `OUTPUT_SAME_AS_INPUT` | `OutputSameAsInputFailure` | The output path would overwrite an input. |
+| `UNSUPPORTED_FILE_TYPE` | `UnsupportedFileTypeFailure` | The file is not a type Velin opens. |
+| `PASSWORD_REQUIRED` | `PasswordRequiredFailure` | The document is encrypted and needs a password. |
+| `WRONG_PASSWORD` | `WrongPasswordFailure` | The password given is incorrect. |
+| `CORRUPT_DOCUMENT` | `CorruptDocumentFailure` | The document is damaged or not valid. |
+| `UNSUPPORTED_DOCUMENT_FEATURE` | `UnsupportedDocumentFeatureFailure` | The document uses a feature Velin cannot handle. |
+| `DOCUMENT_NOT_ENCRYPTED` | `DocumentNotEncryptedFailure` | Decryption was asked for an unencrypted document. |
+| `INVALID_IMAGE` | `InvalidImageFailure` | An image input could not be decoded. |
+| `INVALID_PAGE_SELECTION` | `InvalidPageSelectionFailure` | A page range typed by the user is not valid. |
+| `NETWORK_ERROR` | `NetworkFailure` | No connection, or the request timed out. |
+| `SERVER_ERROR` | `ServerFailure` | A remote service answered with an error status. |
+| `DICTIONARY_ENTRY_NOT_FOUND` | `DictionaryEntryNotFoundFailure` | The dictionary has no entry for the word. |
+| `CANCELLED` | `CancelledFailure` | The user cancelled; nothing is shown. |
+| `UNEXPECTED` | `UnexpectedFailure` | A bug; logged as SEVERE with its stack trace. |
+
 ## PDF and Document Processing
 
 PDF functionality is intentionally separated from the UI.
