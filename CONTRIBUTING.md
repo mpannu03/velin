@@ -217,13 +217,16 @@ Avoid placing feature-specific code in `shared`.
 
 ### Enforced rules
 
-`test/architecture/architecture_test.dart` checks these on every test run:
+`test/architecture/architecture_test.dart` checks these on every test run. It parses the code with `package:analyzer`, so formatting and conditional imports cannot hide an import.
 
-* **Layers import downwards only.** `core` imports only `core`; `engine`, `data` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `engine`, `services` and `l10n`.
+* **Layers import downwards only** ([ADR 0001](docs/decisions/0001-layer-architecture.md)). `core` imports only `core`; `engine`, `data`, `platform` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `services` and `l10n`, never `engine`, `data` or `platform` (today's feature-to-engine imports are allow-listed until the tools own their engines).
 * **Features use each other only through their public barrel**, `lib/features/<name>/<name>.dart`, never another feature's internals.
-* **Feature widgets are dumb.** Files under a feature's `widgets/` never import a bloc or `flutter_bloc`; they get data and callbacks through constructor arguments. Only `view/` (and `layout/`) connect to blocs.
+* **Widgets, layouts and views are dumb.** Files under a feature's `widgets/` and `layout/`, and `*_view.dart` files, never import a bloc, `flutter_bloc` or get_it; they get data and callbacks through constructor arguments or their ViewModel. Pages (`*_page.dart`) connect to blocs.
+* **get_it only where things are wired**: pages, `lib/app` and `lib/main.dart`.
 * **Files stay short**: at most 300 lines for UI (`widgets/`, `view/`, `layout/`, `shell/`, `navigation/`) and 400 for everything else. Split the file when it grows.
 * **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`.
+
+`test/architecture/hard_coded_text_test.dart` fails on string literals with words in `Text(...)`, `SelectableText(...)` and text arguments such as `hintText`, `labelText`, `tooltip`, `message` and `semanticLabel`. Put the text in `lib/l10n/app_en.arb` instead.
 
 `test/architecture/theme_tokens_test.dart` also fails on hard-coded styling outside `lib/shared/theme`: colour literals (`Color(0x…)`, `Colors.*` except `transparent`), numbers in `EdgeInsets`, `SizedBox` gaps and `BorderRadius.circular`, `fontSize:` numbers and raw `TextStyle(`. Use `AppSpacing`, `AppRadius`, `AppColors` and the theme instead. Deliberate exceptions (such as the Windows close-button red) are listed with a reason.
 
