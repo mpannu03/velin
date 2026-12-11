@@ -320,7 +320,7 @@ Every pull request runs the `CI` workflow:
 * **Checks**: formatting, `flutter analyze`, `bloc lint` and the unit and widget tests.
 * **Windows**, **macOS** and **Linux**: a debug build of the app on that platform and the `pdfium` engine tests against its native libraries.
 
-All of them must pass, and the branch must be up to date with `main`, before a pull request can be merged. Releases run the same workflow before building the installers.
+All of them must pass before a pull request can be merged. The branch does not have to be up to date with `main`: CI runs again on `main` after every merge and reports a break there. Releases run the same workflow before building the installers.
 
 ## Pull Requests
 
