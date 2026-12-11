@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
 @immutable
-class MergePdfToolInput {
+class MergePdfToolInput extends Equatable {
   const MergePdfToolInput({required this.filePath, this.pageSelection});
 
   final String filePath;
@@ -19,14 +20,7 @@ class MergePdfToolInput {
   }
 
   @override
-  bool operator ==(covariant MergePdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath && other.pageSelection == pageSelection;
-  }
-
-  @override
-  int get hashCode => filePath.hashCode ^ pageSelection.hashCode;
+  List<Object?> get props => [filePath, pageSelection];
 }
 
 extension MergePdfMapper on MergePdfToolInput {

@@ -4,7 +4,7 @@
   "format": ["dart"],
   "ignore": ["**/*.g.dart", "lib/l10n/**"],
   "minTokens": 50,
-  "threshold": 4.0,
+  "threshold": 3.9,
   "reporters": ["console"],
   "gitignore": true
 }

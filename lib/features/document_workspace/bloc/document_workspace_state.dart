@@ -42,7 +42,7 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
     int? pageCount,
     double? currentZoom,
     WorkspaceTool? selectedTool,
-    Object? selectedPanel = _unset,
+    Object? selectedPanel = unset,
     SearchState? searchState,
     List<Bookmark>? bookmarks,
     List<Annotation>? annotations,
@@ -53,9 +53,7 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
       pageCount: pageCount ?? this.pageCount,
       currentZoom: currentZoom ?? this.currentZoom,
       selectedTool: selectedTool ?? this.selectedTool,
-      selectedPanel: identical(selectedPanel, _unset)
-          ? this.selectedPanel
-          : selectedPanel as WorkspacePanel?,
+      selectedPanel: copyNullable(selectedPanel, this.selectedPanel),
       searchState: searchState ?? this.searchState,
       bookmarks: bookmarks ?? this.bookmarks,
       annotations: annotations ?? this.annotations,
@@ -69,5 +67,3 @@ final class DocumentWorkspaceError extends DocumentWorkspaceState {
 
   final String message;
 }
-
-const _unset = Object();

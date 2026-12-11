@@ -22,13 +22,11 @@ final class ReaderLoaded extends ReaderState {
 
   ReaderLoaded copyWith({
     List<Document>? documents,
-    Object? selectedDocument = _unset,
+    Object? selectedDocument = unset,
   }) {
     return ReaderLoaded(
       documents: documents ?? this.documents,
-      selectedDocument: identical(selectedDocument, _unset)
-          ? this.selectedDocument
-          : selectedDocument as Document?,
+      selectedDocument: copyNullable(selectedDocument, this.selectedDocument),
     );
   }
 }
@@ -38,5 +36,3 @@ final class ReaderError extends ReaderState {
 
   final AppFailure failure;
 }
-
-const _unset = Object();
