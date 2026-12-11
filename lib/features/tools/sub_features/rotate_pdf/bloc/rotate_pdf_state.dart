@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
 
 @immutable
@@ -46,27 +47,21 @@ class RotatePdfState extends Equatable {
       !isSubmitting;
 
   RotatePdfState copyWith({
-    Object? inputFilePath = _unset,
+    Object? inputFilePath = unset,
     RotatePdfDirection? direction,
     RotatePdfPageScope? scope,
     String? selection,
-    Object? outputDirectory = _unset,
-    Object? outputFileName = _unset,
+    Object? outputDirectory = unset,
+    Object? outputFileName = unset,
     bool? isSubmitting,
   }) {
     return RotatePdfState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
       direction: direction ?? this.direction,
       scope: scope ?? this.scope,
       selection: selection ?? this.selection,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
-      outputFileName: identical(outputFileName, _unset)
-          ? this.outputFileName
-          : outputFileName as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
+      outputFileName: copyNullable(outputFileName, this.outputFileName),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
@@ -82,5 +77,3 @@ class RotatePdfState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

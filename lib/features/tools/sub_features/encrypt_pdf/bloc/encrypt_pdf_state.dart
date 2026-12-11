@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_input.dart';
 
 @immutable
@@ -86,9 +87,9 @@ class EncryptPdfState extends Equatable {
   }
 
   EncryptPdfState copyWith({
-    Object? inputFilePath = _unset,
-    Object? outputDirectory = _unset,
-    Object? outputFileName = _unset,
+    Object? inputFilePath = unset,
+    Object? outputDirectory = unset,
+    Object? outputFileName = unset,
     String? userPassword,
     String? ownerPassword,
     EncryptPdfEncryptionLevel? level,
@@ -96,15 +97,9 @@ class EncryptPdfState extends Equatable {
     bool? isSubmitting,
   }) {
     return EncryptPdfState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
-      outputFileName: identical(outputFileName, _unset)
-          ? this.outputFileName
-          : outputFileName as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
+      outputFileName: copyNullable(outputFileName, this.outputFileName),
       userPassword: userPassword ?? this.userPassword,
       ownerPassword: ownerPassword ?? this.ownerPassword,
       level: level ?? this.level,
@@ -125,5 +120,3 @@ class EncryptPdfState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

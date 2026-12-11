@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/bloc/merge_pdf_input.dart';
 
 @immutable
@@ -32,15 +33,13 @@ class MergePdfState extends Equatable {
   MergePdfState copyWith({
     List<MergePdfToolInput>? inputs,
     String? outputFileName,
-    Object? outputDirectory = _unset,
+    Object? outputDirectory = unset,
     bool? isSubmitting,
   }) {
     return MergePdfState(
       inputs: inputs ?? this.inputs,
       outputFileName: outputFileName ?? this.outputFileName,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
@@ -53,5 +52,3 @@ class MergePdfState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

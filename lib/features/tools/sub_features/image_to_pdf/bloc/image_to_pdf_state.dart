@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
@@ -50,7 +51,7 @@ class ImageToPdfState extends Equatable {
     ImageToPdfOrientation? orientation,
     ImageToPdfFit? fit,
     String? outputFileName,
-    Object? outputDirectory = _unset,
+    Object? outputDirectory = unset,
     bool? isSubmitting,
   }) {
     return ImageToPdfState(
@@ -60,9 +61,7 @@ class ImageToPdfState extends Equatable {
       orientation: orientation ?? this.orientation,
       fit: fit ?? this.fit,
       outputFileName: outputFileName ?? this.outputFileName,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
@@ -79,5 +78,3 @@ class ImageToPdfState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

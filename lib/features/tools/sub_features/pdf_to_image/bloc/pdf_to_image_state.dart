@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart';
 
@@ -53,29 +54,25 @@ class PdfToImageState extends Equatable {
       !isSubmitting;
 
   PdfToImageState copyWith({
-    Object? inputFilePath = _unset,
+    Object? inputFilePath = unset,
     PdfToImagePageScope? scope,
     String? selection,
     PdfImageFormat? format,
     PdfImageColorMode? colorMode,
     int? dpi,
     int? quality,
-    Object? outputDirectory = _unset,
+    Object? outputDirectory = unset,
     bool? isSubmitting,
   }) {
     return PdfToImageState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
       scope: scope ?? this.scope,
       selection: selection ?? this.selection,
       format: format ?? this.format,
       colorMode: colorMode ?? this.colorMode,
       dpi: dpi ?? this.dpi,
       quality: quality ?? this.quality,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
@@ -93,5 +90,3 @@ class PdfToImageState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

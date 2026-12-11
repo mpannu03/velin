@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/engine/engine.dart';
 
 @immutable
@@ -54,23 +55,19 @@ class SplitPdfState extends Equatable {
       !isSubmitting;
 
   SplitPdfState copyWith({
-    Object? inputFilePath = _unset,
+    Object? inputFilePath = unset,
     SplitPdfMode? mode,
     List<String>? selections,
     String? pageCount,
-    Object? outputDirectory = _unset,
+    Object? outputDirectory = unset,
     bool? isSubmitting,
   }) {
     return SplitPdfState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
       mode: mode ?? this.mode,
       selections: selections ?? this.selections,
       pageCount: pageCount ?? this.pageCount,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
@@ -85,5 +82,3 @@ class SplitPdfState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

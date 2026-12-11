@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/features/tools/sub_features/decrypt_pdf/bloc/decrypt_pdf_input.dart';
 
 @immutable
@@ -64,22 +65,16 @@ class DecryptPdfState extends Equatable {
   }
 
   DecryptPdfState copyWith({
-    Object? inputFilePath = _unset,
-    Object? outputDirectory = _unset,
-    Object? outputFileName = _unset,
+    Object? inputFilePath = unset,
+    Object? outputDirectory = unset,
+    Object? outputFileName = unset,
     String? password,
     bool? isSubmitting,
   }) {
     return DecryptPdfState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
-      outputFileName: identical(outputFileName, _unset)
-          ? this.outputFileName
-          : outputFileName as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
+      outputFileName: copyNullable(outputFileName, this.outputFileName),
       password: password ?? this.password,
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
@@ -94,5 +89,3 @@ class DecryptPdfState extends Equatable {
     isSubmitting,
   ];
 }
-
-const _unset = Object();

@@ -15,18 +15,16 @@ class SearchState extends Equatable {
   final int? currentIndex;
 
   SearchState copyWith({
-    Object? query = _unset,
+    Object? query = unset,
     List<TextSearchResult>? results,
     bool? isLoading,
-    Object? currentIndex = _unset,
+    Object? currentIndex = unset,
   }) {
     return SearchState(
-      query: identical(query, _unset) ? this.query : query as String?,
+      query: copyNullable(query, this.query),
       results: results ?? this.results,
       isLoading: isLoading ?? this.isLoading,
-      currentIndex: identical(currentIndex, _unset)
-          ? this.currentIndex
-          : currentIndex as int?,
+      currentIndex: copyNullable(currentIndex, this.currentIndex),
     );
   }
 

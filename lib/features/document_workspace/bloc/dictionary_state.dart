@@ -10,10 +10,8 @@ class DictionaryState extends Equatable {
 
   DictionaryState copyWith({Object? query, Object? result, bool? isLoading}) {
     return DictionaryState(
-      query: identical(query, _unset) ? this.query : query as String?,
-      result: identical(result, _unset)
-          ? this.result
-          : result as DictionaryEntry?,
+      query: copyNullable(query, this.query),
+      result: copyNullable(result, this.result),
       isLoading: isLoading ?? this.isLoading,
     );
   }
