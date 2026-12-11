@@ -76,6 +76,15 @@ Run tests:
 flutter test --exclude-tags pdfium
 ```
 
+Check the coverage floor (CI runs this too):
+
+```
+flutter test --exclude-tags pdfium --coverage
+dart tool/check_coverage.dart
+```
+
+It fails when unit-test line coverage drops below `tool/coverage_floor.txt`. When your change raises coverage, raise the floor in the same pull request; never lower it.
+
 Tests tagged `pdfium` load the real native PDF libraries. Run them with `flutter test --tags pdfium test/engine`; CI runs them on Windows, macOS and Linux.
 
 End-to-end tests in `integration_test/` launch the real app and drive it like a user (open a PDF, page and zoom, run a tool). They build the app first, so close any running Velin, then run them on your desktop:
