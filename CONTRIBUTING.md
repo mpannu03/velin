@@ -407,6 +407,8 @@ Documentation improvements are welcome.
 
 If you find something that is missing, incorrect, or unclear, please open a documentation issue or submit a pull request with the proposed improvement.
 
+Where the project is heading is in [docs/ROADMAP.md](docs/ROADMAP.md).
+
 ## Code of Conduct
 
 By participating in the Velin project, you agree to follow the project's [Code of Conduct](CODE_OF_CONDUCT.md).
