@@ -1,11 +1,11 @@
 import 'dart:convert';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-
 import 'package:velin/services/dictionary/models/models.dart';
 
 @immutable
-class DictionaryLanguage {
+class DictionaryLanguage extends Equatable {
   const DictionaryLanguage({
     required this.code,
     required this.name,
@@ -48,14 +48,5 @@ class DictionaryLanguage {
       'partsOfSpeech: $partsOfSpeech)';
 
   @override
-  bool operator ==(covariant DictionaryLanguage other) {
-    if (identical(this, other)) return true;
-
-    return other.code == code &&
-        other.name == name &&
-        listEquals(other.partsOfSpeech, partsOfSpeech);
-  }
-
-  @override
-  int get hashCode => code.hashCode ^ name.hashCode ^ partsOfSpeech.hashCode;
+  List<Object?> get props => [code, name, partsOfSpeech];
 }

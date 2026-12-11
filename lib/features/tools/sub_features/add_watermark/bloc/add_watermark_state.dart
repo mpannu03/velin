@@ -1,11 +1,13 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart';
 
 @immutable
-class AddWatermarkState {
+class AddWatermarkState extends Equatable {
   const AddWatermarkState({
     this.inputFilePath,
     this.outputDirectory,
@@ -128,13 +130,13 @@ class AddWatermarkState {
   }
 
   AddWatermarkState copyWith({
-    Object? inputFilePath = _unset,
-    Object? outputDirectory = _unset,
-    Object? outputFileName = _unset,
+    Object? inputFilePath = unset,
+    Object? outputDirectory = unset,
+    Object? outputFileName = unset,
     WatermarkType? type,
     String? text,
-    Object? imageFilePath = _unset,
-    Object? fontName = _unset,
+    Object? imageFilePath = unset,
+    Object? fontName = unset,
     double? fontSize,
     String? colorHex,
     double? opacity,
@@ -149,23 +151,13 @@ class AddWatermarkState {
     bool? isSubmitting,
   }) {
     return AddWatermarkState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
-      outputFileName: identical(outputFileName, _unset)
-          ? this.outputFileName
-          : outputFileName as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
+      outputFileName: copyNullable(outputFileName, this.outputFileName),
       type: type ?? this.type,
       text: text ?? this.text,
-      imageFilePath: identical(imageFilePath, _unset)
-          ? this.imageFilePath
-          : imageFilePath as String?,
-      fontName: identical(fontName, _unset)
-          ? this.fontName
-          : fontName as String?,
+      imageFilePath: copyNullable(imageFilePath, this.imageFilePath),
+      fontName: copyNullable(fontName, this.fontName),
       fontSize: fontSize ?? this.fontSize,
       colorHex: colorHex ?? this.colorHex,
       opacity: opacity ?? this.opacity,
@@ -182,32 +174,7 @@ class AddWatermarkState {
   }
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AddWatermarkState &&
-        other.inputFilePath == inputFilePath &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.type == type &&
-        other.text == text &&
-        other.imageFilePath == imageFilePath &&
-        other.fontName == fontName &&
-        other.fontSize == fontSize &&
-        other.colorHex == colorHex &&
-        other.opacity == opacity &&
-        other.rotation == rotation &&
-        other.position == position &&
-        other.xOffset == xOffset &&
-        other.yOffset == yOffset &&
-        other.imageWidthPercent == imageWidthPercent &&
-        other.layer == layer &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
+  List<Object?> get props => [
     inputFilePath,
     outputDirectory,
     outputFileName,
@@ -227,7 +194,5 @@ class AddWatermarkState {
     scope,
     selection,
     isSubmitting,
-  ]);
+  ];
 }
-
-const _unset = Object();

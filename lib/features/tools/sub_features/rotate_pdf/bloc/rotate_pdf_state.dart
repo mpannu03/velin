@@ -1,8 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
 
 @immutable
-class RotatePdfState {
+class RotatePdfState extends Equatable {
   const RotatePdfState({
     this.inputFilePath,
     this.direction = RotatePdfDirection.clockwise90,
@@ -45,54 +47,33 @@ class RotatePdfState {
       !isSubmitting;
 
   RotatePdfState copyWith({
-    Object? inputFilePath = _unset,
+    Object? inputFilePath = unset,
     RotatePdfDirection? direction,
     RotatePdfPageScope? scope,
     String? selection,
-    Object? outputDirectory = _unset,
-    Object? outputFileName = _unset,
+    Object? outputDirectory = unset,
+    Object? outputFileName = unset,
     bool? isSubmitting,
   }) {
     return RotatePdfState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
       direction: direction ?? this.direction,
       scope: scope ?? this.scope,
       selection: selection ?? this.selection,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
-      outputFileName: identical(outputFileName, _unset)
-          ? this.outputFileName
-          : outputFileName as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
+      outputFileName: copyNullable(outputFileName, this.outputFileName),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
 
   @override
-  bool operator ==(covariant RotatePdfState other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFilePath == inputFilePath &&
-        other.direction == direction &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputFilePath.hashCode ^
-        direction.hashCode ^
-        scope.hashCode ^
-        selection.hashCode ^
-        outputDirectory.hashCode ^
-        outputFileName.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputFilePath,
+    direction,
+    scope,
+    selection,
+    outputDirectory,
+    outputFileName,
+    isSubmitting,
+  ];
 }
-
-const _unset = Object();

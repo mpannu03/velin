@@ -1,9 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
 enum ToolTaskPhase { idle, queued, running, cancelling }
 
 @immutable
-class ToolTaskStatus {
+class ToolTaskStatus extends Equatable {
   const ToolTaskStatus.running([double? progress])
     : this._(ToolTaskPhase.running, progress);
 
@@ -26,16 +27,10 @@ class ToolTaskStatus {
       ToolTaskStatus._(ToolTaskPhase.cancelling, progress);
 
   @override
-  bool operator ==(Object other) =>
-      other is ToolTaskStatus &&
-      other.phase == phase &&
-      other.progress == progress;
-
-  @override
-  int get hashCode => Object.hash(phase, progress);
-
-  @override
   String toString() => 'ToolTaskStatus($phase, $progress)';
+
+  @override
+  List<Object?> get props => [phase, progress];
 }
 
 /// The live status of a tool's current task, and a way to cancel it.

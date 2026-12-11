@@ -1,7 +1,7 @@
 part of 'home_bloc.dart';
 
 @immutable
-class HomeState {
+class HomeState extends Equatable {
   const HomeState({
     this.recentDocuments = const [],
     this.isOpening = false,
@@ -27,15 +27,5 @@ class HomeState {
   }
 
   @override
-  bool operator ==(covariant HomeState other) {
-    if (identical(this, other)) return true;
-
-    return listEquals(other.recentDocuments, recentDocuments) &&
-        other.isOpening == isOpening &&
-        other.openToken == openToken;
-  }
-
-  @override
-  int get hashCode =>
-      recentDocuments.hashCode ^ isOpening.hashCode ^ openToken.hashCode;
+  List<Object?> get props => [recentDocuments, isOpening, openToken];
 }

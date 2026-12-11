@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for a single image added to the Image to PDF tool.
 @immutable
-class ImageToPdfToolInput {
+class ImageToPdfToolInput extends Equatable {
   const ImageToPdfToolInput({required this.filePath});
 
   final String filePath;
@@ -15,14 +16,7 @@ class ImageToPdfToolInput {
   }
 
   @override
-  bool operator ==(covariant ImageToPdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath;
-  }
-
-  @override
-  int get hashCode => filePath.hashCode;
+  List<Object?> get props => [filePath];
 }
 
 extension ImageToPdfMapper on ImageToPdfToolInput {

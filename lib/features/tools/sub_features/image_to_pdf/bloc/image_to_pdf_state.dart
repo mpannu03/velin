@@ -1,10 +1,12 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
 @immutable
-class ImageToPdfState {
+class ImageToPdfState extends Equatable {
   const ImageToPdfState({
     this.inputs = const [],
     this.viewMode = ImagePickerViewMode.list,
@@ -49,7 +51,7 @@ class ImageToPdfState {
     ImageToPdfOrientation? orientation,
     ImageToPdfFit? fit,
     String? outputFileName,
-    Object? outputDirectory = _unset,
+    Object? outputDirectory = unset,
     bool? isSubmitting,
   }) {
     return ImageToPdfState(
@@ -59,38 +61,20 @@ class ImageToPdfState {
       orientation: orientation ?? this.orientation,
       fit: fit ?? this.fit,
       outputFileName: outputFileName ?? this.outputFileName,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
 
   @override
-  bool operator ==(covariant ImageToPdfState other) {
-    if (identical(this, other)) return true;
-
-    return listEquals(other.inputs, inputs) &&
-        other.viewMode == viewMode &&
-        other.pageSize == pageSize &&
-        other.orientation == orientation &&
-        other.fit == fit &&
-        other.outputFileName == outputFileName &&
-        other.outputDirectory == outputDirectory &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputs.hashCode ^
-        viewMode.hashCode ^
-        pageSize.hashCode ^
-        orientation.hashCode ^
-        fit.hashCode ^
-        outputFileName.hashCode ^
-        outputDirectory.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputs,
+    viewMode,
+    pageSize,
+    orientation,
+    fit,
+    outputFileName,
+    outputDirectory,
+    isSubmitting,
+  ];
 }
-
-const _unset = Object();

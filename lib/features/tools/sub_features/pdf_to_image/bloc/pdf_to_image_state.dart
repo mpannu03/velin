@@ -1,10 +1,11 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/engine/engine.dart';
-
 import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart';
 
 @immutable
-class PdfToImageState {
+class PdfToImageState extends Equatable {
   const PdfToImageState({
     this.inputFilePath,
     this.scope = PdfToImagePageScope.allPages,
@@ -53,60 +54,39 @@ class PdfToImageState {
       !isSubmitting;
 
   PdfToImageState copyWith({
-    Object? inputFilePath = _unset,
+    Object? inputFilePath = unset,
     PdfToImagePageScope? scope,
     String? selection,
     PdfImageFormat? format,
     PdfImageColorMode? colorMode,
     int? dpi,
     int? quality,
-    Object? outputDirectory = _unset,
+    Object? outputDirectory = unset,
     bool? isSubmitting,
   }) {
     return PdfToImageState(
-      inputFilePath: identical(inputFilePath, _unset)
-          ? this.inputFilePath
-          : inputFilePath as String?,
+      inputFilePath: copyNullable(inputFilePath, this.inputFilePath),
       scope: scope ?? this.scope,
       selection: selection ?? this.selection,
       format: format ?? this.format,
       colorMode: colorMode ?? this.colorMode,
       dpi: dpi ?? this.dpi,
       quality: quality ?? this.quality,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
 
   @override
-  bool operator ==(covariant PdfToImageState other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFilePath == inputFilePath &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.format == format &&
-        other.colorMode == colorMode &&
-        other.dpi == dpi &&
-        other.quality == quality &&
-        other.outputDirectory == outputDirectory &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputFilePath.hashCode ^
-        scope.hashCode ^
-        selection.hashCode ^
-        format.hashCode ^
-        colorMode.hashCode ^
-        dpi.hashCode ^
-        quality.hashCode ^
-        outputDirectory.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputFilePath,
+    scope,
+    selection,
+    format,
+    colorMode,
+    dpi,
+    quality,
+    outputDirectory,
+    isSubmitting,
+  ];
 }
-
-const _unset = Object();

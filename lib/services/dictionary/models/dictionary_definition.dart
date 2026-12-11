@@ -1,9 +1,10 @@
 import 'dart:convert';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
 @immutable
-class DictionaryDefinition {
+class DictionaryDefinition extends Equatable {
   const DictionaryDefinition({
     required this.definition,
     required this.examples,
@@ -25,20 +26,12 @@ class DictionaryDefinition {
   final String definition;
   final List<String> examples;
 
-  @override
-  bool operator ==(covariant DictionaryDefinition other) {
-    if (identical(this, other)) return true;
-
-    return other.definition == definition &&
-        listEquals(other.examples, examples);
-  }
-
-  @override
-  int get hashCode => definition.hashCode ^ examples.hashCode;
-
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'definition': definition, 'examples': examples};
   }
 
   String toJson() => json.encode(toMap());
+
+  @override
+  List<Object?> get props => [definition, examples];
 }
