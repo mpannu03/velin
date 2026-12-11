@@ -4,16 +4,33 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'source_scanner.dart';
 
-/// Which top-level `lib/` folders each layer may import. `app` and
-/// `main.dart` are the composition root and may import anything.
+/// Which top-level `lib/` folders each layer may import
+/// (docs/decisions/0001-layer-architecture.md). `app` and `main.dart` are
+/// the composition root and may import anything.
 const _allowedLayers = <String, Set<String>>{
   'core': {'core'},
   'shared': {'shared', 'core', 'l10n'},
   'engine': {'engine', 'core'},
   'data': {'data', 'core'},
+  'platform': {'platform', 'core'},
   'services': {'services', 'core'},
-  'features': {'features', 'core', 'shared', 'engine', 'services', 'l10n'},
+  'features': {'features', 'core', 'shared', 'services', 'l10n'},
 };
+
+/// Where the get_it locator may be used: the composition root, the locator
+/// itself, and pages (`*_page.dart`), which wire a screen together.
+bool _mayUseGetIt(String path) =>
+    path == 'lib/main.dart' ||
+    path.startsWith('lib/app/') ||
+    path.startsWith('lib/core/di/') ||
+    (path.startsWith('lib/features/') && path.endsWith('_page.dart'));
+
+/// Dumb UI: gets data and callbacks through its constructor or ViewModel.
+bool _isDumbUi(String path) =>
+    path.startsWith('lib/features/') &&
+    (path.contains('/widgets/') ||
+        path.contains('/layout/') ||
+        path.endsWith('_view.dart'));
 
 /// Folders a feature (or a tools sub-feature) may contain, next to its
 /// public barrel `<name>.dart`.
@@ -34,14 +51,57 @@ const _maxLines = 400;
 // is fixed until it is removed here.
 
 const _layerAllowList = {
+  // Moves to services/ (#42).
   'lib/core/recent/recent_document_service.dart -> lib/engine/rendering/rendering.dart',
+  // Features reach engine through core contracts once each tool owns its
+  // engine (#43) and the preview widget gets its renderer injected (#45).
+  'lib/features/document_workspace/view/document_workspace_page.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/add_watermark/bloc/add_watermark_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/add_watermark/bloc/add_watermark_state.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/add_watermark/view/add_watermark_viewmodel.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/add_watermark/widgets/style_editor.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/add_watermark/widgets/watermark_content_editor.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/compress_pdf/bloc/compress_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/decrypt_pdf/bloc/decrypt_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/decrypt_pdf/bloc/decrypt_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/extract_pdf/bloc/extract_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_state.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/view/image_to_pdf_viewmodel.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/widgets/fit_selector.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/widgets/orientation_selector.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/image_to_pdf/widgets/page_size_selector.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/merge_pdf/bloc/merge_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/merge_pdf/bloc/merge_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_state.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/pdf_to_image/view/pdf_to_image_viewmodel.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/pdf_to_image/widgets/color_mode_selector.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/pdf_to_image/widgets/format_selector.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/split_pdf/bloc/split_pdf_cubit.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/split_pdf/bloc/split_pdf_input.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/split_pdf/bloc/split_pdf_state.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/split_pdf/view/split_pdf_viewmodel.dart -> lib/engine/engine.dart',
+  'lib/features/tools/sub_features/split_pdf/widgets/split_mode_editor.dart -> lib/engine/engine.dart',
+  'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/engine/rendering/rendering.dart',
 };
+
+const _getItAllowList = <String>{};
 
 const _dumbWidgetAllowList = {
   'lib/features/document_workspace/widgets/panel/dictionary_panel.dart -> lib/features/document_workspace/bloc/bloc.dart',
   'lib/features/document_workspace/widgets/panel/document_workspace_panel.dart -> lib/features/document_workspace/bloc/bloc.dart',
   'lib/features/tools/sub_features/pdf_to_image/widgets/resolution_editor.dart -> lib/features/tools/sub_features/pdf_to_image/bloc/bloc.dart',
   'lib/features/tools/widgets/tool_action_bar.dart -> lib/features/tools/bloc/tool_task_runner.dart',
+  'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/core/di/injection.dart',
 };
 
 const _fileLengthAllowList = {
@@ -88,15 +148,17 @@ void main() {
     );
   });
 
-  test('feature widgets are dumb: no bloc imports', () {
+  test('widgets, layouts and views are dumb: no bloc or get_it', () {
     final found = [
       for (final file in files)
-        if (file.layer == 'features' && file.path.contains('/widgets/')) ...[
+        if (_isDumbUi(file.path)) ...[
           for (final target in file.localImports)
-            if (target.contains('/bloc/')) '${file.path} -> $target',
+            if (target.contains('/bloc/') || target.startsWith('lib/core/di/'))
+              '${file.path} -> $target',
           for (final package in file.packageImports)
             if (package.startsWith('package:flutter_bloc/') ||
-                package.startsWith('package:bloc/'))
+                package.startsWith('package:bloc/') ||
+                package.startsWith('package:get_it/'))
               '${file.path} -> $package',
         ],
     ];
@@ -104,7 +166,25 @@ void main() {
     expectNoNewViolations(
       found: found,
       allowed: _dumbWidgetAllowList,
-      rule: 'dumb widgets',
+      rule: 'dumb widgets, layouts and views',
+    );
+  });
+
+  test('get_it is used only in pages and the composition root', () {
+    final found = [
+      for (final file in files)
+        // Dumb UI is checked, get_it included, by the rule above.
+        if (!_mayUseGetIt(file.path) &&
+            !_isDumbUi(file.path) &&
+            (file.packageImports.any((i) => i.startsWith('package:get_it/')) ||
+                file.localImports.contains('lib/core/di/injection.dart')))
+          file.path,
+    ];
+
+    expectNoNewViolations(
+      found: found,
+      allowed: _getItAllowList,
+      rule: 'get_it outside pages and lib/app/di',
     );
   });
 
