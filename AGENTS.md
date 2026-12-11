@@ -40,6 +40,8 @@ dependencies or icon fonts without a reason that's been discussed first.
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`.
 - All user-facing text goes in `lib/l10n/app_en.arb`.
 - Expected failures cross layers as `Result` / `AppFailure`, not exceptions.
+  Each failure has a stable UPPER_SNAKE `code`; never rename or reuse one,
+  and list new codes in CONTRIBUTING.md.
 - Value equality (states, ViewModels, value types) through `equatable`
   `props`; never hand-written `operator ==` / `hashCode`.
 - Every source file with logic gets a test next to its mirror path under
