@@ -5,7 +5,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as p;
-import 'package:velin/core/window/window_placement.dart';
+import 'package:velin/platform/window/window_placement.dart';
 import 'package:window_manager/window_manager.dart';
 
 class MockWindowManager extends Mock implements WindowManager;

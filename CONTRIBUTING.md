@@ -130,6 +130,7 @@ lib/
 ├── engine/
 ├── features/
 ├── l10n/
+├── platform/
 ├── services/
 └── shared/
 ```
@@ -174,6 +175,12 @@ Contains concrete implementations of document and PDF processing functionality.
 This includes integrations with PDF/document processing libraries and implementations of contracts defined in `core`.
 
 PDF processing should remain separated from feature UI code.
+
+### `platform`
+
+Contains code that talks to the operating system: window placement, the open-files channel, the file picker, opening the file manager and log files on disk.
+
+Like `engine` and `data`, it implements `core` contracts where other layers need it, and features never import it. Only `lib/app` and `lib/main.dart` use it directly.
 
 ### `services`
 

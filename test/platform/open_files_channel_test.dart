@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:velin/core/platform/open_files_channel.dart';
+import 'package:velin/platform/open_files_channel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
