@@ -7,11 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:pdf_manipulator/pdf_manipulator.dart' show Pdf;
-import 'package:pdfrx_engine/pdfrx_engine.dart' show pdfrxInitialize;
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/engine.dart';
+
+import '../../helpers/native_pdf.dart';
 
 /// Checks of the tool engines against the real pdfium and
 /// pdf_manipulator binaries.
@@ -22,26 +23,11 @@ void main() {
   late Directory dir;
   late File samplePdf;
 
-  setUpAll(() async {
-    await pdfrxInitialize(
-      tmpPath: Directory.systemTemp.createTempSync('velin_pdfium_').path,
-    );
-  });
+  setUpAll(initializePdfium);
 
   setUp(() async {
     dir = Directory.systemTemp.createTempSync('velin_engines_');
-
-    final png = File(p.join(dir.path, 'page.png'))
-      ..writeAsBytesSync(
-        img.encodePng(img.Image(width: 300, height: 200, numChannels: 4)),
-      );
-
-    samplePdf = File(p.join(dir.path, 'sample.pdf'));
-
-    await const ImageToPdfEngine().convert(
-      input: ImageToPdfInput(images: [png, png, png]),
-      outputFile: samplePdf,
-    );
+    samplePdf = await createSamplePdf(dir);
   });
 
   tearDown(() => dir.deleteSync(recursive: true));

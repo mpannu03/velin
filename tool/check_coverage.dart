@@ -35,7 +35,8 @@ void main() {
   if (coverage >= floor + 0.5) {
     stdout.writeln(
       'Coverage is well above the floor: raise tool/coverage_floor.txt to '
-      '${(coverage - 0.05).toStringAsFixed(1)}.',
+      'about ${(coverage - 0.05).toStringAsFixed(1)}, using the figure from '
+      "CI's Checks job (local runs measure slightly higher).",
     );
   }
 }
