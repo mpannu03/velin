@@ -12,14 +12,8 @@ Before making a significant change, please consider opening an issue first to di
 
 You will need:
 
-* Flutter, at the version pinned in `pubspec.yaml` (`environment: flutter:`). CI and releases build with exactly that version, so using the same one locally avoids formatter and analyzer differences.
+* Flutter, at the version pinned in `.fvmrc`. CI and releases build with exactly that version, so using the same one locally avoids formatter and analyzer differences. The easiest way is [FVM](https://fvm.app/documentation/getting-started/installation), which installs and switches to the pinned version for you.
 * A desktop development environment for your platform (Visual Studio on Windows, Xcode on macOS, or the GTK build tools on Linux; `flutter doctor` lists what is missing).
-
-Check that Flutter is installed correctly:
-
-```
-flutter doctor
-```
 
 Clone the repository:
 
@@ -28,10 +22,19 @@ git clone https://github.com/mpannu03/velin.git
 cd velin
 ```
 
+Install the pinned Flutter version and check it:
+
+```
+fvm install
+fvm flutter doctor
+```
+
+FVM links the SDK at `.fvm/flutter_sdk`. Point your IDE at that folder, and prefix the `flutter` and `dart` commands below with `fvm` (or put `.fvm/flutter_sdk/bin` first on your `PATH`). The git hooks use that SDK on their own. Without FVM, install exactly the version in `.fvmrc` and run the commands as written.
+
 Install dependencies:
 
 ```
-flutter pub get
+fvm flutter pub get
 ```
 
 Turn on the repository's git hooks (once per clone):

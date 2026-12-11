@@ -120,7 +120,7 @@ Platform builds may not always be released simultaneously.
 
 ### Requirements
 
-Install [Flutter](https://flutter.dev/) and make sure it is available on your `PATH`.
+Install [Flutter](https://flutter.dev/) at the version pinned in `.fvmrc`. With [FVM](https://fvm.app/), run `fvm install` in the repository and prefix the commands below with `fvm`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup.
 
 Clone the repository:
 

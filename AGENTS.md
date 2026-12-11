@@ -44,6 +44,10 @@ dependencies or icon fonts without a reason that's been discussed first.
 
 ## Checks before you push
 
+Flutter is pinned in `.fvmrc`: use FVM (`fvm install`, then `fvm flutter` /
+`fvm dart`, or `.fvm/flutter_sdk/bin` first on `PATH`). Bump the version
+there, never only in CI.
+
 ```
 dart format .
 flutter analyze

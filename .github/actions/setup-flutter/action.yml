@@ -1,6 +1,6 @@
 name: Set up Flutter
 description: >
-  Installs the Flutter version pinned in pubspec.yaml (environment.flutter),
+  Installs the Flutter version pinned in .fvmrc (the same file FVM reads),
   the Linux desktop build dependencies when on Linux, and the pub packages.
   Shared by every CI and release job so they all build with the same tools.
 
@@ -25,7 +25,7 @@ runs:
     - name: Install Flutter
       uses: subosito/flutter-action@v2
       with:
-        flutter-version-file: pubspec.yaml
+        flutter-version-file: .fvmrc
         cache: true
 
     - name: Get packages

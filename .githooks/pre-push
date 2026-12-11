@@ -8,6 +8,8 @@
 #    wait ten minutes for CI to report them. Tests run in CI and before
 #    opening a pull request, not here.
 
+. "$(dirname "$0")/use-pinned-flutter.sh"
+
 while read -r _local_ref _local_sha remote_ref _remote_sha; do
   if [ "$remote_ref" = "refs/heads/main" ]; then
     echo "Refusing to push to main. Push a branch and open a pull request."
