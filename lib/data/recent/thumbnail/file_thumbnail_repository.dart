@@ -8,12 +8,19 @@ import 'package:path_provider/path_provider.dart';
 import 'package:velin/core/recent/thumbnail_repository.dart';
 import 'package:velin/core/result/result.dart';
 
+/// Stores one PNG per document under `<base>/thumbnails`, named by a hash of
+/// the document's path.
 class FileThumbnailRepository implements ThumbnailRepository {
+  /// [baseDirectory] defaults to the app's support directory.
+  FileThumbnailRepository({Future<Directory> Function()? baseDirectory})
+    : _baseDirectory = baseDirectory ?? getApplicationSupportDirectory;
+
+  final Future<Directory> Function() _baseDirectory;
   Directory? _directory;
 
   Future<Directory> _getDirectory() async {
     return _directory ??= Directory(
-      p.join((await getApplicationSupportDirectory()).path, 'thumbnails'),
+      p.join((await _baseDirectory()).path, 'thumbnails'),
     )..createSync(recursive: true);
   }
 
