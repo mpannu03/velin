@@ -6,9 +6,9 @@ import 'package:velin/core/document/document.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/logging/logging.dart';
 import 'package:velin/core/recent/recent.dart';
-import 'package:velin/data/document/document.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/services/document/document.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:window_manager/window_manager.dart';
 

@@ -8,7 +8,7 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/data/document/document_service_impl.dart';
+import 'package:velin/services/document/document_service_impl.dart';
 
 class MockDocumentFilePicker extends Mock implements DocumentFilePicker;
 
