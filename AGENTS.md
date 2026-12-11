@@ -35,6 +35,8 @@ dependencies or icon fonts without a reason that's been discussed first.
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`.
 - All user-facing text goes in `lib/l10n/app_en.arb`.
 - Expected failures cross layers as `Result` / `AppFailure`, not exceptions.
+- Value equality (states, ViewModels, value types) through `equatable`
+  `props`; never hand-written `operator ==` / `hashCode`.
 - Every source file with logic gets a test next to its mirror path under
   `test/`, in the same commit.
 - No copy-paste: extract a shared helper. jscpd fails CI when duplication

@@ -240,6 +240,7 @@ Prefer:
 * Small, focused BLoCs
 * Immutable state
 * Manual `copyWith` implementations where needed
+* Value equality through [`equatable`](https://pub.dev/packages/equatable): states, ViewModels and value types extend `Equatable` (or mix it in with `with Equatable` when they already extend a class) and list their fields in `props`. Don't hand-write `operator ==` and `hashCode`.
 
 Avoid introducing another state-management framework unless there is a strong architectural reason and the change has been discussed beforehand.
 
