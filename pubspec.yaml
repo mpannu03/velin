@@ -38,7 +38,7 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
   pdf_cos: ^16.1.0
-  pdf_manipulator: ^5.0.1
+  pdf_manipulator: ^6.0.0
   pdfrx: ^2.6.5
   pdfrx_engine: ^0.6.1
   screen_retriever: ^0.2.2
