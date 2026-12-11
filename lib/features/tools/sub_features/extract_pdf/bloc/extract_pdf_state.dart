@@ -1,7 +1,9 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
 
 @immutable
-class ExtractPdfState {
+class ExtractPdfState extends Equatable {
   const ExtractPdfState({
     this.filePath,
     this.pageSelection,
@@ -30,48 +32,27 @@ class ExtractPdfState {
       hasValidOutputFileName;
 
   ExtractPdfState copyWith({
-    Object? filePath = _unset,
-    Object? pageSelection = _unset,
-    Object? outputDirectory = _unset,
-    Object? outputFileName = _unset,
+    Object? filePath = unset,
+    Object? pageSelection = unset,
+    Object? outputDirectory = unset,
+    Object? outputFileName = unset,
     bool? isSubmitting,
   }) {
     return ExtractPdfState(
-      filePath: identical(filePath, _unset)
-          ? this.filePath
-          : filePath as String?,
-      pageSelection: identical(pageSelection, _unset)
-          ? this.pageSelection
-          : pageSelection as String?,
-      outputDirectory: identical(outputDirectory, _unset)
-          ? this.outputDirectory
-          : outputDirectory as String?,
-      outputFileName: identical(outputFileName, _unset)
-          ? this.outputFileName
-          : outputFileName as String?,
+      filePath: copyNullable(filePath, this.filePath),
+      pageSelection: copyNullable(pageSelection, this.pageSelection),
+      outputDirectory: copyNullable(outputDirectory, this.outputDirectory),
+      outputFileName: copyNullable(outputFileName, this.outputFileName),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
 
   @override
-  bool operator ==(covariant ExtractPdfState other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.pageSelection == pageSelection &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return filePath.hashCode ^
-        pageSelection.hashCode ^
-        outputDirectory.hashCode ^
-        outputFileName.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    filePath,
+    pageSelection,
+    outputDirectory,
+    outputFileName,
+    isSubmitting,
+  ];
 }
-
-const _unset = Object();

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 
@@ -18,7 +19,7 @@ enum PdfImageFormat {
 enum PdfImageColorMode { color, grayscale }
 
 @immutable
-class PdfToImageInput {
+class PdfToImageInput extends Equatable {
   const PdfToImageInput({
     required this.file,
     this.selection,
@@ -38,24 +39,5 @@ class PdfToImageInput {
   final int quality;
 
   @override
-  bool operator ==(covariant PdfToImageInput other) {
-    if (identical(this, other)) return true;
-
-    return other.file == file &&
-        other.selection == selection &&
-        other.format == format &&
-        other.colorMode == colorMode &&
-        other.dpi == dpi &&
-        other.quality == quality;
-  }
-
-  @override
-  int get hashCode {
-    return file.hashCode ^
-        selection.hashCode ^
-        format.hashCode ^
-        colorMode.hashCode ^
-        dpi.hashCode ^
-        quality.hashCode;
-  }
+  List<Object?> get props => [file, selection, format, colorMode, dpi, quality];
 }
