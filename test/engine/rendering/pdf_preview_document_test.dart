@@ -4,11 +4,11 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
-import 'package:pdfrx_engine/pdfrx_engine.dart' show pdfrxInitialize;
 import 'package:velin/core/result/result.dart';
 import 'package:velin/engine/engine.dart';
+
+import '../../helpers/native_pdf.dart';
 
 /// Page previews against the real pdfium binary. Run with
 /// `flutter test --tags pdfium`.
@@ -18,26 +18,11 @@ void main() {
   late Directory dir;
   late File samplePdf;
 
-  setUpAll(() async {
-    await pdfrxInitialize(
-      tmpPath: Directory.systemTemp.createTempSync('velin_pdfium_').path,
-    );
-  });
+  setUpAll(initializePdfium);
 
   setUp(() async {
     dir = Directory.systemTemp.createTempSync('velin_preview_');
-
-    final png = File(p.join(dir.path, 'page.png'))
-      ..writeAsBytesSync(
-        img.encodePng(img.Image(width: 300, height: 200, numChannels: 4)),
-      );
-
-    samplePdf = File(p.join(dir.path, 'sample.pdf'));
-
-    await const ImageToPdfEngine().convert(
-      input: ImageToPdfInput(images: [png, png, png]),
-      outputFile: samplePdf,
-    );
+    samplePdf = await createSamplePdf(dir);
   });
 
   tearDown(() => dir.deleteSync(recursive: true));
