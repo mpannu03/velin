@@ -29,7 +29,7 @@ AppFailure mapError(Object error, StackTrace? stackTrace, {bool? isWindows}) {
   final failure = _map(error, stackTrace, isWindows ?? Platform.isWindows);
 
   if (failure.isUnexpected) {
-    _log.severe('Unexpected error', error, stackTrace);
+    _log.severe('Unexpected error [${failure.code}]', error, stackTrace);
   }
 
   return failure;

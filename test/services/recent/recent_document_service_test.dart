@@ -7,14 +7,15 @@ import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/recent/recent.dart';
+import 'package:velin/core/rendering/page_image_renderer.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/engine/rendering/rendering.dart';
+import 'package:velin/services/recent/recent.dart';
 
 class _MockRecentRepository extends Mock implements RecentDocumentRepository;
 
 class _MockThumbnailRepository extends Mock implements ThumbnailRepository;
 
-class _MockPageRenderer extends Mock implements PdfPageRenderer;
+class _MockPageRenderer extends Mock implements PageImageRenderer;
 
 const _path = '/docs/a.pdf';
 

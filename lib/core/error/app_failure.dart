@@ -22,6 +22,11 @@ sealed class AppFailure implements Exception {
 
   final StackTrace? stackTrace;
 
+  /// Stable UPPER_SNAKE identifier for logs and bug reports, e.g.
+  /// `FILE_NOT_FOUND`. Never change or reuse a published code; every code is
+  /// listed in CONTRIBUTING.md. Not user-facing text.
+  String get code;
+
   /// `true` when this failure indicates a bug rather than a condition the
   /// user can understand or fix. Unexpected failures are logged as SEVERE.
   bool get isUnexpected => false;
@@ -31,7 +36,7 @@ sealed class AppFailure implements Exception {
 
   @override
   String toString() {
-    final type = objectRuntimeType(this, 'AppFailure');
+    final type = '${objectRuntimeType(this, 'AppFailure')} [$code]';
     return cause == null ? type : '$type($cause)';
   }
 }
@@ -44,12 +49,18 @@ final class FileNotFoundFailure extends AppFailure {
   const FileNotFoundFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'FILE_NOT_FOUND';
 }
 
 final class FileAccessDeniedFailure extends AppFailure {
   const FileAccessDeniedFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'FILE_ACCESS_DENIED';
 }
 
 /// Another program holds the file open (common on Windows when the PDF is
@@ -58,12 +69,18 @@ final class FileInUseFailure extends AppFailure {
   const FileInUseFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'FILE_IN_USE';
 }
 
 final class DiskFullFailure extends AppFailure {
   const DiskFullFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'DISK_FULL';
 }
 
 /// Any other read or write error.
@@ -71,11 +88,17 @@ final class FileSystemFailure extends AppFailure {
   const FileSystemFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'FILE_SYSTEM_ERROR';
 }
 
 /// The output would overwrite the input, which would destroy the source.
 final class OutputSameAsInputFailure extends AppFailure {
   const OutputSameAsInputFailure({super.cause, super.stackTrace});
+
+  @override
+  String get code => 'OUTPUT_SAME_AS_INPUT';
 }
 
 // ---------------------------------------------------------------------------
@@ -86,15 +109,24 @@ final class UnsupportedFileTypeFailure extends AppFailure {
   const UnsupportedFileTypeFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'UNSUPPORTED_FILE_TYPE';
 }
 
 /// The document is encrypted and needs a password for this operation.
 final class PasswordRequiredFailure extends AppFailure {
   const PasswordRequiredFailure({super.cause, super.stackTrace});
+
+  @override
+  String get code => 'PASSWORD_REQUIRED';
 }
 
 final class WrongPasswordFailure extends AppFailure {
   const WrongPasswordFailure({super.cause, super.stackTrace});
+
+  @override
+  String get code => 'WRONG_PASSWORD';
 }
 
 /// The file is damaged or is not a valid document.
@@ -102,18 +134,27 @@ final class CorruptDocumentFailure extends AppFailure {
   const CorruptDocumentFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'CORRUPT_DOCUMENT';
 }
 
 /// The document uses a feature Velin cannot process yet (an unusual security
 /// handler, an unknown stream filter, ...).
 final class UnsupportedDocumentFeatureFailure extends AppFailure {
   const UnsupportedDocumentFeatureFailure({super.cause, super.stackTrace});
+
+  @override
+  String get code => 'UNSUPPORTED_DOCUMENT_FEATURE';
 }
 
 /// An operation that needs an encrypted document (e.g. unlocking) was given
 /// one that is not encrypted.
 final class DocumentNotEncryptedFailure extends AppFailure {
   const DocumentNotEncryptedFailure({super.cause, super.stackTrace});
+
+  @override
+  String get code => 'DOCUMENT_NOT_ENCRYPTED';
 }
 
 /// An image could not be decoded.
@@ -121,6 +162,9 @@ final class InvalidImageFailure extends AppFailure {
   const InvalidImageFailure({this.path, super.cause, super.stackTrace});
 
   final String? path;
+
+  @override
+  String get code => 'INVALID_IMAGE';
 }
 
 final class InvalidPageSelectionFailure extends AppFailure {
@@ -131,6 +175,9 @@ final class InvalidPageSelectionFailure extends AppFailure {
   });
 
   final PageSelectionError error;
+
+  @override
+  String get code => 'INVALID_PAGE_SELECTION';
 }
 
 // ---------------------------------------------------------------------------
@@ -142,6 +189,9 @@ final class NetworkFailure extends AppFailure {
   const NetworkFailure({this.isTimeout = false, super.cause, super.stackTrace});
 
   final bool isTimeout;
+
+  @override
+  String get code => 'NETWORK_ERROR';
 }
 
 /// The server answered with an error status or an unreadable response.
@@ -149,6 +199,9 @@ final class ServerFailure extends AppFailure {
   const ServerFailure({this.statusCode, super.cause, super.stackTrace});
 
   final int? statusCode;
+
+  @override
+  String get code => 'SERVER_ERROR';
 }
 
 // ---------------------------------------------------------------------------
@@ -166,6 +219,9 @@ final class DictionaryEntryNotFoundFailure extends AppFailure {
   });
 
   final String word;
+
+  @override
+  String get code => 'DICTIONARY_ENTRY_NOT_FOUND';
 }
 
 // ---------------------------------------------------------------------------
@@ -177,6 +233,9 @@ final class CancelledFailure extends AppFailure {
 
   @override
   bool get isCancellation => true;
+
+  @override
+  String get code => 'CANCELLED';
 }
 
 /// Anything we did not anticipate. This is a bug: it is logged as SEVERE and
@@ -186,4 +245,7 @@ final class UnexpectedFailure extends AppFailure {
 
   @override
   bool get isUnexpected => true;
+
+  @override
+  String get code => 'UNEXPECTED';
 }

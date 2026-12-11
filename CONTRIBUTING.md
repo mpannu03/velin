@@ -180,6 +180,7 @@ PDF processing should remain separated from feature UI code.
 Contains application services that coordinate reusable application-level behavior which does not belong directly to a feature, data layer, or engine.
 
 Services may coordinate multiple dependencies or provide functionality shared across different features.
+They depend on `core` contracts, not on `data` or `engine` directly: for example `RecentDocumentService` renders thumbnails through the `PageImageRenderer` port, which `engine/rendering` implements.
 
 Avoid putting feature-specific business logic into `services`.
 
@@ -217,13 +218,16 @@ Avoid placing feature-specific code in `shared`.
 
 ### Enforced rules
 
-`test/architecture/architecture_test.dart` checks these on every test run:
+`test/architecture/architecture_test.dart` checks these on every test run. It parses the code with `package:analyzer`, so formatting and conditional imports cannot hide an import.
 
-* **Layers import downwards only.** `core` imports only `core`; `engine`, `data` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `engine`, `services` and `l10n`.
+* **Layers import downwards only** ([ADR 0001](docs/decisions/0001-layer-architecture.md)). `core` imports only `core`; `engine`, `data`, `platform` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `services` and `l10n`, never `engine`, `data` or `platform` (today's feature-to-engine imports are allow-listed until the tools own their engines).
 * **Features use each other only through their public barrel**, `lib/features/<name>/<name>.dart`, never another feature's internals.
-* **Feature widgets are dumb.** Files under a feature's `widgets/` never import a bloc or `flutter_bloc`; they get data and callbacks through constructor arguments. Only `view/` (and `layout/`) connect to blocs.
+* **Widgets, layouts and views are dumb.** Files under a feature's `widgets/` and `layout/`, and `*_view.dart` files, never import a bloc, `flutter_bloc` or get_it; they get data and callbacks through constructor arguments or their ViewModel. Pages (`*_page.dart`) connect to blocs.
+* **get_it only where things are wired**: pages, `lib/app` and `lib/main.dart`.
 * **Files stay short**: at most 300 lines for UI (`widgets/`, `view/`, `layout/`, `shell/`, `navigation/`) and 400 for everything else. Split the file when it grows.
 * **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`.
+
+`test/architecture/hard_coded_text_test.dart` fails on string literals with words in `Text(...)`, `SelectableText(...)` and text arguments such as `hintText`, `labelText`, `tooltip`, `message` and `semanticLabel`. Put the text in `lib/l10n/app_en.arb` instead.
 
 `test/architecture/theme_tokens_test.dart` also fails on hard-coded styling outside `lib/shared/theme`: colour literals (`Color(0x…)`, `Colors.*` except `transparent`), numbers in `EdgeInsets`, `SizedBox` gaps and `BorderRadius.circular`, `fontSize:` numbers and raw `TextStyle(`. Use `AppSpacing`, `AppRadius`, `AppColors` and the theme instead. Deliberate exceptions (such as the Windows close-button red) are listed with a reason.
 
@@ -240,6 +244,7 @@ Prefer:
 * Small, focused BLoCs
 * Immutable state
 * Manual `copyWith` implementations where needed
+* Value equality through [`equatable`](https://pub.dev/packages/equatable): states, ViewModels and value types extend `Equatable` (or mix it in with `with Equatable` when they already extend a class) and list their fields in `props`. Don't hand-write `operator ==` and `hashCode`.
 
 Avoid introducing another state-management framework unless there is a strong architectural reason and the change has been discussed beforehand.
 
@@ -258,6 +263,36 @@ Velin uses the `Result` abstraction for operations that can succeed or fail.
 When an operation crosses a layer or represents an expected failure case, prefer returning a `Result` rather than allowing exceptions to propagate through feature boundaries.
 
 Follow the existing `core/result` implementation and conventions when adding new operations.
+
+### Failure codes
+
+Every `AppFailure` has a stable UPPER_SNAKE `code`. It appears in logs and in
+`toString()`, so a bug report can name the exact failure. Codes are not
+user-facing text: the UI picks a localized message with a `switch` over the
+sealed type. Never rename or reuse a code. When you add a failure, give it a new
+code, list it here, and add it to `test/core/error/app_failure_test.dart`.
+
+| Code | Failure | Meaning |
+| --- | --- | --- |
+| `FILE_NOT_FOUND` | `FileNotFoundFailure` | The file or folder does not exist. |
+| `FILE_ACCESS_DENIED` | `FileAccessDeniedFailure` | The OS refused access to the file. |
+| `FILE_IN_USE` | `FileInUseFailure` | Another program has the file locked. |
+| `DISK_FULL` | `DiskFullFailure` | No space left to write. |
+| `FILE_SYSTEM_ERROR` | `FileSystemFailure` | Any other file system error. |
+| `OUTPUT_SAME_AS_INPUT` | `OutputSameAsInputFailure` | The output path would overwrite an input. |
+| `UNSUPPORTED_FILE_TYPE` | `UnsupportedFileTypeFailure` | The file is not a type Velin opens. |
+| `PASSWORD_REQUIRED` | `PasswordRequiredFailure` | The document is encrypted and needs a password. |
+| `WRONG_PASSWORD` | `WrongPasswordFailure` | The password given is incorrect. |
+| `CORRUPT_DOCUMENT` | `CorruptDocumentFailure` | The document is damaged or not valid. |
+| `UNSUPPORTED_DOCUMENT_FEATURE` | `UnsupportedDocumentFeatureFailure` | The document uses a feature Velin cannot handle. |
+| `DOCUMENT_NOT_ENCRYPTED` | `DocumentNotEncryptedFailure` | Decryption was asked for an unencrypted document. |
+| `INVALID_IMAGE` | `InvalidImageFailure` | An image input could not be decoded. |
+| `INVALID_PAGE_SELECTION` | `InvalidPageSelectionFailure` | A page range typed by the user is not valid. |
+| `NETWORK_ERROR` | `NetworkFailure` | No connection, or the request timed out. |
+| `SERVER_ERROR` | `ServerFailure` | A remote service answered with an error status. |
+| `DICTIONARY_ENTRY_NOT_FOUND` | `DictionaryEntryNotFoundFailure` | The dictionary has no entry for the word. |
+| `CANCELLED` | `CancelledFailure` | The user cancelled; nothing is shown. |
+| `UNEXPECTED` | `UnexpectedFailure` | A bug; logged as SEVERE with its stack trace. |
 
 ## PDF and Document Processing
 

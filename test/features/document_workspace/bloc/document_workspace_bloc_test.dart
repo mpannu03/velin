@@ -7,6 +7,7 @@ import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/services/recent/recent.dart';
 import 'package:velin/shared/effects/effects.dart';
 
 class MockDocumentEngine extends Mock implements DocumentEngine;

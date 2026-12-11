@@ -9,6 +9,7 @@ import 'package:velin/core/recent/recent.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/services/document/document.dart';
+import 'package:velin/services/recent/recent.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:window_manager/window_manager.dart';
 

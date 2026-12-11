@@ -1,8 +1,9 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/document/document.dart';
 
 @immutable
-class RecentDocument {
+class RecentDocument extends Equatable {
   const RecentDocument({
     required this.path,
     required this.pageCount,
@@ -18,22 +19,11 @@ class RecentDocument {
   final DocumentType documentType;
 
   @override
-  bool operator ==(covariant RecentDocument other) {
-    if (identical(this, other)) return true;
-
-    return other.path == path &&
-        other.pageCount == pageCount &&
-        other.currentPage == currentPage &&
-        other.lastOpenedAt == lastOpenedAt &&
-        other.documentType == documentType;
-  }
-
-  @override
-  int get hashCode {
-    return path.hashCode ^
-        pageCount.hashCode ^
-        currentPage.hashCode ^
-        lastOpenedAt.hashCode ^
-        documentType.hashCode;
-  }
+  List<Object?> get props => [
+    path,
+    pageCount,
+    currentPage,
+    lastOpenedAt,
+    documentType,
+  ];
 }

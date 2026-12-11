@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -32,7 +33,7 @@ enum EncryptPdfPermissionPreset {
 
 /// User-facing model for the Protect PDF tool.
 @immutable
-class EncryptPdfToolInput {
+class EncryptPdfToolInput extends Equatable {
   const EncryptPdfToolInput({
     required this.filePath,
     required this.outputFilePath,
@@ -88,26 +89,14 @@ class EncryptPdfToolInput {
   }
 
   @override
-  bool operator ==(covariant EncryptPdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.outputFilePath == outputFilePath &&
-        other.userPassword == userPassword &&
-        other.ownerPassword == ownerPassword &&
-        other.level == level &&
-        other.permissions == permissions;
-  }
-
-  @override
-  int get hashCode {
-    return filePath.hashCode ^
-        outputFilePath.hashCode ^
-        userPassword.hashCode ^
-        ownerPassword.hashCode ^
-        level.hashCode ^
-        permissions.hashCode;
-  }
+  List<Object?> get props => [
+    filePath,
+    outputFilePath,
+    userPassword,
+    ownerPassword,
+    level,
+    permissions,
+  ];
 }
 
 extension EncryptPdfMapper on EncryptPdfToolInput {

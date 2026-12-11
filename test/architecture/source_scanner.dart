@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/ast.dart';
 import 'package:path/path.dart' as p;
 
 /// A Dart file under `lib/` and the `lib/`-relative files it imports.
@@ -10,6 +12,7 @@ class SourceFile {
     required this.localImports,
     required this.packageImports,
     required this.source,
+    required this.unit,
   });
 
   /// Path relative to the package root, with `/` separators
@@ -26,15 +29,13 @@ class SourceFile {
 
   final String source;
 
+  /// The parsed file, for rules that look at code rather than imports.
+  final CompilationUnit unit;
+
   /// Top-level folder under `lib/` (`features`, `core`, ...), or the file
   /// name for files directly in `lib/` (`main.dart`).
   String get layer => path.split('/')[1];
 }
-
-final _directive = RegExp(
-  r'''^\s*(?:import|export)\s+['"]([^'"]+)['"]''',
-  multiLine: true,
-);
 
 /// Reads every hand-written Dart file under `lib/`.
 ///
@@ -51,11 +52,15 @@ List<SourceFile> scanLib() {
     if (path.endsWith('.g.dart') || path.startsWith('lib/l10n/')) continue;
 
     final source = entity.readAsStringSync();
+    final unit = parseString(
+      content: source,
+      path: entity.absolute.path,
+      throwIfDiagnostics: false,
+    ).unit;
     final localImports = <String>[];
     final packageImports = <String>[];
 
-    for (final match in _directive.allMatches(source)) {
-      final uri = match.group(1)!;
+    for (final uri in _directiveUris(unit)) {
       if (uri.startsWith('package:velin/')) {
         localImports.add('lib/${uri.substring('package:velin/'.length)}');
       } else if (uri.startsWith('package:')) {
@@ -74,12 +79,24 @@ List<SourceFile> scanLib() {
         localImports: localImports,
         packageImports: packageImports,
         source: source,
+        unit: unit,
       ),
     );
   }
 
   files.sort((a, b) => a.path.compareTo(b.path));
   return files;
+}
+
+/// Every URI an import or export names, including the alternatives of
+/// conditional imports (`if (dart.library.io) '...'`).
+Iterable<String> _directiveUris(CompilationUnit unit) sync* {
+  for (final directive in unit.directives.whereType<NamespaceDirective>()) {
+    if (directive.uri.stringValue case final uri?) yield uri;
+    for (final configuration in directive.configurations) {
+      if (configuration.uri.stringValue case final uri?) yield uri;
+    }
+  }
 }
 
 /// Fails with every new violation, and with every allow-listed one that is

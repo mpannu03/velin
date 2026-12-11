@@ -1,13 +1,13 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Split PDF tool.
 @immutable
-class SplitPdfToolInput {
+class SplitPdfToolInput extends Equatable {
   const SplitPdfToolInput({
     required this.filePath,
     this.selections = const [],
@@ -31,17 +31,7 @@ class SplitPdfToolInput {
   }
 
   @override
-  bool operator ==(covariant SplitPdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        listEquals(other.selections, selections) &&
-        other.pageCount == pageCount;
-  }
-
-  @override
-  int get hashCode =>
-      filePath.hashCode ^ selections.hashCode ^ pageCount.hashCode;
+  List<Object?> get props => [filePath, selections, pageCount];
 }
 
 extension SplitPdfMapper on SplitPdfToolInput {

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -171,8 +172,8 @@ class AddWatermarkToolInput {
     String? outputFilePath,
     WatermarkType? type,
     String? text,
-    Object? imageFilePath = _unset,
-    Object? fontName = _unset,
+    Object? imageFilePath = unset,
+    Object? fontName = unset,
     double? fontSize,
     String? colorHex,
     double? opacity,
@@ -190,12 +191,8 @@ class AddWatermarkToolInput {
       outputFilePath: outputFilePath ?? this.outputFilePath,
       type: type ?? this.type,
       text: text ?? this.text,
-      imageFilePath: identical(imageFilePath, _unset)
-          ? this.imageFilePath
-          : imageFilePath as String?,
-      fontName: identical(fontName, _unset)
-          ? this.fontName
-          : fontName as String?,
+      imageFilePath: copyNullable(imageFilePath, this.imageFilePath),
+      fontName: copyNullable(fontName, this.fontName),
       fontSize: fontSize ?? this.fontSize,
       colorHex: colorHex ?? this.colorHex,
       opacity: opacity ?? this.opacity,
@@ -239,5 +236,3 @@ extension AddWatermarkMapper on AddWatermarkToolInput {
 String normalizeHexColor(String value) {
   return value.trim().replaceFirst('#', '').toUpperCase();
 }
-
-const _unset = Object();

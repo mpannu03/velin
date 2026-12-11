@@ -13,16 +13,21 @@ planned. Never treat one desktop platform as "the" platform.
 Keep it light: binary size and memory are features. Don't add heavy
 dependencies or icon fonts without a reason that's been discussed first.
 
-## Architecture (enforced by `test/architecture/architecture_test.dart`)
+## Architecture (enforced by `test/architecture/`)
 
 - Target layers and why: `docs/decisions/0001-layer-architecture.md`. New
   code follows it; record new decisions as ADRs in `docs/decisions/`.
-- Layers import downwards only: `app` / `main.dart` → `features` →
-  `shared`, `engine`, `services` → `core`. `data` and `engine` implement
-  `core` contracts. `core` imports nothing else.
-- Dependency wiring lives only in `lib/app/di`.
+- Layers import downwards only (ADR 0001): `app` / `main.dart` →
+  `features` → `shared`, `services` → `core`. `data`, `engine` and
+  `platform` implement `core` contracts; features never import them.
+  `core` imports nothing else.
+- Dependency wiring lives only in `lib/app/di`; get_it is read only there,
+  in `lib/main.dart` and in pages (`*_page.dart`).
 - Features use each other only through `lib/features/<name>/<name>.dart`.
-- Feature `widgets/` are dumb: no bloc or `flutter_bloc` imports.
+- Feature `widgets/`, `layout/` and `*_view.dart` are dumb: no bloc,
+  `flutter_bloc` or get_it imports.
+- No hard-coded user-facing text in `Text(...)`, `hintText`, `tooltip` and
+  similar; use `lib/l10n/app_en.arb`.
 - At most 300 lines per UI file, 400 for other files.
 - Allow-lists in that test may only shrink. When a check fails, fix the code,
   never the check.
@@ -35,6 +40,10 @@ dependencies or icon fonts without a reason that's been discussed first.
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`.
 - All user-facing text goes in `lib/l10n/app_en.arb`.
 - Expected failures cross layers as `Result` / `AppFailure`, not exceptions.
+  Each failure has a stable UPPER_SNAKE `code`; never rename or reuse one,
+  and list new codes in CONTRIBUTING.md.
+- Value equality (states, ViewModels, value types) through `equatable`
+  `props`; never hand-written `operator ==` / `hashCode`.
 - Every source file with logic gets a test next to its mirror path under
   `test/`, in the same commit.
 - No copy-paste: extract a shared helper. jscpd fails CI when duplication

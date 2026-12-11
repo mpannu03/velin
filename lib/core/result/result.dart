@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/error/map_error.dart';
@@ -47,26 +48,20 @@ sealed class Result<T> {
 }
 
 @immutable
-final class Success<T> extends Result<T> {
+final class Success<T> extends Result<T> with Equatable {
   const Success(this.data);
 
   final T data;
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is Success && other.data == data;
-  }
-
-  @override
-  int get hashCode => Object.hash(Success, data);
-
-  @override
   String toString() => 'Success($data)';
+
+  @override
+  List<Object?> get props => [data];
 }
 
 @immutable
-final class Failure<T> extends Result<T> {
+final class Failure<T> extends Result<T> with Equatable {
   const Failure(this.failure);
 
   final AppFailure failure;
@@ -75,14 +70,8 @@ final class Failure<T> extends Result<T> {
   AppFailure get failureOrNull => failure;
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is Failure && other.failure == failure;
-  }
-
-  @override
-  int get hashCode => Object.hash(Failure, failure);
-
-  @override
   String toString() => 'Failure($failure)';
+
+  @override
+  List<Object?> get props => [failure];
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
@@ -14,7 +15,7 @@ enum PdfToImagePageScope {
 
 /// User-facing model for the PDF to Image tool.
 @immutable
-class PdfToImageToolInput {
+class PdfToImageToolInput extends Equatable {
   const PdfToImageToolInput({
     required this.filePath,
     this.scope = PdfToImagePageScope.allPages,
@@ -81,28 +82,15 @@ class PdfToImageToolInput {
   }
 
   @override
-  bool operator ==(covariant PdfToImageToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.format == format &&
-        other.colorMode == colorMode &&
-        other.dpi == dpi &&
-        other.quality == quality;
-  }
-
-  @override
-  int get hashCode {
-    return filePath.hashCode ^
-        scope.hashCode ^
-        selection.hashCode ^
-        format.hashCode ^
-        colorMode.hashCode ^
-        dpi.hashCode ^
-        quality.hashCode;
-  }
+  List<Object?> get props => [
+    filePath,
+    scope,
+    selection,
+    format,
+    colorMode,
+    dpi,
+    quality,
+  ];
 }
 
 extension PdfToImageMapper on PdfToImageToolInput {
