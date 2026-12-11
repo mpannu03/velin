@@ -15,6 +15,8 @@ dependencies or icon fonts without a reason that's been discussed first.
 
 ## Architecture (enforced by `test/architecture/architecture_test.dart`)
 
+- Target layers and why: `docs/decisions/0001-layer-architecture.md`. New
+  code follows it; record new decisions as ADRs in `docs/decisions/`.
 - Layers import downwards only: `app` / `main.dart` → `features` →
   `shared`, `engine`, `services` → `core`. `data` and `engine` implement
   `core` contracts. `core` imports nothing else.

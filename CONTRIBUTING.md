@@ -106,6 +106,8 @@ Please avoid committing generated files or unrelated formatting changes.
 
 Velin follows a feature-oriented architecture with a clear separation between the application UI, core contracts, data access, services, and implementation details.
 
+The target layers and the reasons for them are recorded in [ADR 0001](docs/decisions/0001-layer-architecture.md); this section describes the code as it is today and is updated as each move lands. Decisions that shape the code are kept in [docs/decisions](docs/decisions/README.md).
+
 The main areas of the project are:
 
 ```
