@@ -3,13 +3,13 @@ import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/recent/recent.dart';
-import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/document_workspace/bloc/document_workspace_bloc.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 
 void registerBlocDependencies() {

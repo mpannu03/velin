@@ -9,10 +9,13 @@ import 'package:velin/core/recent/recent.dart';
 import 'package:velin/data/document/document.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:window_manager/window_manager.dart';
 
 void registerServiceDependencies() {
+  getIt.registerLazySingleton<TaskManager>(TaskManager.new);
+
   getIt.registerLazySingleton<DocumentService>(
     () => DocumentServiceImpl(
       filePicker: getIt<DocumentFilePicker>(),
