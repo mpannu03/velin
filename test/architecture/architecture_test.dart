@@ -51,8 +51,6 @@ const _maxLines = 400;
 // is fixed until it is removed here.
 
 const _layerAllowList = {
-  // Moves to services/ (#42).
-  'lib/core/recent/recent_document_service.dart -> lib/engine/rendering/rendering.dart',
   // Features reach engine through core contracts once each tool owns its
   // engine (#43) and the preview widget gets its renderer injected (#45).
   'lib/features/document_workspace/view/document_workspace_page.dart -> lib/engine/engine.dart',
