@@ -46,6 +46,7 @@ dependencies:
   window_manager: ^0.5.2
 
 dev_dependencies:
+  analyzer: ^13.3.0
   bloc_lint: ^0.4.3
   bloc_test: ^10.0.0
   build_runner: ^2.16.1
