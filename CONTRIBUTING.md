@@ -29,7 +29,7 @@ fvm install
 fvm flutter doctor
 ```
 
-FVM links the SDK at `.fvm/flutter_sdk`. Point your IDE at that folder, and prefix the `flutter` and `dart` commands below with `fvm` (or put `.fvm/flutter_sdk/bin` first on your `PATH`). The git hooks use that SDK on their own. Without FVM, install exactly the version in `.fvmrc` and run the commands as written.
+FVM links the SDK at `.fvm/flutter_sdk`. VS Code uses it through the committed `.vscode/settings.json` (which also formats and organizes imports on save); point other IDEs at that folder, and prefix the `flutter` and `dart` commands below with `fvm` (or put `.fvm/flutter_sdk/bin` first on your `PATH`). The git hooks use that SDK on their own. Without FVM, install exactly the version in `.fvmrc` and run the commands as written.
 
 Install dependencies:
 

@@ -1,4 +1,9 @@
-# Shell scripts must keep LF endings on every platform, or "#!/bin/sh"
-# breaks on checkouts with core.autocrlf (the Windows default).
-.githooks/* text eol=lf
-*.sh text eol=lf
+# Every text file is stored and checked out with LF endings on every
+# platform. Flutter, dart format and the generated plugin registrants all
+# write LF, so a Windows checkout no longer shows them as modified, and
+# "#!/bin/sh" hooks and scripts keep working with core.autocrlf.
+* text=auto eol=lf
+
+# Windows batch files need CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf
