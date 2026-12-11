@@ -1,10 +1,11 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/features/tools/sub_features/encrypt_pdf/bloc/encrypt_pdf_input.dart';
 
 @immutable
-class EncryptPdfState {
+class EncryptPdfState extends Equatable {
   const EncryptPdfState({
     this.inputFilePath,
     this.outputDirectory,
@@ -113,30 +114,16 @@ class EncryptPdfState {
   }
 
   @override
-  bool operator ==(covariant EncryptPdfState other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFilePath == inputFilePath &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.userPassword == userPassword &&
-        other.ownerPassword == ownerPassword &&
-        other.level == level &&
-        other.permissions == permissions &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputFilePath.hashCode ^
-        outputDirectory.hashCode ^
-        outputFileName.hashCode ^
-        userPassword.hashCode ^
-        ownerPassword.hashCode ^
-        level.hashCode ^
-        permissions.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputFilePath,
+    outputDirectory,
+    outputFileName,
+    userPassword,
+    ownerPassword,
+    level,
+    permissions,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();

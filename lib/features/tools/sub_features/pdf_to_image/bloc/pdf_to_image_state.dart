@@ -1,10 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
-
 import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart';
 
 @immutable
-class PdfToImageState {
+class PdfToImageState extends Equatable {
   const PdfToImageState({
     this.inputFilePath,
     this.scope = PdfToImagePageScope.allPages,
@@ -81,32 +81,17 @@ class PdfToImageState {
   }
 
   @override
-  bool operator ==(covariant PdfToImageState other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFilePath == inputFilePath &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.format == format &&
-        other.colorMode == colorMode &&
-        other.dpi == dpi &&
-        other.quality == quality &&
-        other.outputDirectory == outputDirectory &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputFilePath.hashCode ^
-        scope.hashCode ^
-        selection.hashCode ^
-        format.hashCode ^
-        colorMode.hashCode ^
-        dpi.hashCode ^
-        quality.hashCode ^
-        outputDirectory.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputFilePath,
+    scope,
+    selection,
+    format,
+    colorMode,
+    dpi,
+    quality,
+    outputDirectory,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();

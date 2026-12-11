@@ -1,7 +1,7 @@
 part of 'document_workspace_bloc.dart';
 
 @immutable
-class DictionaryState {
+class DictionaryState extends Equatable {
   const DictionaryState({this.query, this.result, this.isLoading = false});
 
   final String? query;
@@ -19,14 +19,5 @@ class DictionaryState {
   }
 
   @override
-  bool operator ==(covariant DictionaryState other) {
-    if (identical(this, other)) return true;
-
-    return other.query == query &&
-        other.result == result &&
-        other.isLoading == isLoading;
-  }
-
-  @override
-  int get hashCode => query.hashCode ^ result.hashCode ^ isLoading.hashCode;
+  List<Object?> get props => [query, result, isLoading];
 }

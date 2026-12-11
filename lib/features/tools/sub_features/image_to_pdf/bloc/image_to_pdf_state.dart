@@ -1,10 +1,11 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
 @immutable
-class ImageToPdfState {
+class ImageToPdfState extends Equatable {
   const ImageToPdfState({
     this.inputs = const [],
     this.viewMode = ImagePickerViewMode.list,
@@ -67,30 +68,16 @@ class ImageToPdfState {
   }
 
   @override
-  bool operator ==(covariant ImageToPdfState other) {
-    if (identical(this, other)) return true;
-
-    return listEquals(other.inputs, inputs) &&
-        other.viewMode == viewMode &&
-        other.pageSize == pageSize &&
-        other.orientation == orientation &&
-        other.fit == fit &&
-        other.outputFileName == outputFileName &&
-        other.outputDirectory == outputDirectory &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputs.hashCode ^
-        viewMode.hashCode ^
-        pageSize.hashCode ^
-        orientation.hashCode ^
-        fit.hashCode ^
-        outputFileName.hashCode ^
-        outputDirectory.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputs,
+    viewMode,
+    pageSize,
+    orientation,
+    fit,
+    outputFileName,
+    outputDirectory,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();

@@ -1,7 +1,7 @@
 part of 'document_workspace_bloc.dart';
 
 @immutable
-class SearchState {
+class SearchState extends Equatable {
   const SearchState({
     this.query,
     this.results = const [],
@@ -31,16 +31,5 @@ class SearchState {
   }
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SearchState &&
-          runtimeType == other.runtimeType &&
-          query == other.query &&
-          listEquals(results, other.results) &&
-          isLoading == other.isLoading &&
-          currentIndex == other.currentIndex;
-
-  @override
-  int get hashCode =>
-      Object.hash(query, Object.hashAll(results), isLoading, currentIndex);
+  List<Object?> get props => [query, results, isLoading, currentIndex];
 }

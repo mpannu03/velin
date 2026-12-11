@@ -1,10 +1,11 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart';
 
 @immutable
-class CompressPdfState {
+class CompressPdfState extends Equatable {
   const CompressPdfState({
     this.inputFilePath,
     this.outputDirectory,
@@ -79,24 +80,13 @@ class CompressPdfState {
   }
 
   @override
-  bool operator ==(covariant CompressPdfState other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFilePath == inputFilePath &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.quality == quality &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputFilePath.hashCode ^
-        outputDirectory.hashCode ^
-        outputFileName.hashCode ^
-        quality.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputFilePath,
+    outputDirectory,
+    outputFileName,
+    quality,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();

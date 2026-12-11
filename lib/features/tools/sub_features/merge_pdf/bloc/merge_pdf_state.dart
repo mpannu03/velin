@@ -1,9 +1,9 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-
 import 'package:velin/features/tools/sub_features/merge_pdf/bloc/merge_pdf_input.dart';
 
 @immutable
-class MergePdfState {
+class MergePdfState extends Equatable {
   const MergePdfState({
     this.inputs = const [],
     this.outputFileName = 'merged.pdf',
@@ -46,22 +46,12 @@ class MergePdfState {
   }
 
   @override
-  bool operator ==(covariant MergePdfState other) {
-    if (identical(this, other)) return true;
-
-    return listEquals(other.inputs, inputs) &&
-        other.outputFileName == outputFileName &&
-        other.outputDirectory == outputDirectory &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputs.hashCode ^
-        outputFileName.hashCode ^
-        outputDirectory.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputs,
+    outputFileName,
+    outputDirectory,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();

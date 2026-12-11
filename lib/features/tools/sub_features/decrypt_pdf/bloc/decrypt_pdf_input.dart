@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Unlock PDF tool.
 @immutable
-class DecryptPdfToolInput {
+class DecryptPdfToolInput extends Equatable {
   const DecryptPdfToolInput({
     required this.filePath,
     required this.outputFilePath,
@@ -28,17 +29,7 @@ class DecryptPdfToolInput {
   }
 
   @override
-  bool operator ==(covariant DecryptPdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.outputFilePath == outputFilePath &&
-        other.password == password;
-  }
-
-  @override
-  int get hashCode =>
-      filePath.hashCode ^ outputFilePath.hashCode ^ password.hashCode;
+  List<Object?> get props => [filePath, outputFilePath, password];
 }
 
 extension DecryptPdfMapper on DecryptPdfToolInput {

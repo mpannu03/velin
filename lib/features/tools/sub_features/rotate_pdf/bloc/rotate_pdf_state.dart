@@ -1,8 +1,9 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
 
 @immutable
-class RotatePdfState {
+class RotatePdfState extends Equatable {
   const RotatePdfState({
     this.inputFilePath,
     this.direction = RotatePdfDirection.clockwise90,
@@ -71,28 +72,15 @@ class RotatePdfState {
   }
 
   @override
-  bool operator ==(covariant RotatePdfState other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFilePath == inputFilePath &&
-        other.direction == direction &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return inputFilePath.hashCode ^
-        direction.hashCode ^
-        scope.hashCode ^
-        selection.hashCode ^
-        outputDirectory.hashCode ^
-        outputFileName.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    inputFilePath,
+    direction,
+    scope,
+    selection,
+    outputDirectory,
+    outputFileName,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();

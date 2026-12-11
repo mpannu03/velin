@@ -1,9 +1,10 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
 @immutable
-class EncryptPdfInput {
+class EncryptPdfInput extends Equatable {
   const EncryptPdfInput({
     required this.inputFile,
     required this.outputFile,
@@ -23,32 +24,20 @@ class EncryptPdfInput {
   final PdfEncryptionLevel level;
 
   @override
-  bool operator ==(covariant EncryptPdfInput other) {
-    if (identical(this, other)) return true;
-
-    return other.inputFile == inputFile &&
-        other.outputFile == outputFile &&
-        other.ownerPassword == ownerPassword &&
-        other.userPassword == userPassword &&
-        other.permissions == permissions &&
-        other.level == level;
-  }
-
-  @override
-  int get hashCode {
-    return inputFile.hashCode ^
-        outputFile.hashCode ^
-        ownerPassword.hashCode ^
-        userPassword.hashCode ^
-        permissions.hashCode ^
-        level.hashCode;
-  }
+  List<Object?> get props => [
+    inputFile,
+    outputFile,
+    ownerPassword,
+    userPassword,
+    permissions,
+    level,
+  ];
 }
 
 enum PdfEncryptionLevel { aes256, aes128, rc4 }
 
 @immutable
-class PdfPermissions {
+class PdfPermissions extends Equatable {
   const PdfPermissions({
     this.print = true,
     this.printHq = true,
@@ -100,28 +89,14 @@ class PdfPermissions {
   final bool assemble;
 
   @override
-  bool operator ==(covariant PdfPermissions other) {
-    if (identical(this, other)) return true;
-
-    return other.print == print &&
-        other.printHq == printHq &&
-        other.modify == modify &&
-        other.copy == copy &&
-        other.annotate == annotate &&
-        other.fillForms == fillForms &&
-        other.accessibility == accessibility &&
-        other.assemble == assemble;
-  }
-
-  @override
-  int get hashCode {
-    return print.hashCode ^
-        printHq.hashCode ^
-        modify.hashCode ^
-        copy.hashCode ^
-        annotate.hashCode ^
-        fillForms.hashCode ^
-        accessibility.hashCode ^
-        assemble.hashCode;
-  }
+  List<Object?> get props => [
+    print,
+    printHq,
+    modify,
+    copy,
+    annotate,
+    fillForms,
+    accessibility,
+    assemble,
+  ];
 }

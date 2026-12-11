@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 
 /// User-facing model for the Compress PDF tool.
 @immutable
-class CompressPdfToolInput {
+class CompressPdfToolInput extends Equatable {
   const CompressPdfToolInput({
     required this.filePath,
     required this.outputFilePath,
@@ -36,17 +37,7 @@ class CompressPdfToolInput {
   }
 
   @override
-  bool operator ==(covariant CompressPdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.outputFilePath == outputFilePath &&
-        other.quality == quality;
-  }
-
-  @override
-  int get hashCode =>
-      filePath.hashCode ^ outputFilePath.hashCode ^ quality.hashCode;
+  List<Object?> get props => [filePath, outputFilePath, quality];
 }
 
 extension CompressPdfMapper on CompressPdfToolInput {

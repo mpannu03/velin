@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart';
 
 @immutable
-class AddWatermarkState {
+class AddWatermarkState extends Equatable {
   const AddWatermarkState({
     this.inputFilePath,
     this.outputDirectory,
@@ -182,32 +183,7 @@ class AddWatermarkState {
   }
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AddWatermarkState &&
-        other.inputFilePath == inputFilePath &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.type == type &&
-        other.text == text &&
-        other.imageFilePath == imageFilePath &&
-        other.fontName == fontName &&
-        other.fontSize == fontSize &&
-        other.colorHex == colorHex &&
-        other.opacity == opacity &&
-        other.rotation == rotation &&
-        other.position == position &&
-        other.xOffset == xOffset &&
-        other.yOffset == yOffset &&
-        other.imageWidthPercent == imageWidthPercent &&
-        other.layer == layer &&
-        other.scope == scope &&
-        other.selection == selection &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
+  List<Object?> get props => [
     inputFilePath,
     outputDirectory,
     outputFileName,
@@ -227,7 +203,7 @@ class AddWatermarkState {
     scope,
     selection,
     isSubmitting,
-  ]);
+  ];
 }
 
 const _unset = Object();

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
@@ -12,7 +13,7 @@ final _log = Logger('velin.window');
 
 /// Where the main window was and whether it was maximized.
 @immutable
-class WindowPlacement {
+class WindowPlacement extends Equatable {
   const WindowPlacement({required this.bounds, required this.isMaximized});
 
   /// Normal (restored) bounds in logical pixels, also kept while maximized
@@ -68,16 +69,10 @@ class WindowPlacement {
   }
 
   @override
-  bool operator ==(Object other) =>
-      other is WindowPlacement &&
-      other.bounds == bounds &&
-      other.isMaximized == isMaximized;
-
-  @override
-  int get hashCode => Object.hash(bounds, isMaximized);
-
-  @override
   String toString() => 'WindowPlacement($bounds, maximized: $isMaximized)';
+
+  @override
+  List<Object?> get props => [bounds, isMaximized];
 }
 
 /// Reads and writes the [WindowPlacement] in a small JSON file.

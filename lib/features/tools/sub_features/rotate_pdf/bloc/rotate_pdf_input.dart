@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/engine/engine.dart';
@@ -27,7 +28,7 @@ enum RotatePdfPageScope {
 
 /// User-facing model for the Rotate PDF tool.
 @immutable
-class RotatePdfToolInput {
+class RotatePdfToolInput extends Equatable {
   const RotatePdfToolInput({
     required this.filePath,
     required this.direction,
@@ -73,20 +74,5 @@ class RotatePdfToolInput {
   }
 
   @override
-  bool operator ==(covariant RotatePdfToolInput other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.direction == direction &&
-        other.scope == scope &&
-        other.selection == selection;
-  }
-
-  @override
-  int get hashCode {
-    return filePath.hashCode ^
-        direction.hashCode ^
-        scope.hashCode ^
-        selection.hashCode;
-  }
+  List<Object?> get props => [filePath, direction, scope, selection];
 }

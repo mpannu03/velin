@@ -1,7 +1,8 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
 @immutable
-class ExtractPdfState {
+class ExtractPdfState extends Equatable {
   const ExtractPdfState({
     this.filePath,
     this.pageSelection,
@@ -54,24 +55,13 @@ class ExtractPdfState {
   }
 
   @override
-  bool operator ==(covariant ExtractPdfState other) {
-    if (identical(this, other)) return true;
-
-    return other.filePath == filePath &&
-        other.pageSelection == pageSelection &&
-        other.outputDirectory == outputDirectory &&
-        other.outputFileName == outputFileName &&
-        other.isSubmitting == isSubmitting;
-  }
-
-  @override
-  int get hashCode {
-    return filePath.hashCode ^
-        pageSelection.hashCode ^
-        outputDirectory.hashCode ^
-        outputFileName.hashCode ^
-        isSubmitting.hashCode;
-  }
+  List<Object?> get props => [
+    filePath,
+    pageSelection,
+    outputDirectory,
+    outputFileName,
+    isSubmitting,
+  ];
 }
 
 const _unset = Object();
