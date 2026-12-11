@@ -7,8 +7,8 @@ import 'package:velin/core/document/document.dart';
 import 'package:velin/core/recent/recent_document.dart';
 import 'package:velin/core/recent/recent_document_repository.dart';
 import 'package:velin/core/recent/thumbnail_repository.dart';
+import 'package:velin/core/rendering/page_image_renderer.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/engine/rendering/rendering.dart';
 
 final _log = Logger('velin.recent');
 
@@ -28,7 +28,7 @@ class RecentDocumentService {
 
   final RecentDocumentRepository _repository;
   final ThumbnailRepository _thumbnailRepository;
-  final PdfPageRenderer _pageRenderer;
+  final PageImageRenderer _pageRenderer;
 
   final Map<String, Timer> _pageTimers = {};
   final Map<String, int> _pendingPages = {};

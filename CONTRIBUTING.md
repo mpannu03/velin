@@ -180,6 +180,7 @@ PDF processing should remain separated from feature UI code.
 Contains application services that coordinate reusable application-level behavior which does not belong directly to a feature, data layer, or engine.
 
 Services may coordinate multiple dependencies or provide functionality shared across different features.
+They depend on `core` contracts, not on `data` or `engine` directly: for example `RecentDocumentService` renders thumbnails through the `PageImageRenderer` port, which `engine/rendering` implements.
 
 Avoid putting feature-specific business logic into `services`.
 
