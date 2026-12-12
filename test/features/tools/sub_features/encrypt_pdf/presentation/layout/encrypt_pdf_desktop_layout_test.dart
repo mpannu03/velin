@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import '../../../../../../helpers/helpers.dart';
 
 void main() {
-  EncryptPdfViewModel createViewModel({
+  EncryptPdfDesktopLayout createLayout({
     String? inputFilePath,
     String? outputFileName,
     String? outputDirectory,
@@ -25,35 +25,38 @@ void main() {
     ValueChanged<String>? onOutputFileNameChanged,
     VoidCallback? onChooseOutputFolder,
     VoidCallback? onProtect,
+    ToolTaskHandle? task,
   }) {
-    return EncryptPdfViewModel(
-      inputFilePath: inputFilePath,
-      outputFileName: outputFileName,
-      outputDirectory: outputDirectory,
-      userPassword: userPassword,
-      ownerPassword: ownerPassword,
-      level: level,
-      permissions: permissions,
-      isSubmitting: isSubmitting,
-      canProtect: canProtect,
-      onBack: onBack ?? () {},
-      onPickFile: onPickFile ?? () {},
-      onUserPasswordChanged: onUserPasswordChanged ?? (_) {},
-      onOwnerPasswordChanged: onOwnerPasswordChanged ?? (_) {},
-      onLevelChanged: onLevelChanged ?? (_) {},
-      onPermissionsChanged: onPermissionsChanged ?? (_) {},
-      onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
-      onChooseOutputFolder: onChooseOutputFolder ?? () {},
-      onProtect: onProtect ?? () {},
+    return EncryptPdfDesktopLayout(
+      viewModel: EncryptPdfViewModel(
+        inputFilePath: inputFilePath,
+        outputFileName: outputFileName,
+        outputDirectory: outputDirectory,
+        userPassword: userPassword,
+        ownerPassword: ownerPassword,
+        level: level,
+        permissions: permissions,
+        isSubmitting: isSubmitting,
+        canProtect: canProtect,
+      ),
+      actions: EncryptPdfActions(
+        task: task ?? ToolTaskHandle(),
+        onBack: onBack ?? () {},
+        onPickFile: onPickFile ?? () {},
+        onUserPasswordChanged: onUserPasswordChanged ?? (_) {},
+        onOwnerPasswordChanged: onOwnerPasswordChanged ?? (_) {},
+        onLevelChanged: onLevelChanged ?? (_) {},
+        onPermissionsChanged: onPermissionsChanged ?? (_) {},
+        onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
+        onChooseOutputFolder: onChooseOutputFolder ?? () {},
+        onProtect: onProtect ?? () {},
+      ),
     );
   }
 
   group('EncryptPdfDesktopLayout', () {
     testWidgets('renders source picker without an input file', (tester) async {
-      await pumpApp(
-        tester,
-        EncryptPdfDesktopLayout(viewModel: createViewModel()),
-      );
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(find.byType(PasswordEditor), findsNothing);
@@ -65,10 +68,7 @@ void main() {
     testWidgets('hides dependent controls for empty input path', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        EncryptPdfDesktopLayout(viewModel: createViewModel(inputFilePath: '')),
-      );
+      await pumpApp(tester, createLayout(inputFilePath: ''));
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(find.byType(PasswordEditor), findsNothing);
@@ -80,12 +80,7 @@ void main() {
     testWidgets('hides dependent controls for whitespace-only input path', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(inputFilePath: '   '),
-        ),
-      );
+      await pumpApp(tester, createLayout(inputFilePath: '   '));
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(find.byType(PasswordEditor), findsNothing);
@@ -99,13 +94,11 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/input.pdf',
-            outputFileName: 'protected.pdf',
-            outputDirectory: '/documents',
-            canProtect: true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          outputFileName: 'protected.pdf',
+          outputDirectory: '/documents',
+          canProtect: true,
         ),
       );
 
@@ -119,12 +112,7 @@ void main() {
     testWidgets('forwards file picker callback', (tester) async {
       var called = false;
 
-      await pumpApp(
-        tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(onPickFile: () => called = true),
-        ),
-      );
+      await pumpApp(tester, createLayout(onPickFile: () => called = true));
 
       final picker = tester.widget<SingleFilePicker>(
         find.byType(SingleFilePicker),
@@ -141,12 +129,10 @@ void main() {
 
       await pumpApp(
         tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onUserPasswordChanged: (value) => userPassword = value,
-            onOwnerPasswordChanged: (value) => ownerPassword = value,
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onUserPasswordChanged: (value) => userPassword = value,
+          onOwnerPasswordChanged: (value) => ownerPassword = value,
         ),
       );
 
@@ -165,12 +151,10 @@ void main() {
 
       await pumpApp(
         tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onLevelChanged: (value) => level = value,
-            onPermissionsChanged: (value) => permissions = value,
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onLevelChanged: (value) => level = value,
+          onPermissionsChanged: (value) => permissions = value,
         ),
       );
 
@@ -189,12 +173,10 @@ void main() {
 
       await pumpApp(
         tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onOutputFileNameChanged: (value) => fileName = value,
-            onChooseOutputFolder: () => folderCalled = true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onOutputFileNameChanged: (value) => fileName = value,
+          onChooseOutputFolder: () => folderCalled = true,
         ),
       );
 
@@ -214,11 +196,9 @@ void main() {
 
       await pumpApp(
         tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onProtect: () => called = true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onProtect: () => called = true,
         ),
       );
 
@@ -236,12 +216,7 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        EncryptPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/input.pdf',
-            isSubmitting: true,
-          ),
-        ),
+        createLayout(inputFilePath: '/documents/input.pdf', isSubmitting: true),
       );
 
       final actionBar = tester.widget<ToolActionBar>(
