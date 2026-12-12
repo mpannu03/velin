@@ -1,23 +1,17 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 
-class _CounterCubit extends Cubit<(int, String)> {
-  _CounterCubit() : super((0, 'a'));
-
-  void setCount(int count) => emit((count, state.$2));
-  void setNote(String note) => emit((state.$1, note));
-}
+import 'counter_cubit.dart';
 
 void main() {
-  late _CounterCubit cubit;
+  late CounterCubit cubit;
   late int actionsCreated;
   late int viewBuilds;
   late List<int> shown;
 
   setUp(() {
-    cubit = _CounterCubit();
+    cubit = CounterCubit();
     actionsCreated = 0;
     viewBuilds = 0;
     shown = [];
@@ -25,7 +19,7 @@ void main() {
 
   Widget page() {
     return MaterialApp(
-      home: ToolBlocPage<_CounterCubit, (int, String), int, VoidCallback>(
+      home: ToolBlocPage<CounterCubit, (int, String), int, VoidCallback>(
         create: () => cubit,
         // The view model only looks at the count, not the note.
         viewModel: (state) => state.$1,
