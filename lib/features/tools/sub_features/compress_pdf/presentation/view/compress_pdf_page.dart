@@ -1,4 +1,3 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
@@ -9,45 +8,18 @@ class CompressPdfPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<CompressPdfCubit>(),
-      child: const _CompressPdfPageContent(),
-    );
-  }
-}
-
-class _CompressPdfPageContent extends StatelessWidget {
-  const _CompressPdfPageContent();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<CompressPdfCubit, CompressPdfState>(
-      builder: (context, state) {
-        return CompressPdfView(viewModel: _buildViewModel(context, state));
-      },
-    );
-  }
-
-  CompressPdfViewModel _buildViewModel(
-    BuildContext context,
-    CompressPdfState state,
-  ) {
-    final cubit = context.read<CompressPdfCubit>();
-
-    return CompressPdfViewModel(
-      inputFilePath: state.inputFilePath,
-      outputFileName: state.outputFileName,
-      outputDirectory: state.outputDirectory,
-      quality: state.quality,
-      isSubmitting: state.isSubmitting,
-      task: cubit.task,
-      canCompress: state.canCompress,
-      onPickFile: cubit.pickFile,
-      onQualityChanged: cubit.changeQuality,
-      onOutputFileNameChanged: cubit.updateOutputFileName,
-      onChooseOutputFolder: cubit.pickOutputDirectory,
-      onCompress: cubit.compress,
-      onBack: context.pop,
+    return ToolBlocPage<
+      CompressPdfCubit,
+      CompressPdfState,
+      CompressPdfViewModel,
+      CompressPdfActions
+    >(
+      create: getIt.call<CompressPdfCubit>,
+      viewModel: CompressPdfViewModel.fromState,
+      actions: (context, cubit) =>
+          CompressPdfActions.of(cubit, onBack: context.pop),
+      view: (viewModel, actions) =>
+          CompressPdfView(viewModel: viewModel, actions: actions),
     );
   }
 }

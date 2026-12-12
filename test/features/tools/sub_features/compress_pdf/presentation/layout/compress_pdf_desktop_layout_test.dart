@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/sub_features/sub_features.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
@@ -9,7 +9,7 @@ import '../../../../../../helpers/helpers.dart';
 void main() {
   group('CompressPdfDesktopLayout', () {
     testWidgets('always renders source picker', (tester) async {
-      await pumpApp(tester, CompressPdfDesktopLayout(viewModel: _viewModel()));
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
     });
@@ -17,7 +17,7 @@ void main() {
     testWidgets('hides compression controls when there is no input file', (
       tester,
     ) async {
-      await pumpApp(tester, CompressPdfDesktopLayout(viewModel: _viewModel()));
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(QualityEditor), findsNothing);
       expect(find.byType(OutputFilePicker), findsNothing);
@@ -25,10 +25,7 @@ void main() {
     });
 
     testWidgets('treats whitespace-only input path as missing', (tester) async {
-      await pumpApp(
-        tester,
-        CompressPdfDesktopLayout(viewModel: _viewModel(inputFilePath: '   ')),
-      );
+      await pumpApp(tester, createLayout(inputFilePath: '   '));
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(find.byType(QualityEditor), findsNothing);
@@ -46,23 +43,21 @@ void main() {
 
       await pumpApp(
         tester,
-        CompressPdfDesktopLayout(
-          viewModel: _viewModel(
-            inputFilePath: '/documents/input.pdf',
-            outputFileName: 'compressed.pdf',
-            outputDirectory: '/documents',
-            quality: 75,
-            onQualityChanged: (value) => selectedQuality = value,
-            onOutputFileNameChanged: (value) {
-              selectedFileName = value;
-            },
-            onChooseOutputFolder: () {
-              selectedDirectory = '/documents/output';
-            },
-            onCompress: () {
-              compressed = true;
-            },
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          outputFileName: 'compressed.pdf',
+          outputDirectory: '/documents',
+          quality: 75,
+          onQualityChanged: (value) => selectedQuality = value,
+          onOutputFileNameChanged: (value) {
+            selectedFileName = value;
+          },
+          onChooseOutputFolder: () {
+            selectedDirectory = '/documents/output';
+          },
+          onCompress: () {
+            compressed = true;
+          },
         ),
       );
 
@@ -99,7 +94,7 @@ void main() {
   });
 }
 
-CompressPdfViewModel _viewModel({
+CompressPdfDesktopLayout createLayout({
   String? inputFilePath,
   String? outputFileName,
   String? outputDirectory,
@@ -111,19 +106,25 @@ CompressPdfViewModel _viewModel({
   ValueChanged<String>? onOutputFileNameChanged,
   VoidCallback? onChooseOutputFolder,
   VoidCallback? onCompress,
+  ToolTaskHandle? task,
 }) {
-  return CompressPdfViewModel(
-    inputFilePath: inputFilePath,
-    outputFileName: outputFileName,
-    outputDirectory: outputDirectory,
-    quality: quality,
-    isSubmitting: isSubmitting,
-    canCompress: canCompress,
-    onPickFile: onPickFile ?? () {},
-    onQualityChanged: onQualityChanged ?? (_) {},
-    onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
-    onChooseOutputFolder: onChooseOutputFolder ?? () {},
-    onCompress: onCompress ?? () {},
-    onBack: () {},
+  return CompressPdfDesktopLayout(
+    viewModel: CompressPdfViewModel(
+      inputFilePath: inputFilePath,
+      outputFileName: outputFileName,
+      outputDirectory: outputDirectory,
+      quality: quality,
+      isSubmitting: isSubmitting,
+      canCompress: canCompress,
+    ),
+    actions: CompressPdfActions(
+      task: task ?? ToolTaskHandle(),
+      onBack: () {},
+      onPickFile: onPickFile ?? () {},
+      onQualityChanged: onQualityChanged ?? (_) {},
+      onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
+      onChooseOutputFolder: onChooseOutputFolder ?? () {},
+      onCompress: onCompress ?? () {},
+    ),
   );
 }
