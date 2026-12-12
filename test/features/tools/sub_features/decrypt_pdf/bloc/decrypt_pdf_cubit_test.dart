@@ -12,6 +12,7 @@ import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/decrypt_pdf/decrypt_pdf.dart';
 import 'package:velin/l10n/app_localizations.dart';
+import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 
 import '../../../../../helpers/helpers.dart';

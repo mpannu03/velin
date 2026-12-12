@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
-import 'package:velin/core/task/task.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/bloc/extract_pdf_state.dart';
+import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 

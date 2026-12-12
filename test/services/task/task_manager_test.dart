@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/task/task.dart';
+import 'package:velin/services/task/task.dart';
 
 void main() {
   late TaskManager taskManager;

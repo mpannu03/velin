@@ -13,6 +13,7 @@ import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/bloc/bloc.dart';
 import 'package:velin/l10n/app_localizations.dart';
+import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
