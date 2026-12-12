@@ -28,7 +28,12 @@ void main() {
 
       await pumpApp(tester, const DecryptPdfPage());
 
-      expect(find.byType(DecryptPdfView), findsOneWidget);
+      final view = tester.widget<DecryptPdfView>(find.byType(DecryptPdfView));
+      expect(
+        view.viewModel,
+        DecryptPdfViewModel.fromState(const DecryptPdfState()),
+      );
+      expect(view.actions.task, same(cubit.task));
     });
   });
 }

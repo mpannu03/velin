@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
@@ -9,7 +9,7 @@ import '../../../../../../helpers/helpers.dart';
 void main() {
   group('DecryptPdfDesktopLayout', () {
     testWidgets('always renders the source file picker', (tester) async {
-      await pumpApp(tester, DecryptPdfDesktopLayout(viewModel: _viewModel()));
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(
@@ -26,7 +26,7 @@ void main() {
     testWidgets(
       'hides password, output, and action controls when input is missing',
       (tester) async {
-        await pumpApp(tester, DecryptPdfDesktopLayout(viewModel: _viewModel()));
+        await pumpApp(tester, createLayout());
 
         expect(find.byType(PasswordField), findsNothing);
         expect(find.byType(OutputFilePicker), findsNothing);
@@ -35,10 +35,7 @@ void main() {
     );
 
     testWidgets('treats whitespace-only input as missing', (tester) async {
-      await pumpApp(
-        tester,
-        DecryptPdfDesktopLayout(viewModel: _viewModel(inputFilePath: '   ')),
-      );
+      await pumpApp(tester, createLayout(inputFilePath: '   '));
 
       expect(find.byType(PasswordField), findsNothing);
       expect(find.byType(OutputFilePicker), findsNothing);
@@ -50,14 +47,12 @@ void main() {
       (tester) async {
         await pumpApp(
           tester,
-          DecryptPdfDesktopLayout(
-            viewModel: _viewModel(
-              inputFilePath: '/documents/protected.pdf',
-              password: 'secret',
-              outputFileName: 'unlocked.pdf',
-              outputDirectory: '/documents',
-              canDecrypt: true,
-            ),
+          createLayout(
+            inputFilePath: '/documents/protected.pdf',
+            password: 'secret',
+            outputFileName: 'unlocked.pdf',
+            outputDirectory: '/documents',
+            canDecrypt: true,
           ),
         );
 
@@ -76,7 +71,7 @@ void main() {
       var decryptPressed = false;
       var backPressed = false;
 
-      final viewModel = _viewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/protected.pdf',
         password: 'secret',
         outputFileName: 'unlocked.pdf',
@@ -102,7 +97,7 @@ void main() {
         },
       );
 
-      await pumpApp(tester, DecryptPdfDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final sourcePicker = tester.widget<SingleFilePicker>(
         find.byType(SingleFilePicker),
@@ -138,7 +133,7 @@ void main() {
   });
 }
 
-DecryptPdfViewModel _viewModel({
+DecryptPdfDesktopLayout createLayout({
   String? inputFilePath,
   String? password,
   String? outputFileName,
@@ -151,19 +146,25 @@ DecryptPdfViewModel _viewModel({
   Future<void> Function()? onChooseOutputFolder,
   Future<void> Function()? onUnlock,
   VoidCallback? onBack,
+  ToolTaskHandle? task,
 }) {
-  return DecryptPdfViewModel(
-    inputFilePath: inputFilePath,
-    password: password ?? '',
-    outputFileName: outputFileName,
-    outputDirectory: outputDirectory,
-    isSubmitting: isSubmitting,
-    canDecrypt: canDecrypt,
-    onPickFile: onPickFile ?? () async {},
-    onPasswordChanged: onPasswordChanged ?? (_) {},
-    onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
-    onChooseOutputFolder: onChooseOutputFolder ?? () async {},
-    onUnlock: onUnlock ?? () async {},
-    onBack: onBack ?? () {},
+  return DecryptPdfDesktopLayout(
+    viewModel: DecryptPdfViewModel(
+      inputFilePath: inputFilePath,
+      password: password ?? '',
+      outputFileName: outputFileName,
+      outputDirectory: outputDirectory,
+      isSubmitting: isSubmitting,
+      canDecrypt: canDecrypt,
+    ),
+    actions: DecryptPdfActions(
+      task: task ?? ToolTaskHandle(),
+      onBack: onBack ?? () {},
+      onPickFile: onPickFile ?? () async {},
+      onPasswordChanged: onPasswordChanged ?? (_) {},
+      onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
+      onChooseOutputFolder: onChooseOutputFolder ?? () async {},
+      onUnlock: onUnlock ?? () async {},
+    ),
   );
 }

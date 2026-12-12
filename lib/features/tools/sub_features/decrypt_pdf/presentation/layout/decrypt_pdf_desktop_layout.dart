@@ -4,9 +4,14 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class DecryptPdfDesktopLayout extends StatelessWidget {
-  const DecryptPdfDesktopLayout({super.key, required this.viewModel});
+  const DecryptPdfDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final DecryptPdfViewModel viewModel;
+  final DecryptPdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class DecryptPdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsUnlockPdf,
       description: l10n.toolsUnlockIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
@@ -28,27 +33,27 @@ class DecryptPdfDesktopLayout extends StatelessWidget {
               value: viewModel.password,
               labelText: l10n.toolsUnlockPasswordLabel,
               helperText: l10n.toolsUnlockPasswordHelper,
-              onChanged: viewModel.onPasswordChanged,
+              onChanged: actions.onPasswordChanged,
             ),
           ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsUnlockSubmitting,
               canAction: viewModel.canDecrypt,
               icon: Icons.lock_open_outlined,
               label: l10n.toolsUnlockButton,
               hintText: l10n.toolsUnlockButtonDisabledHint,
-              onAction: viewModel.onUnlock,
+              onAction: actions.onUnlock,
             )
           : null,
       child: ToolSectionCard(
@@ -56,7 +61,7 @@ class DecryptPdfDesktopLayout extends StatelessWidget {
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
           emptyStateDescription: l10n.toolsUnlockAlreadyProtectedDescription,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );
