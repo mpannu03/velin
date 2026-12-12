@@ -42,7 +42,7 @@ const _allowList = {
   "lib/features/tools/sub_features/pdf_to_image/layout/pdf_to_image_mobile_layout.dart: 'Mobile Layout'",
   r"lib/features/tools/sub_features/pdf_to_image/widgets/resolution_editor.dart: '$dpi DPI'",
   "lib/features/tools/sub_features/rotate_pdf/presentation/layout/rotate_pdf_mobile_layout.dart: 'Mobile Layout'",
-  "lib/features/tools/sub_features/split_pdf/layout/split_pdf_mobile_layout.dart: 'Mobile Layout'",
+  "lib/features/tools/sub_features/split_pdf/presentation/layout/split_pdf_mobile_layout.dart: 'Mobile Layout'",
 };
 
 /// User-facing text comes from lib/l10n/app_en.arb, never from a literal.

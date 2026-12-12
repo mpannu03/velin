@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/split_pdf/domain/domain.dart';
 
 @immutable
 class SplitPdfState extends Equatable {

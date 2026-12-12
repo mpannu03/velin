@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
-import '../../../../../helpers/helpers.dart';
+import '../../../../../../helpers/helpers.dart';
 
 void main() {
   group('SplitModeEditor', () {

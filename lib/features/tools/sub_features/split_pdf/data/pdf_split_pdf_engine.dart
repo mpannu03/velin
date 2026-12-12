@@ -6,12 +6,13 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/page_selection/page_selection_error.dart';
 import 'package:velin/core/task/task_context.dart';
+import 'package:velin/features/tools/sub_features/split_pdf/domain/domain.dart';
 
-import 'package:velin/engine/tools/split_pdf_input.dart';
+/// [SplitPdfEngine] on pdfium, through pdfrx.
+final class PdfSplitPdfEngine implements SplitPdfEngine {
+  const PdfSplitPdfEngine();
 
-class SplitPdfEngine {
-  const SplitPdfEngine();
-
+  @override
   Future<List<File>> split({
     required SplitPdfInput input,
     required Directory outputDirectory,

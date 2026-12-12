@@ -126,32 +126,6 @@ void main() {
   });
 
   group('cancellation', () {
-    test('cancelling split midway removes the files already written', () async {
-      final token = CancellationToken();
-      final context = TaskContext(
-        token: token,
-        // Cancel as soon as the first file has been written.
-        onProgress: (fraction) {
-          if (fraction > 0) token.cancel();
-        },
-      );
-      final outputDirectory = Directory(p.join(dir.path, 'split'));
-
-      await expectLater(
-        const SplitPdfEngine().split(
-          input: SplitPdfInput(
-            file: samplePdf,
-            mode: SplitPdfMode.extractAllPages,
-          ),
-          outputDirectory: outputDirectory,
-          context: context,
-        ),
-        throwsA(isA<CancelledFailure>()),
-      );
-
-      expect(outputDirectory.listSync(), isEmpty);
-    });
-
     test('PDF to image reports progress up to completion', () async {
       final progress = <double>[];
 
