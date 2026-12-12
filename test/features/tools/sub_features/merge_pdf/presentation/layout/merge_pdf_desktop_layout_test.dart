@@ -1,17 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import '../../../../../../helpers/helpers.dart';
 
 void main() {
-  MergePdfViewModel createViewModel({
-    List<MergePdfToolInput> inputs = const [],
-    String outputFileName = 'merged.pdf',
-    String? outputDirectory,
-    bool isSubmitting = false,
-    bool hasInputFiles = false,
-    bool canMerge = false,
+  MergePdfActions createActions({
+    ToolTaskHandle? task,
+    VoidCallback? onBack,
     VoidCallback? onAddFiles,
     ValueChanged<int>? onRemoveFile,
     void Function(int oldIndex, int newIndex)? onReorder,
@@ -20,10 +17,9 @@ void main() {
     VoidCallback? onChooseOutputFolder,
     VoidCallback? onMerge,
   }) {
-    return MergePdfViewModel(
-      inputs: inputs,
-      outputFileName: outputFileName,
-      outputDirectory: outputDirectory,
+    return MergePdfActions(
+      task: task ?? ToolTaskHandle(),
+      onBack: onBack ?? () {},
       onAddFiles: onAddFiles ?? () {},
       onRemoveFile: onRemoveFile ?? (_) {},
       onReorder: onReorder ?? (_, _) {},
@@ -31,9 +27,20 @@ void main() {
       onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
       onChooseOutputFolder: onChooseOutputFolder ?? () {},
       onMerge: onMerge ?? () {},
-      isSubmitting: isSubmitting,
-      hasInputFiles: hasInputFiles,
-      canMerge: canMerge,
+    );
+  }
+
+  Future<void> pumpLayout(
+    WidgetTester tester,
+    MergePdfViewModel viewModel, {
+    MergePdfActions? actions,
+  }) {
+    return pumpApp(
+      tester,
+      MergePdfDesktopLayout(
+        viewModel: viewModel,
+        actions: actions ?? createActions(),
+      ),
     );
   }
 
@@ -41,11 +48,14 @@ void main() {
     return MergePdfToolInput(filePath: filePath, pageSelection: pageSelection);
   }
 
+  final withOneFile = MergePdfViewModel(
+    inputs: [input('/documents/source.pdf')],
+    hasInputFiles: true,
+  );
+
   group('MergePdfDesktopLayout', () {
     testWidgets('renders the multi-file picker', (tester) async {
-      final viewModel = createViewModel();
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
+      await pumpLayout(tester, const MergePdfViewModel());
 
       expect(find.byType(MultiFilePicker), findsOneWidget);
     });
@@ -53,9 +63,7 @@ void main() {
     testWidgets('hides output controls when there are no input files', (
       tester,
     ) async {
-      final viewModel = createViewModel();
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
+      await pumpLayout(tester, const MergePdfViewModel());
 
       expect(find.byType(OutputFilePicker), findsNothing);
       expect(find.byType(ToolActionBar), findsNothing);
@@ -64,12 +72,16 @@ void main() {
     testWidgets('renders output controls when input files exist', (
       tester,
     ) async {
-      final viewModel = createViewModel(
-        inputs: [input('/documents/first.pdf'), input('/documents/second.pdf')],
-        hasInputFiles: true,
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [
+            input('/documents/first.pdf'),
+            input('/documents/second.pdf'),
+          ],
+          hasInputFiles: true,
+        ),
       );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
       expect(find.byType(OutputFilePicker), findsOneWidget);
       expect(find.byType(ToolActionBar), findsOneWidget);
@@ -78,15 +90,16 @@ void main() {
     testWidgets('passes file paths and page selections to the picker', (
       tester,
     ) async {
-      final viewModel = createViewModel(
-        inputs: [
-          input('/documents/first.pdf', pageSelection: '1-5'),
-          input('/documents/second.pdf', pageSelection: 'odd'),
-        ],
-        hasInputFiles: true,
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [
+            input('/documents/first.pdf', pageSelection: '1-5'),
+            input('/documents/second.pdf', pageSelection: 'odd'),
+          ],
+          hasInputFiles: true,
+        ),
       );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
       final picker = tester.widget<MultiFilePicker>(
         find.byType(MultiFilePicker),
@@ -101,14 +114,15 @@ void main() {
     });
 
     testWidgets('passes output values to the output picker', (tester) async {
-      final viewModel = createViewModel(
-        inputs: [input('/documents/source.pdf')],
-        hasInputFiles: true,
-        outputFileName: 'combined.pdf',
-        outputDirectory: '/documents/output',
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [input('/documents/source.pdf')],
+          hasInputFiles: true,
+          outputFileName: 'combined.pdf',
+          outputDirectory: '/documents/output',
+        ),
       );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
       final picker = tester.widget<OutputFilePicker>(
         find.byType(OutputFilePicker),
@@ -121,13 +135,14 @@ void main() {
     testWidgets('passes submitting and action state to ToolActionBar', (
       tester,
     ) async {
-      final viewModel = createViewModel(
-        inputs: [input('/documents/source.pdf')],
-        hasInputFiles: true,
-        isSubmitting: true,
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [input('/documents/source.pdf')],
+          hasInputFiles: true,
+          isSubmitting: true,
+        ),
       );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
       final actionBar = tester.widget<ToolActionBar>(
         find.byType(ToolActionBar),
@@ -135,6 +150,29 @@ void main() {
 
       expect(actionBar.isSubmitting, isTrue);
       expect(actionBar.canAction, isFalse);
+    });
+
+    testWidgets('gives the action bar the task and the scaffold onBack', (
+      tester,
+    ) async {
+      final task = ToolTaskHandle();
+      addTearDown(task.dispose);
+      var backCalled = false;
+
+      await pumpLayout(
+        tester,
+        withOneFile,
+        actions: createActions(task: task, onBack: () => backCalled = true),
+      );
+
+      expect(
+        tester.widget<ToolActionBar>(find.byType(ToolActionBar)).task,
+        same(task),
+      );
+
+      tester.widget<ToolScaffold>(find.byType(ToolScaffold)).onBack?.call();
+
+      expect(backCalled, isTrue);
     });
 
     testWidgets('forwards file picker callbacks', (tester) async {
@@ -145,22 +183,28 @@ void main() {
       var selectionIndex = -1;
       var selectionValue = '';
 
-      final viewModel = createViewModel(
-        inputs: [input('/documents/first.pdf'), input('/documents/second.pdf')],
-        hasInputFiles: true,
-        onAddFiles: () => addFilesCalled = true,
-        onRemoveFile: (index) => removedIndex = index,
-        onReorder: (oldIndex, newIndex) {
-          reorderedOldIndex = oldIndex;
-          reorderedNewIndex = newIndex;
-        },
-        onPageSelectionChanged: (index, value) {
-          selectionIndex = index;
-          selectionValue = value;
-        },
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [
+            input('/documents/first.pdf'),
+            input('/documents/second.pdf'),
+          ],
+          hasInputFiles: true,
+        ),
+        actions: createActions(
+          onAddFiles: () => addFilesCalled = true,
+          onRemoveFile: (index) => removedIndex = index,
+          onReorder: (oldIndex, newIndex) {
+            reorderedOldIndex = oldIndex;
+            reorderedNewIndex = newIndex;
+          },
+          onPageSelectionChanged: (index, value) {
+            selectionIndex = index;
+            selectionValue = value;
+          },
+        ),
       );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
       final picker = tester.widget<MultiFilePicker>(
         find.byType(MultiFilePicker),
@@ -183,14 +227,14 @@ void main() {
       var fileName = '';
       var chooseFolderCalled = false;
 
-      final viewModel = createViewModel(
-        inputs: [input('/documents/source.pdf')],
-        hasInputFiles: true,
-        onOutputFileNameChanged: (value) => fileName = value,
-        onChooseOutputFolder: () => chooseFolderCalled = true,
+      await pumpLayout(
+        tester,
+        withOneFile,
+        actions: createActions(
+          onOutputFileNameChanged: (value) => fileName = value,
+          onChooseOutputFolder: () => chooseFolderCalled = true,
+        ),
       );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
 
       final picker = tester.widget<OutputFilePicker>(
         find.byType(OutputFilePicker),
@@ -206,36 +250,19 @@ void main() {
     testWidgets('forwards merge action callback', (tester) async {
       var mergeCalled = false;
 
-      final viewModel = createViewModel(
-        inputs: [input('/documents/source.pdf')],
-        hasInputFiles: true,
-        canMerge: true,
-        onMerge: () => mergeCalled = true,
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [input('/documents/source.pdf')],
+          hasInputFiles: true,
+          canMerge: true,
+        ),
+        actions: createActions(onMerge: () => mergeCalled = true),
       );
 
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
-
-      final actionBar = tester.widget<ToolActionBar>(
-        find.byType(ToolActionBar),
-      );
-
-      actionBar.onAction();
+      tester.widget<ToolActionBar>(find.byType(ToolActionBar)).onAction();
 
       expect(mergeCalled, isTrue);
-    });
-
-    testWidgets('passes hasInputFiles independently from inputs', (
-      tester,
-    ) async {
-      final viewModel = createViewModel(
-        inputs: [const MergePdfToolInput(filePath: '/documents/source.pdf')],
-        hasInputFiles: true,
-      );
-
-      await pumpApp(tester, MergePdfDesktopLayout(viewModel: viewModel));
-
-      expect(find.byType(OutputFilePicker), findsOneWidget);
-      expect(find.byType(ToolActionBar), findsOneWidget);
     });
   });
 }

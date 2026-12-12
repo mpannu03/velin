@@ -1,13 +1,17 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class MergePdfDesktopLayout extends StatelessWidget {
-  const MergePdfDesktopLayout({required this.viewModel, super.key});
+  const MergePdfDesktopLayout({
+    required this.viewModel,
+    required this.actions,
+    super.key,
+  });
 
   final MergePdfViewModel viewModel;
+  final MergePdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -17,27 +21,27 @@ class MergePdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsMergePdf,
       description: l10n.toolsMergeIntro,
-      onBack: context.pop,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFiles) ...[
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFiles
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsMergeSubmitting,
               canAction: viewModel.canMerge,
               icon: Icons.merge_type,
               label: l10n.toolsMergeButton,
               hintText: l10n.toolsMergeButtonDisabledHint,
-              onAction: viewModel.onMerge,
+              onAction: actions.onMerge,
             )
           : null,
       child: MultiFilePicker(
@@ -47,10 +51,10 @@ class MergePdfDesktopLayout extends StatelessWidget {
         ],
         showPageSelection: true,
         emptyStateDescription: l10n.toolsMergeNoFilesDescription,
-        onAddFiles: viewModel.onAddFiles,
-        onRemoveFile: viewModel.onRemoveFile,
-        onReorderItem: viewModel.onReorder,
-        onPageSelectionChanged: viewModel.onPageSelectionChanged,
+        onAddFiles: actions.onAddFiles,
+        onRemoveFile: actions.onRemoveFile,
+        onReorderItem: actions.onReorder,
+        onPageSelectionChanged: actions.onPageSelectionChanged,
       ),
     );
   }
