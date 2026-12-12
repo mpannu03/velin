@@ -36,7 +36,7 @@ const _allowList = {
   "lib/features/tools/sub_features/compress_pdf/layout/compress_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/decrypt_pdf/layout/decrypt_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/encrypt_pdf/layout/encrypt_pdf_mobile_layout.dart: 'Mobile Layout'",
-  "lib/features/tools/sub_features/extract_pdf/layout/extract_pdf_mobile_layout.dart: 'Mobile Layout'",
+  "lib/features/tools/sub_features/extract_pdf/presentation/layout/extract_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/image_to_pdf/layout/image_to_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/merge_pdf/presentation/layout/merge_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/pdf_to_image/layout/pdf_to_image_mobile_layout.dart: 'Mobile Layout'",
