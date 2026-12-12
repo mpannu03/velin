@@ -1,13 +1,17 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class SplitPdfDesktopLayout extends StatelessWidget {
-  const SplitPdfDesktopLayout({required this.viewModel, super.key});
+  const SplitPdfDesktopLayout({
+    required this.viewModel,
+    required this.actions,
+    super.key,
+  });
 
   final SplitPdfViewModel viewModel;
+  final SplitPdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,20 +22,20 @@ class SplitPdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsSplitPdf,
       description: l10n.toolsSplitIntro,
-      onBack: context.pop,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
             title: l10n.toolsSplitModeSectionTitle,
             child: SplitModeEditor(
               mode: viewModel.mode,
-              onModeChanged: viewModel.onModeChanged,
+              onModeChanged: actions.onModeChanged,
               pageCount: viewModel.pageCount,
-              onPageCountChanged: viewModel.onPageCountChanged,
+              onPageCountChanged: actions.onPageCountChanged,
               selections: viewModel.selections,
-              onSelectionChanged: viewModel.onSelectionChanged,
-              onAddSelection: viewModel.onAddSelection,
-              onRemoveSelection: viewModel.onRemoveSelection,
+              onSelectionChanged: actions.onSelectionChanged,
+              onAddSelection: actions.onAddSelection,
+              onRemoveSelection: actions.onRemoveSelection,
             ),
           ),
           OutputFilePicker(
@@ -39,27 +43,27 @@ class SplitPdfDesktopLayout extends StatelessWidget {
             directoryPath: viewModel.outputDirectory,
             showFileName: false,
             onFileNameChanged: (_) {},
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsSplitSubmitting,
               canAction: viewModel.canSplit,
               icon: Icons.call_split,
               label: l10n.toolsSplitButton,
               hintText: l10n.toolsSplitButtonDisabledHint,
-              onAction: viewModel.onSplit,
+              onAction: actions.onSplit,
             )
           : null,
       child: ToolSectionCard(
         title: l10n.toolsSplitSourceSectionTitle,
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );

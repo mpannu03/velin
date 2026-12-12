@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
@@ -7,7 +8,7 @@ import '../../../../../../helpers/helpers.dart';
 
 void main() {
   group('SplitPdfDesktopLayout', () {
-    SplitPdfViewModel buildViewModel({
+    SplitPdfDesktopLayout createLayout({
       String? inputFilePath,
       SplitPdfMode mode = SplitPdfMode.byPageCount,
       List<String> selections = const [],
@@ -23,28 +24,36 @@ void main() {
       ValueChanged<int>? onRemoveSelection,
       VoidCallback? onChooseOutputFolder,
       VoidCallback? onSplit,
+      ToolTaskHandle? task,
+      VoidCallback? onBack,
     }) {
-      return SplitPdfViewModel(
-        inputFilePath: inputFilePath,
-        mode: mode,
-        selections: selections,
-        pageCount: pageCount,
-        outputDirectory: outputDirectory,
-        isSubmitting: isSubmitting,
-        canSplit: canSplit,
-        onPickFile: onPickFile ?? () {},
-        onModeChanged: onModeChanged ?? (_) {},
-        onPageCountChanged: onPageCountChanged ?? (_) {},
-        onAddSelection: onAddSelection ?? () {},
-        onSelectionChanged: onSelectionChanged ?? (_, _) {},
-        onRemoveSelection: onRemoveSelection ?? (_) {},
-        onChooseOutputFolder: onChooseOutputFolder ?? () {},
-        onSplit: onSplit ?? () {},
+      return SplitPdfDesktopLayout(
+        viewModel: SplitPdfViewModel(
+          inputFilePath: inputFilePath,
+          mode: mode,
+          selections: selections,
+          pageCount: pageCount,
+          outputDirectory: outputDirectory,
+          isSubmitting: isSubmitting,
+          canSplit: canSplit,
+        ),
+        actions: SplitPdfActions(
+          task: task ?? ToolTaskHandle(),
+          onBack: onBack ?? () {},
+          onPickFile: onPickFile ?? () {},
+          onModeChanged: onModeChanged ?? (_) {},
+          onPageCountChanged: onPageCountChanged ?? (_) {},
+          onAddSelection: onAddSelection ?? () {},
+          onSelectionChanged: onSelectionChanged ?? (_, _) {},
+          onRemoveSelection: onRemoveSelection ?? (_) {},
+          onChooseOutputFolder: onChooseOutputFolder ?? () {},
+          onSplit: onSplit ?? () {},
+        ),
       );
     }
 
     testWidgets('always renders the source section', (tester) async {
-      await pumpApp(tester, SplitPdfDesktopLayout(viewModel: buildViewModel()));
+      await pumpApp(tester, createLayout());
 
       final l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -57,10 +66,7 @@ void main() {
     testWidgets(
       'does not show split configuration before an input file is selected',
       (tester) async {
-        await pumpApp(
-          tester,
-          SplitPdfDesktopLayout(viewModel: buildViewModel()),
-        );
+        await pumpApp(tester, createLayout());
 
         expect(find.byType(SplitModeEditor), findsNothing);
         expect(find.byType(OutputFilePicker), findsNothing);
@@ -73,11 +79,9 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            outputDirectory: '/documents/output',
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          outputDirectory: '/documents/output',
         ),
       );
 
@@ -94,12 +98,10 @@ void main() {
 
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            onPickFile: () {
-              picked = true;
-            },
-          ),
+        createLayout(
+          onPickFile: () {
+            picked = true;
+          },
         ),
       );
 
@@ -117,13 +119,11 @@ void main() {
 
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onModeChanged: (mode) {
-              selectedMode = mode;
-            },
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onModeChanged: (mode) {
+            selectedMode = mode;
+          },
         ),
       );
 
@@ -141,13 +141,11 @@ void main() {
 
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onPageCountChanged: (value) {
-              changedPageCount = value;
-            },
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onPageCountChanged: (value) {
+            changedPageCount = value;
+          },
         ),
       );
 
@@ -168,20 +166,18 @@ void main() {
 
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onAddSelection: () {
-              added = true;
-            },
-            onSelectionChanged: (index, value) {
-              changedIndex = index;
-              changedValue = value;
-            },
-            onRemoveSelection: (index) {
-              removedIndex = index;
-            },
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onAddSelection: () {
+            added = true;
+          },
+          onSelectionChanged: (index, value) {
+            changedIndex = index;
+            changedValue = value;
+          },
+          onRemoveSelection: (index) {
+            removedIndex = index;
+          },
         ),
       );
 
@@ -204,13 +200,11 @@ void main() {
 
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onChooseOutputFolder: () {
-              folderChosen = true;
-            },
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onChooseOutputFolder: () {
+            folderChosen = true;
+          },
         ),
       );
 
@@ -228,12 +222,10 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            isSubmitting: true,
-            canSplit: true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          isSubmitting: true,
+          canSplit: true,
         ),
       );
 
@@ -250,13 +242,11 @@ void main() {
 
       await pumpApp(
         tester,
-        SplitPdfDesktopLayout(
-          viewModel: buildViewModel(
-            inputFilePath: '/documents/input.pdf',
-            onSplit: () {
-              split = true;
-            },
-          ),
+        createLayout(
+          inputFilePath: '/documents/input.pdf',
+          onSplit: () {
+            split = true;
+          },
         ),
       );
 
