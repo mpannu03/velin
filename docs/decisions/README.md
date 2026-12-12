@@ -13,4 +13,5 @@ Propose a new record in a pull request; merging it accepts the decision.
 
 | No. | Decision | Status |
 | --- | --- | --- |
-| [0001](0001-layer-architecture.md) | Layer architecture: contracts in core, features own their code | Accepted |
+| [0001](0001-layer-architecture.md) | Layer architecture: contracts in core, features own their code | Accepted (amended by 0002) |
+| [0002](0002-run-in-background-in-core.md) | `runInBackground` lives in `core` | Accepted |

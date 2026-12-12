@@ -1,6 +1,6 @@
 # 0001. Layer architecture: contracts in core, features own their code
 
-- Status: Accepted
+- Status: Accepted, amended by [0002](0002-run-in-background-in-core.md)
 - Date: 2026-12-11
 - Issue: [#39](https://github.com/mpannu03/velin/issues/39)
 
