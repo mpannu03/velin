@@ -145,7 +145,7 @@ void main() {
     expect(view.viewModel.canApplyWatermark, false);
   });
 
-  testWidgets('wires view model actions to cubit methods', (tester) async {
+  testWidgets('wires the actions to cubit methods', (tester) async {
     final state = buildState();
 
     when(() => cubit.state).thenReturn(state);
@@ -179,64 +179,64 @@ void main() {
 
     final view = tester.widget<AddWatermarkView>(find.byType(AddWatermarkView));
 
-    view.viewModel.onPickFile();
+    view.actions.onPickFile();
     verify(() => cubit.pickFile()).called(1);
 
-    view.viewModel.onPickWatermarkImage();
+    view.actions.onPickWatermarkImage();
     verify(() => cubit.pickWatermarkImage()).called(1);
 
-    view.viewModel.onClearWatermarkImage();
+    view.actions.onClearWatermarkImage();
     verify(() => cubit.clearWatermarkImage()).called(1);
 
-    view.viewModel.onTypeChanged(WatermarkType.image);
+    view.actions.onTypeChanged(WatermarkType.image);
     verify(() => cubit.changeType(WatermarkType.image)).called(1);
 
-    view.viewModel.onTextChanged('New text');
+    view.actions.onTextChanged('New text');
     verify(() => cubit.updateText('New text')).called(1);
 
-    view.viewModel.onFontNameChanged('Helvetica');
+    view.actions.onFontNameChanged('Helvetica');
     verify(() => cubit.changeFontName('Helvetica')).called(1);
 
-    view.viewModel.onFontSizeChanged(36);
+    view.actions.onFontSizeChanged(36);
     verify(() => cubit.changeFontSize(36)).called(1);
 
-    view.viewModel.onColorHexChanged('#FF0000');
+    view.actions.onColorHexChanged('#FF0000');
     verify(() => cubit.changeColorHex('#FF0000')).called(1);
 
-    view.viewModel.onOpacityChanged(0.75);
+    view.actions.onOpacityChanged(0.75);
     verify(() => cubit.changeOpacity(0.75)).called(1);
 
-    view.viewModel.onRotationChanged(45);
+    view.actions.onRotationChanged(45);
     verify(() => cubit.changeRotation(45)).called(1);
 
-    view.viewModel.onPositionChanged(WatermarkPosition.bottomRight);
+    view.actions.onPositionChanged(WatermarkPosition.bottomRight);
     verify(() => cubit.changePosition(WatermarkPosition.bottomRight)).called(1);
 
-    view.viewModel.onXOffsetChanged(10);
+    view.actions.onXOffsetChanged(10);
     verify(() => cubit.changeXOffset(10)).called(1);
 
-    view.viewModel.onYOffsetChanged(20);
+    view.actions.onYOffsetChanged(20);
     verify(() => cubit.changeYOffset(20)).called(1);
 
-    view.viewModel.onImageWidthPercentChanged(60);
+    view.actions.onImageWidthPercentChanged(60);
     verify(() => cubit.changeImageWidthPercent(60)).called(1);
 
-    view.viewModel.onLayerChanged(WatermarkLayer.background);
+    view.actions.onLayerChanged(WatermarkLayer.background);
     verify(() => cubit.changeLayer(WatermarkLayer.background)).called(1);
 
-    view.viewModel.onScopeChanged(WatermarkPageScope.selectedPages);
+    view.actions.onScopeChanged(WatermarkPageScope.selectedPages);
     verify(() => cubit.changeScope(WatermarkPageScope.selectedPages)).called(1);
 
-    view.viewModel.onSelectionChanged('1-5');
+    view.actions.onSelectionChanged('1-5');
     verify(() => cubit.updateSelection('1-5')).called(1);
 
-    view.viewModel.onOutputFileNameChanged('result.pdf');
+    view.actions.onOutputFileNameChanged('result.pdf');
     verify(() => cubit.updateOutputFileName('result.pdf')).called(1);
 
-    view.viewModel.onChooseOutputFolder();
+    view.actions.onChooseOutputFolder();
     verify(() => cubit.pickOutputDirectory()).called(1);
 
-    view.viewModel.onApplyWatermark();
+    view.actions.onApplyWatermark();
     verify(() => cubit.applyWatermark()).called(1);
   });
 }

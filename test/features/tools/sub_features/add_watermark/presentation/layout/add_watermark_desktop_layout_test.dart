@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
@@ -7,7 +8,7 @@ import '../../../../../../helpers/helpers.dart';
 void main() {
   group('AddWatermarkDesktopLayout', () {
     testWidgets('always renders source section', (tester) async {
-      final viewModel = AddWatermarkViewModel(
+      const viewModel = AddWatermarkViewModel(
         inputFilePath: null,
         type: WatermarkType.text,
         text: 'Draft',
@@ -28,6 +29,9 @@ void main() {
         outputDirectory: '/output',
         isSubmitting: false,
         canApplyWatermark: false,
+      );
+      final actions = AddWatermarkActions(
+        task: ToolTaskHandle(),
         onBack: () {},
         onPickFile: () {},
         onTypeChanged: (_) {},
@@ -51,7 +55,10 @@ void main() {
         onApplyWatermark: () {},
       );
 
-      await pumpApp(tester, AddWatermarkDesktopLayout(viewModel: viewModel));
+      await pumpApp(
+        tester,
+        AddWatermarkDesktopLayout(viewModel: viewModel, actions: actions),
+      );
 
       final context = tester.element(find.byType(AddWatermarkDesktopLayout));
       final l10n = context.l10n;
@@ -63,7 +70,7 @@ void main() {
     testWidgets('hides remaining sections when there is no input file', (
       tester,
     ) async {
-      final viewModel = AddWatermarkViewModel(
+      const viewModel = AddWatermarkViewModel(
         inputFilePath: null,
         type: WatermarkType.text,
         text: 'Draft',
@@ -84,6 +91,9 @@ void main() {
         outputDirectory: '/output',
         isSubmitting: false,
         canApplyWatermark: false,
+      );
+      final actions = AddWatermarkActions(
+        task: ToolTaskHandle(),
         onBack: () {},
         onPickFile: () {},
         onTypeChanged: (_) {},
@@ -107,7 +117,10 @@ void main() {
         onApplyWatermark: () {},
       );
 
-      await pumpApp(tester, AddWatermarkDesktopLayout(viewModel: viewModel));
+      await pumpApp(
+        tester,
+        AddWatermarkDesktopLayout(viewModel: viewModel, actions: actions),
+      );
 
       expect(find.byType(WatermarkContentEditor), findsNothing);
       expect(find.byType(StyleEditor), findsNothing);
@@ -117,7 +130,7 @@ void main() {
     });
 
     testWidgets('treats whitespace-only input path as missing', (tester) async {
-      final viewModel = AddWatermarkViewModel(
+      const viewModel = AddWatermarkViewModel(
         inputFilePath: '   ',
         type: WatermarkType.text,
         text: 'Draft',
@@ -138,6 +151,9 @@ void main() {
         outputDirectory: '/output',
         isSubmitting: false,
         canApplyWatermark: false,
+      );
+      final actions = AddWatermarkActions(
+        task: ToolTaskHandle(),
         onBack: () {},
         onPickFile: () {},
         onTypeChanged: (_) {},
@@ -161,7 +177,10 @@ void main() {
         onApplyWatermark: () {},
       );
 
-      await pumpApp(tester, AddWatermarkDesktopLayout(viewModel: viewModel));
+      await pumpApp(
+        tester,
+        AddWatermarkDesktopLayout(viewModel: viewModel, actions: actions),
+      );
 
       expect(find.byType(WatermarkContentEditor), findsNothing);
       expect(find.byType(StyleEditor), findsNothing);
@@ -172,7 +191,7 @@ void main() {
     testWidgets('renders all editing sections when input file exists', (
       tester,
     ) async {
-      final viewModel = AddWatermarkViewModel(
+      const viewModel = AddWatermarkViewModel(
         inputFilePath: '/input/source.pdf',
         type: WatermarkType.text,
         text: 'Draft',
@@ -193,6 +212,9 @@ void main() {
         outputDirectory: '/output',
         isSubmitting: false,
         canApplyWatermark: true,
+      );
+      final actions = AddWatermarkActions(
+        task: ToolTaskHandle(),
         onBack: () {},
         onPickFile: () {},
         onTypeChanged: (_) {},
@@ -216,7 +238,10 @@ void main() {
         onApplyWatermark: () {},
       );
 
-      await pumpApp(tester, AddWatermarkDesktopLayout(viewModel: viewModel));
+      await pumpApp(
+        tester,
+        AddWatermarkDesktopLayout(viewModel: viewModel, actions: actions),
+      );
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(find.byType(WatermarkContentEditor), findsOneWidget);
@@ -227,7 +252,7 @@ void main() {
     });
 
     testWidgets('forwards view model values to child editors', (tester) async {
-      final viewModel = AddWatermarkViewModel(
+      const viewModel = AddWatermarkViewModel(
         inputFilePath: '/input/source.pdf',
         type: WatermarkType.image,
         text: 'Confidential',
@@ -248,6 +273,9 @@ void main() {
         outputDirectory: '/output',
         isSubmitting: true,
         canApplyWatermark: false,
+      );
+      final actions = AddWatermarkActions(
+        task: ToolTaskHandle(),
         onBack: () {},
         onPickFile: () {},
         onTypeChanged: (_) {},
@@ -271,7 +299,10 @@ void main() {
         onApplyWatermark: () {},
       );
 
-      await pumpApp(tester, AddWatermarkDesktopLayout(viewModel: viewModel));
+      await pumpApp(
+        tester,
+        AddWatermarkDesktopLayout(viewModel: viewModel, actions: actions),
+      );
 
       final contentEditor = tester.widget<WatermarkContentEditor>(
         find.byType(WatermarkContentEditor),
