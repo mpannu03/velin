@@ -1,29 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/tools.dart';
 
-class AddWatermarkViewModel {
-  const AddWatermarkViewModel({
-    required this.inputFilePath,
-    required this.outputFileName,
-    required this.outputDirectory,
-    required this.type,
-    required this.text,
-    required this.imageFilePath,
-    required this.fontName,
-    required this.fontSize,
-    required this.colorHex,
-    required this.opacity,
-    required this.rotation,
-    required this.position,
-    required this.xOffset,
-    required this.yOffset,
-    required this.imageWidthPercent,
-    required this.layer,
-    required this.scope,
-    required this.selection,
-    required this.isSubmitting,
-    required this.canApplyWatermark,
+/// What the user can do on the Add Watermark screen.
+class AddWatermarkActions extends ToolActions {
+  const AddWatermarkActions({
+    required super.task,
+    required super.onBack,
     required this.onPickFile,
     required this.onPickWatermarkImage,
     required this.onClearWatermarkImage,
@@ -44,49 +26,38 @@ class AddWatermarkViewModel {
     required this.onOutputFileNameChanged,
     required this.onChooseOutputFolder,
     required this.onApplyWatermark,
-    required this.onBack,
-    this.task,
   });
 
-  final String? inputFilePath;
-  final String? outputFileName;
-  final String? outputDirectory;
-
-  final WatermarkType type;
-
-  /// Text stamped when [type] is [WatermarkType.text].
-  final String text;
-
-  /// Image stamped when [type] is [WatermarkType.image].
-  final String? imageFilePath;
-
-  /// Null lets the engine use its default font.
-  final String? fontName;
-
-  final double fontSize;
-
-  /// Six-digit hexadecimal color, with or without the leading `#`.
-  final String colorHex;
-
-  final double opacity;
-  final double rotation;
-  final WatermarkPosition position;
-  final double xOffset;
-  final double yOffset;
-  final double imageWidthPercent;
-  final WatermarkLayer layer;
-
-  final WatermarkPageScope scope;
-
-  /// Raw page-selection text, e.g. `1-5, 8, last`.
-  final String selection;
-
-  final bool isSubmitting;
-
-  /// Progress and cancellation of the running task.
-
-  final ToolTaskHandle? task;
-  final bool canApplyWatermark;
+  /// The actions of [cubit]'s screen; [onBack] leaves it.
+  factory AddWatermarkActions.of(
+    AddWatermarkCubit cubit, {
+    required VoidCallback onBack,
+  }) {
+    return AddWatermarkActions(
+      task: cubit.task,
+      onBack: onBack,
+      onPickFile: cubit.pickFile,
+      onPickWatermarkImage: cubit.pickWatermarkImage,
+      onClearWatermarkImage: cubit.clearWatermarkImage,
+      onTypeChanged: cubit.changeType,
+      onTextChanged: cubit.updateText,
+      onFontNameChanged: cubit.changeFontName,
+      onFontSizeChanged: cubit.changeFontSize,
+      onColorHexChanged: cubit.changeColorHex,
+      onOpacityChanged: cubit.changeOpacity,
+      onRotationChanged: cubit.changeRotation,
+      onPositionChanged: cubit.changePosition,
+      onXOffsetChanged: cubit.changeXOffset,
+      onYOffsetChanged: cubit.changeYOffset,
+      onImageWidthPercentChanged: cubit.changeImageWidthPercent,
+      onLayerChanged: cubit.changeLayer,
+      onScopeChanged: cubit.changeScope,
+      onSelectionChanged: cubit.updateSelection,
+      onOutputFileNameChanged: cubit.updateOutputFileName,
+      onChooseOutputFolder: cubit.pickOutputDirectory,
+      onApplyWatermark: cubit.applyWatermark,
+    );
+  }
 
   final VoidCallback onPickFile;
   final VoidCallback onPickWatermarkImage;
@@ -108,5 +79,4 @@ class AddWatermarkViewModel {
   final ValueChanged<String> onOutputFileNameChanged;
   final VoidCallback onChooseOutputFolder;
   final VoidCallback onApplyWatermark;
-  final VoidCallback onBack;
 }

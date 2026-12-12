@@ -4,9 +4,14 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class AddWatermarkDesktopLayout extends StatelessWidget {
-  const AddWatermarkDesktopLayout({super.key, required this.viewModel});
+  const AddWatermarkDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final AddWatermarkViewModel viewModel;
+  final AddWatermarkActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class AddWatermarkDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsWatermark,
       description: l10n.toolsWatermarkIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
@@ -31,14 +36,14 @@ class AddWatermarkDesktopLayout extends StatelessWidget {
               fontSize: viewModel.fontSize,
               colorHex: viewModel.colorHex,
               imageWidthPercent: viewModel.imageWidthPercent,
-              onTypeChanged: viewModel.onTypeChanged,
-              onTextChanged: viewModel.onTextChanged,
-              onFontNameChanged: viewModel.onFontNameChanged,
-              onFontSizeChanged: viewModel.onFontSizeChanged,
-              onColorHexChanged: viewModel.onColorHexChanged,
-              onPickWatermarkImage: viewModel.onPickWatermarkImage,
-              onClearWatermarkImage: viewModel.onClearWatermarkImage,
-              onImageWidthPercentChanged: viewModel.onImageWidthPercentChanged,
+              onTypeChanged: actions.onTypeChanged,
+              onTextChanged: actions.onTextChanged,
+              onFontNameChanged: actions.onFontNameChanged,
+              onFontSizeChanged: actions.onFontSizeChanged,
+              onColorHexChanged: actions.onColorHexChanged,
+              onPickWatermarkImage: actions.onPickWatermarkImage,
+              onClearWatermarkImage: actions.onClearWatermarkImage,
+              onImageWidthPercentChanged: actions.onImageWidthPercentChanged,
             ),
           ),
           ToolSectionCard(
@@ -50,12 +55,12 @@ class AddWatermarkDesktopLayout extends StatelessWidget {
               xOffset: viewModel.xOffset,
               yOffset: viewModel.yOffset,
               layer: viewModel.layer,
-              onOpacityChanged: viewModel.onOpacityChanged,
-              onRotationChanged: viewModel.onRotationChanged,
-              onPositionChanged: viewModel.onPositionChanged,
-              onXOffsetChanged: viewModel.onXOffsetChanged,
-              onYOffsetChanged: viewModel.onYOffsetChanged,
-              onLayerChanged: viewModel.onLayerChanged,
+              onOpacityChanged: actions.onOpacityChanged,
+              onRotationChanged: actions.onRotationChanged,
+              onPositionChanged: actions.onPositionChanged,
+              onXOffsetChanged: actions.onXOffsetChanged,
+              onYOffsetChanged: actions.onYOffsetChanged,
+              onLayerChanged: actions.onLayerChanged,
             ),
           ),
           ToolSectionCard(
@@ -68,32 +73,32 @@ class AddWatermarkDesktopLayout extends StatelessWidget {
               scopeKey: const ValueKey('add-watermark-scope'),
               allPagesLabel: l10n.toolsWatermarkScopeAll,
               selectedPagesLabel: l10n.toolsWatermarkScopeSelected,
-              onScopeChanged: viewModel.onScopeChanged,
+              onScopeChanged: actions.onScopeChanged,
               selection: viewModel.selection,
               selectionFieldKey: const ValueKey('add-watermark-page-selection'),
               selectionHintText: l10n.toolsWatermarkSelectionHint,
               selectionHelperText: l10n.toolsWatermarkSelectionHelper,
-              onSelectionChanged: viewModel.onSelectionChanged,
+              onSelectionChanged: actions.onSelectionChanged,
             ),
           ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsWatermarkSubmitting,
               canAction: viewModel.canApplyWatermark,
               icon: Icons.water_outlined,
               label: l10n.toolsWatermarkButton,
               hintText: l10n.toolsWatermarkButtonDisabledHint,
-              onAction: viewModel.onApplyWatermark,
+              onAction: actions.onApplyWatermark,
             )
           : null,
       child: ToolSectionCard(
@@ -101,7 +106,7 @@ class AddWatermarkDesktopLayout extends StatelessWidget {
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
           emptyStateDescription: l10n.toolsWatermarkSourceDescription,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );
