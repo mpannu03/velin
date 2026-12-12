@@ -5,6 +5,7 @@ import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/document_workspace/bloc/bloc.dart';
+import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
 import 'package:velin/shared/widgets/widgets.dart';
@@ -81,6 +82,11 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
 
   Widget? _documentViewer;
 
+  late final DocumentWorkspaceActions _actions = DocumentWorkspaceActions.of(
+    context.read<DocumentWorkspaceBloc>(),
+    widget.engine.actions,
+  );
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -115,76 +121,12 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
           ),
 
           DocumentWorkspaceLoaded() => DocumentWorkspaceView(
-            viewModel: DocumentWorkspaceViewModel(
-              currentPage: state.currentPage,
-              pageCount: state.pageCount,
-              currentZoom: state.currentZoom,
-              selectedTool: state.selectedTool,
-              selectedPanel: state.selectedPanel,
+            viewModel: DocumentWorkspaceViewModel.fromState(
+              state,
               capabilities: widget.engine.capabilities,
-              documentViewer: documentViewer,
-              searchState: state.searchState,
-              bookmarks: state.bookmarks,
-              annotations: state.annotations,
-              dictionaryState: state.dictionaryState,
-              onToolSelected: (tool) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspaceToolSelected(tool),
-                );
-              },
-              onPanelSelected: (panel) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspacePanelSelected(panel),
-                );
-              },
-              onPanelClosed: () {
-                context.read<DocumentWorkspaceBloc>().add(
-                  const DocumentWorkspacePanelClosed(),
-                );
-              },
-              onGotoPage: widget.engine.actions.goToPage,
-              zoomIn: widget.engine.actions.zoomIn,
-              zoomOut: widget.engine.actions.zoomOut,
-              fitWidth: widget.engine.actions.fitWidth,
-              fitPage: widget.engine.actions.fitPage,
-              previousPage: widget.engine.actions.previousPage,
-              nextPage: widget.engine.actions.nextPage,
-              onTextSearch: (text, caseInsensitive) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspaceSearch(text, caseInsensitive),
-                );
-              },
-              onClearSearch: () {
-                context.read<DocumentWorkspaceBloc>().add(
-                  const DocumentWorkspaceClearSearch(),
-                );
-              },
-              onTextSearchResultSelected: (result) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspaceSelectSearch(result),
-                );
-              },
-              onBookmarkSelected: (bookmark) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspaceSelectBookmark(bookmark),
-                );
-              },
-              onAnnotationSelected: (annotation) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspaceSelectAnnotation(annotation),
-                );
-              },
-              onDictionaryLookup: (word) {
-                context.read<DocumentWorkspaceBloc>().add(
-                  DocumentWorkspaceDictionaryLookup(word),
-                );
-              },
-              onClearDictionary: () {
-                context.read<DocumentWorkspaceBloc>().add(
-                  const DocumentWorkspaceClearDictionary(),
-                );
-              },
             ),
+            actions: _actions,
+            documentViewer: documentViewer,
           ),
 
           _ => const SizedBox.shrink(),

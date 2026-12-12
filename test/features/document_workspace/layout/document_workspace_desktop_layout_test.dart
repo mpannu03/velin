@@ -10,6 +10,26 @@ void main() {
 
   setUp(() => calls = []);
 
+  final actions = DocumentWorkspaceActions(
+    zoomIn: () => calls.add('zoomIn'),
+    zoomOut: () => calls.add('zoomOut'),
+    fitWidth: () => calls.add('fitWidth'),
+    fitPage: () => calls.add('fitPage'),
+    previousPage: () => calls.add('previousPage'),
+    nextPage: () => calls.add('nextPage'),
+    onToolSelected: (tool) => calls.add('tool:${tool.name}'),
+    onPanelSelected: (panel) => calls.add('panel:${panel.name}'),
+    onGotoPage: (page) => calls.add('goto:$page'),
+    onPanelClosed: () => calls.add('panelClosed'),
+    onTextSearch: (_, _) {},
+    onClearSearch: () {},
+    onTextSearchResultSelected: (_) {},
+    onBookmarkSelected: (_) {},
+    onAnnotationSelected: (_) {},
+    onDictionaryLookup: (_) {},
+    onClearDictionary: () {},
+  );
+
   DocumentWorkspaceViewModel buildViewModel({
     int? currentPage = 5,
     int pageCount = 10,
@@ -23,31 +43,13 @@ void main() {
       currentPage: currentPage,
       pageCount: pageCount,
       currentZoom: 1.25,
-      documentViewer: const Text('Document Viewer'),
       selectedTool: WorkspaceTool.select,
       selectedPanel: selectedPanel,
       capabilities: capabilities,
-      zoomIn: () => calls.add('zoomIn'),
-      zoomOut: () => calls.add('zoomOut'),
-      fitWidth: () => calls.add('fitWidth'),
-      fitPage: () => calls.add('fitPage'),
-      previousPage: () => calls.add('previousPage'),
-      nextPage: () => calls.add('nextPage'),
-      onToolSelected: (tool) => calls.add('tool:${tool.name}'),
-      onPanelSelected: (panel) => calls.add('panel:${panel.name}'),
-      onGotoPage: (page) => calls.add('goto:$page'),
-      onPanelClosed: () => calls.add('panelClosed'),
       searchState: const SearchState(),
-      onTextSearch: (_, _) {},
-      onClearSearch: () {},
-      onTextSearchResultSelected: (_) {},
       bookmarks: const [],
-      onBookmarkSelected: (_) {},
       annotations: const [],
-      onAnnotationSelected: (_) {},
       dictionaryState: const DictionaryState(),
-      onDictionaryLookup: (_) {},
-      onClearDictionary: () {},
     );
   }
 
@@ -57,7 +59,14 @@ void main() {
   ) async {
     await setViewSize(tester, const Size(1400, 900));
     addTearDown(() => resetViewSize(tester));
-    await pumpApp(tester, DocumentWorkspaceDesktopLayout(viewModel: viewModel));
+    await pumpApp(
+      tester,
+      DocumentWorkspaceDesktopLayout(
+        viewModel: viewModel,
+        actions: actions,
+        documentViewer: const Text('Document Viewer'),
+      ),
+    );
   }
 
   Future<void> tapTooltip(WidgetTester tester, String tooltip) async {
