@@ -58,15 +58,9 @@ const _maxLines = 400;
 // is fixed until it is removed here.
 
 const _layerAllowList = {
-  // Features reach engine through core contracts once each tool owns its
-  // engine (#43) and the preview widget gets its renderer injected (#45).
+  // Features reach engine through core contracts once these get their
+  // renderer injected (#45).
   'lib/features/document_workspace/view/document_workspace_page.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/add_watermark/bloc/add_watermark_cubit.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/add_watermark/bloc/add_watermark_input.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/add_watermark/bloc/add_watermark_state.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/add_watermark/view/add_watermark_viewmodel.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/add_watermark/widgets/style_editor.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/add_watermark/widgets/watermark_content_editor.dart -> lib/engine/engine.dart',
   'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/engine/rendering/rendering.dart',
 };
 
