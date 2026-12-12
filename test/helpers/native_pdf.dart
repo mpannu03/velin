@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:pdfrx_engine/pdfrx_engine.dart' show pdfrxInitialize;
-import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/data/pdf_image_to_pdf_engine.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dart';
 
 /// Helpers for tests tagged `pdfium`, which load the real native libraries.
 
@@ -23,7 +24,7 @@ Future<File> createSamplePdf(Directory dir, {int pages = 3}) async {
 
   final pdf = File(p.join(dir.path, 'sample.pdf'));
 
-  await const ImageToPdfEngine().convert(
+  await const PdfImageToPdfEngine().convert(
     input: ImageToPdfInput(images: List.filled(pages, png)),
     outputFile: pdf,
   );

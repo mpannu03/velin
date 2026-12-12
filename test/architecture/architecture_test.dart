@@ -67,13 +67,6 @@ const _layerAllowList = {
   'lib/features/tools/sub_features/add_watermark/view/add_watermark_viewmodel.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/add_watermark/widgets/style_editor.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/add_watermark/widgets/watermark_content_editor.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_cubit.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_state.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/view/image_to_pdf_viewmodel.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/widgets/fit_selector.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/widgets/orientation_selector.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/image_to_pdf/widgets/page_size_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/engine/rendering/rendering.dart',
 };
 

@@ -7,10 +7,12 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/isolate/run_in_background.dart';
 import 'package:velin/core/task/task_context.dart';
-import 'package:velin/engine/tools/image_to_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dart';
 
-class ImageToPdfEngine {
-  const ImageToPdfEngine();
+/// [ImageToPdfEngine] on pdfium, through pdfrx; images are decoded on a
+/// background isolate.
+final class PdfImageToPdfEngine implements ImageToPdfEngine {
+  const PdfImageToPdfEngine();
 
   static const _pointsPerInch = 72.0;
   static const _millimetresPerInch = 25.4;
@@ -21,6 +23,7 @@ class ImageToPdfEngine {
   static const _letterWidth = 215.9;
   static const _letterHeight = 279.4;
 
+  @override
   Future<File> convert({
     required ImageToPdfInput input,
     required File outputFile,
