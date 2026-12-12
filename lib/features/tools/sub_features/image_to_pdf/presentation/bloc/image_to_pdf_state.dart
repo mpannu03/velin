@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/engine/engine.dart';
-import 'package:velin/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/presentation/bloc/image_to_pdf_tool_input.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
 @immutable

@@ -13,7 +13,8 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/data/recent/recent.dart';
-import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/data/pdf_image_to_pdf_engine.dart';
+import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dart';
 import 'package:velin/l10n/app_localizations_en.dart';
 import 'package:velin/platform/logging/logging.dart';
 import 'package:window_manager/window_manager.dart';
@@ -39,7 +40,7 @@ class VelinTestApp {
         img.encodePng(img.Image(width: 600, height: 800, numChannels: 4)),
       );
     final pdf = File(p.join(root.path, 'sample.pdf'));
-    await const ImageToPdfEngine().convert(
+    await const PdfImageToPdfEngine().convert(
       input: ImageToPdfInput(images: List.filled(pageCount, image)),
       outputFile: pdf,
     );
