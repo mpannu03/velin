@@ -4,9 +4,14 @@ import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
 class ImageToPdfDesktopLayout extends StatelessWidget {
-  const ImageToPdfDesktopLayout({required this.viewModel, super.key});
+  const ImageToPdfDesktopLayout({
+    required this.viewModel,
+    required this.actions,
+    super.key,
+  });
 
   final ImageToPdfViewModel viewModel;
+  final ImageToPdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -16,50 +21,51 @@ class ImageToPdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsImageToPdf,
       description: l10n.toolsImageToPdfIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasImages) ...[
           ToolSectionCard(
             title: l10n.toolsImageToPdfPageSetupSectionTitle,
-            child: _PageSetupEditor(viewModel: viewModel),
+            child: _PageSetupEditor(viewModel: viewModel, actions: actions),
           ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasImages
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsImageToPdfSubmitting,
               canAction: viewModel.canConvert,
               icon: Icons.picture_as_pdf_outlined,
               label: l10n.toolsImageToPdfButton,
               hintText: l10n.toolsImageToPdfButtonDisabledHint,
-              onAction: viewModel.onConvert,
+              onAction: actions.onConvert,
             )
           : null,
       child: ImageFilePicker(
         filePaths: [for (final input in viewModel.inputs) input.filePath],
         viewMode: viewModel.viewMode,
         emptyStateDescription: l10n.toolsImageToPdfNoImagesDescription,
-        onAddFiles: viewModel.onAddImages,
-        onRemoveFile: viewModel.onRemoveImage,
-        onReorderItem: viewModel.onReorder,
-        onViewModeChanged: viewModel.onViewModeChanged,
+        onAddFiles: actions.onAddImages,
+        onRemoveFile: actions.onRemoveImage,
+        onReorderItem: actions.onReorder,
+        onViewModeChanged: actions.onViewModeChanged,
       ),
     );
   }
 }
 
 class _PageSetupEditor extends StatelessWidget {
-  const _PageSetupEditor({required this.viewModel});
+  const _PageSetupEditor({required this.viewModel, required this.actions});
 
   final ImageToPdfViewModel viewModel;
+  final ImageToPdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -68,15 +74,15 @@ class _PageSetupEditor extends StatelessWidget {
       children: [
         PageSizeSelector(
           pageSize: viewModel.pageSize,
-          onPageSizeChanged: viewModel.onPageSizeChanged,
+          onPageSizeChanged: actions.onPageSizeChanged,
         ),
         const SizedBox(height: AppSpacing.lg),
         OrientationSelector(
           orientation: viewModel.orientation,
-          onOrientationChanged: viewModel.onOrientationChanged,
+          onOrientationChanged: actions.onOrientationChanged,
         ),
         const SizedBox(height: AppSpacing.lg),
-        FitSelector(fit: viewModel.fit, onFitChanged: viewModel.onFitChanged),
+        FitSelector(fit: viewModel.fit, onFitChanged: actions.onFitChanged),
       ],
     );
   }

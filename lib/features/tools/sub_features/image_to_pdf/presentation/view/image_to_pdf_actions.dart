@@ -1,18 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/tools.dart';
 
-class ImageToPdfViewModel {
-  const ImageToPdfViewModel({
-    required this.inputs,
-    required this.viewMode,
-    required this.pageSize,
-    required this.orientation,
-    required this.fit,
-    required this.outputFileName,
-    required this.outputDirectory,
-    required this.isSubmitting,
-    required this.canConvert,
+/// What the user can do on the Image to PDF screen.
+class ImageToPdfActions extends ToolActions {
+  const ImageToPdfActions({
+    required super.task,
+    required super.onBack,
     required this.onAddImages,
     required this.onRemoveImage,
     required this.onReorder,
@@ -23,27 +16,28 @@ class ImageToPdfViewModel {
     required this.onOutputFileNameChanged,
     required this.onChooseOutputFolder,
     required this.onConvert,
-    required this.onBack,
-    this.task,
   });
 
-  final List<ImageToPdfToolInput> inputs;
-
-  final ImagePickerViewMode viewMode;
-
-  final ImageToPdfPageSize pageSize;
-  final ImageToPdfOrientation orientation;
-  final ImageToPdfFit fit;
-
-  final String outputFileName;
-  final String? outputDirectory;
-
-  final bool isSubmitting;
-
-  /// Progress and cancellation of the running task.
-
-  final ToolTaskHandle? task;
-  final bool canConvert;
+  /// The actions of [cubit]'s screen; [onBack] leaves it.
+  factory ImageToPdfActions.of(
+    ImageToPdfCubit cubit, {
+    required VoidCallback onBack,
+  }) {
+    return ImageToPdfActions(
+      task: cubit.task,
+      onBack: onBack,
+      onAddImages: cubit.pickImages,
+      onRemoveImage: cubit.removeImage,
+      onReorder: cubit.reorderImages,
+      onViewModeChanged: cubit.changeViewMode,
+      onPageSizeChanged: cubit.changePageSize,
+      onOrientationChanged: cubit.changeOrientation,
+      onFitChanged: cubit.changeFit,
+      onOutputFileNameChanged: cubit.updateOutputFileName,
+      onChooseOutputFolder: cubit.pickOutputDirectory,
+      onConvert: cubit.convert,
+    );
+  }
 
   final VoidCallback onAddImages;
   final ValueChanged<int> onRemoveImage;
@@ -55,5 +49,4 @@ class ImageToPdfViewModel {
   final ValueChanged<String> onOutputFileNameChanged;
   final VoidCallback onChooseOutputFolder;
   final VoidCallback onConvert;
-  final VoidCallback onBack;
 }

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/image_to_pdf.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
@@ -7,7 +8,7 @@ import '../../../../../../helpers/helpers.dart';
 
 void main() {
   group('ImageToPdfDesktopLayout', () {
-    ImageToPdfViewModel createViewModel({
+    ImageToPdfDesktopLayout createLayout({
       List<ImageToPdfToolInput> inputs = const [],
       ImagePickerViewMode viewMode = ImagePickerViewMode.grid,
       ImageToPdfPageSize pageSize = ImageToPdfPageSize.auto,
@@ -28,28 +29,34 @@ void main() {
       VoidCallback? onChooseOutputFolder,
       VoidCallback? onConvert,
       VoidCallback? onBack,
+      ToolTaskHandle? task,
     }) {
-      return ImageToPdfViewModel(
-        inputs: inputs,
-        viewMode: viewMode,
-        pageSize: pageSize,
-        orientation: orientation,
-        fit: fit,
-        outputFileName: outputFileName,
-        outputDirectory: outputDirectory,
-        isSubmitting: isSubmitting,
-        canConvert: canConvert,
-        onAddImages: onAddImages ?? () {},
-        onRemoveImage: onRemoveImage ?? (_) {},
-        onReorder: onReorder ?? (_, _) {},
-        onViewModeChanged: onViewModeChanged ?? (_) {},
-        onPageSizeChanged: onPageSizeChanged ?? (_) {},
-        onOrientationChanged: onOrientationChanged ?? (_) {},
-        onFitChanged: onFitChanged ?? (_) {},
-        onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
-        onChooseOutputFolder: onChooseOutputFolder ?? () {},
-        onConvert: onConvert ?? () {},
-        onBack: onBack ?? () {},
+      return ImageToPdfDesktopLayout(
+        viewModel: ImageToPdfViewModel(
+          inputs: inputs,
+          viewMode: viewMode,
+          pageSize: pageSize,
+          orientation: orientation,
+          fit: fit,
+          outputFileName: outputFileName,
+          outputDirectory: outputDirectory,
+          isSubmitting: isSubmitting,
+          canConvert: canConvert,
+        ),
+        actions: ImageToPdfActions(
+          task: task ?? ToolTaskHandle(),
+          onBack: onBack ?? () {},
+          onAddImages: onAddImages ?? () {},
+          onRemoveImage: onRemoveImage ?? (_) {},
+          onReorder: onReorder ?? (_, _) {},
+          onViewModeChanged: onViewModeChanged ?? (_) {},
+          onPageSizeChanged: onPageSizeChanged ?? (_) {},
+          onOrientationChanged: onOrientationChanged ?? (_) {},
+          onFitChanged: onFitChanged ?? (_) {},
+          onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
+          onChooseOutputFolder: onChooseOutputFolder ?? () {},
+          onConvert: onConvert ?? () {},
+        ),
       );
     }
 
@@ -60,10 +67,7 @@ void main() {
     testWidgets('renders image picker when there are no images', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        ImageToPdfDesktopLayout(viewModel: createViewModel()),
-      );
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(ImageFilePicker), findsOneWidget);
       expect(find.byType(PageSizeSelector), findsNothing);
@@ -76,10 +80,7 @@ void main() {
     testWidgets('hides dependent controls when there are no images', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        ImageToPdfDesktopLayout(viewModel: createViewModel()),
-      );
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(ToolSectionCard), findsNothing);
       expect(find.byType(OutputFilePicker), findsNothing);
@@ -91,12 +92,10 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png')],
-            outputFileName: 'images.pdf',
-            outputDirectory: '/documents',
-          ),
+        createLayout(
+          inputs: [input('/images/one.png')],
+          outputFileName: 'images.pdf',
+          outputDirectory: '/documents',
         ),
       );
 
@@ -113,11 +112,9 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png'), input('/images/two.jpg')],
-            viewMode: ImagePickerViewMode.list,
-          ),
+        createLayout(
+          inputs: [input('/images/one.png'), input('/images/two.jpg')],
+          viewMode: ImagePickerViewMode.list,
         ),
       );
 
@@ -132,13 +129,11 @@ void main() {
     testWidgets('passes page setup values to selectors', (tester) async {
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png')],
-            pageSize: ImageToPdfPageSize.a4,
-            orientation: ImageToPdfOrientation.landscape,
-            fit: ImageToPdfFit.cover,
-          ),
+        createLayout(
+          inputs: [input('/images/one.png')],
+          pageSize: ImageToPdfPageSize.a4,
+          orientation: ImageToPdfOrientation.landscape,
+          fit: ImageToPdfFit.cover,
         ),
       );
 
@@ -160,13 +155,11 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png')],
-            outputFileName: 'converted.pdf',
-            outputDirectory: '/documents',
-            isSubmitting: true,
-          ),
+        createLayout(
+          inputs: [input('/images/one.png')],
+          outputFileName: 'converted.pdf',
+          outputDirectory: '/documents',
+          isSubmitting: true,
         ),
       );
 
@@ -192,17 +185,15 @@ void main() {
 
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png'), input('/images/two.png')],
-            onAddImages: () => added = true,
-            onRemoveImage: (index) => removedIndex = index,
-            onReorder: (oldValue, newValue) {
-              oldIndex = oldValue;
-              newIndex = newValue;
-            },
-            onViewModeChanged: (value) => changedViewMode = value,
-          ),
+        createLayout(
+          inputs: [input('/images/one.png'), input('/images/two.png')],
+          onAddImages: () => added = true,
+          onRemoveImage: (index) => removedIndex = index,
+          onReorder: (oldValue, newValue) {
+            oldIndex = oldValue;
+            newIndex = newValue;
+          },
+          onViewModeChanged: (value) => changedViewMode = value,
         ),
       );
 
@@ -229,13 +220,11 @@ void main() {
 
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png')],
-            onPageSizeChanged: (value) => pageSize = value,
-            onOrientationChanged: (value) => orientation = value,
-            onFitChanged: (value) => fit = value,
-          ),
+        createLayout(
+          inputs: [input('/images/one.png')],
+          onPageSizeChanged: (value) => pageSize = value,
+          onOrientationChanged: (value) => orientation = value,
+          onFitChanged: (value) => fit = value,
         ),
       );
 
@@ -263,13 +252,11 @@ void main() {
 
       await pumpApp(
         tester,
-        ImageToPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputs: [input('/images/one.png')],
-            onOutputFileNameChanged: (value) => outputFileName = value,
-            onChooseOutputFolder: () => choseFolder = true,
-            onConvert: () => converted = true,
-          ),
+        createLayout(
+          inputs: [input('/images/one.png')],
+          onOutputFileNameChanged: (value) => outputFileName = value,
+          onChooseOutputFolder: () => choseFolder = true,
+          onConvert: () => converted = true,
         ),
       );
 
