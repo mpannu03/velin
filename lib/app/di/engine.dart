@@ -4,6 +4,7 @@ import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/data/pdf_extract_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/data/pdf_merge_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/data/pdf_rotate_pdf_engine.dart';
+import 'package:velin/features/tools/sub_features/split_pdf/data/pdf_split_pdf_engine.dart';
 import 'package:velin/features/tools/tools.dart';
 
 void registerEngineDependencies() {
@@ -11,7 +12,7 @@ void registerEngineDependencies() {
 
   getIt.registerLazySingleton<MergePdfEngine>(PdfMergePdfEngine.new);
 
-  getIt.registerLazySingleton<SplitPdfEngine>(SplitPdfEngine.new);
+  getIt.registerLazySingleton<SplitPdfEngine>(PdfSplitPdfEngine.new);
 
   getIt.registerLazySingleton<ExtractPdfEngine>(PdfExtractPdfEngine.new);
 

@@ -86,11 +86,6 @@ const _layerAllowList = {
   'lib/features/tools/sub_features/pdf_to_image/view/pdf_to_image_viewmodel.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/pdf_to_image/widgets/color_mode_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/pdf_to_image/widgets/format_selector.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/split_pdf/bloc/split_pdf_cubit.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/split_pdf/bloc/split_pdf_input.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/split_pdf/bloc/split_pdf_state.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/split_pdf/view/split_pdf_viewmodel.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/split_pdf/widgets/split_mode_editor.dart -> lib/engine/engine.dart',
   'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/engine/rendering/rendering.dart',
 };
 
