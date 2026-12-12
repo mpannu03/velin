@@ -1,6 +1,8 @@
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/decrypt_pdf/data/pdf_decrypt_pdf_engine.dart';
+import 'package:velin/features/tools/sub_features/encrypt_pdf/data/pdf_encrypt_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/data/pdf_extract_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/data/pdf_merge_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/data/pdf_rotate_pdf_engine.dart';
@@ -23,11 +25,11 @@ void registerEngineDependencies() {
   getIt.registerLazySingleton<ImageToPdfEngine>(ImageToPdfEngine.new);
 
   getIt.registerLazySingleton<EncryptPdfEngine>(
-    () => EncryptPdfEngine(pdf: getIt<Pdf>()),
+    () => PdfEncryptPdfEngine(pdf: getIt<Pdf>()),
   );
 
   getIt.registerLazySingleton<DecryptPdfEngine>(
-    () => DecryptPdfEngine(pdf: getIt<Pdf>()),
+    () => PdfDecryptPdfEngine(pdf: getIt<Pdf>()),
   );
 
   getIt.registerLazySingleton<CompressPdfEngine>(CompressPdfEngine.new);
