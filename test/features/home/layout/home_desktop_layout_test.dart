@@ -46,8 +46,8 @@ void main() {
     await pumpApp(
       tester,
       HomeDesktopLayout(
-        viewModel: HomeViewModel(
-          recentDocuments: documents,
+        viewModel: HomeViewModel(recentDocuments: documents),
+        actions: HomeActions(
           onRecentDocumentSelected: resumed.add,
           onOpenDocument: () => openRequests++,
           onBrowseTools: () {},

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/home/view/home_view_model.dart';
+import 'package:velin/features/home/view/home_actions.dart';
 
 /// Cover image of a recent document, with a plain placeholder while it
 /// loads or when there is none.
