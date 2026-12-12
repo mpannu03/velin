@@ -119,6 +119,33 @@ void main() {
     expect(find.byType(DocumentWorkspaceView), findsOneWidget);
   });
 
+  testWidgets('keeps the same actions when the state changes', (tester) async {
+    whenListen(
+      bloc,
+      Stream.fromIterable(const [
+        DocumentWorkspaceLoaded(currentPage: 2, pageCount: 10, currentZoom: 1),
+      ]),
+      initialState: const DocumentWorkspaceLoaded(
+        currentPage: 1,
+        pageCount: 10,
+        currentZoom: 1,
+      ),
+    );
+
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+    final before = tester.widget<DocumentWorkspaceView>(
+      find.byType(DocumentWorkspaceView),
+    );
+    await tester.pump();
+    final after = tester.widget<DocumentWorkspaceView>(
+      find.byType(DocumentWorkspaceView),
+    );
+
+    expect(after.viewModel.currentPage, 2);
+    expect(after.actions, same(before.actions));
+    expect(after.documentViewer, same(before.documentViewer));
+  });
+
   testWidgets('creates its engine once across rebuilds', (tester) async {
     when(() => bloc.state).thenReturn(
       const DocumentWorkspaceLoaded(

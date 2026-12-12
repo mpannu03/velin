@@ -226,12 +226,12 @@ merge_pdf/
 
 #### ViewModel and Actions
 
-A page hands its view two objects, and the view takes nothing else ([#44](https://github.com/mpannu03/velin/issues/44); pages move to this one per PR, `merge_pdf` first):
+A page hands its view two objects, and the view takes nothing else ([#44](https://github.com/mpannu03/velin/issues/44)):
 
 * `x_view_model.dart`: **data only**, extends `Equatable`, built by a pure `XViewModel.fromState(state)` factory (no `BuildContext`, no cubit). Unit-test `fromState`.
 * `x_actions.dart`: **callbacks only**, created once per page, e.g. `XActions.of(cubit, onBack: context.pop)`. A tool's actions extend `ToolActions`, which also carries the running task's `ToolTaskHandle`: progress ticks too often to live in the state or the ViewModel.
 
-Tool pages wire this with `ToolBlocPage` (`lib/features/tools/view/`): it provides the cubit, creates the actions once and rebuilds the view only when the ViewModel changes. View and layout tests build a ViewModel by hand and pass fake actions; no bloc needed.
+Tool pages wire this with `ToolBlocPage` (`lib/features/tools/view/`): it provides the cubit, creates the actions once and rebuilds the view only when the ViewModel changes. Pages that switch on their state (reader, document workspace) or listen for navigation (home) create the actions once in a small `State` and build the ViewModel from the state they show. A widget the page keeps across rebuilds, such as the workspace's document viewer, is passed to the view as its own argument, not in the ViewModel. View and layout tests build a ViewModel by hand and pass fake actions; no bloc needed.
 
 ### `l10n`
 

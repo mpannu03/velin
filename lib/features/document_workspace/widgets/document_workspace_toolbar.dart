@@ -1,6 +1,7 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/document_workspace/models/models.dart';
+import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
 import 'package:velin/features/document_workspace/widgets/panel/page_indicator.dart';
 import 'package:velin/shared/extensions/extensions.dart';
@@ -12,9 +13,14 @@ import 'package:velin/shared/widgets/widgets.dart';
 ///
 /// `[tools] ……… [‹ page / total ›] | [− zoom% +] | [fit width][fit page] ……… [panels]`
 class DocumentWorkspaceToolbar extends StatelessWidget {
-  const DocumentWorkspaceToolbar({required this.viewModel, super.key});
+  const DocumentWorkspaceToolbar({
+    required this.viewModel,
+    required this.actions,
+    super.key,
+  });
 
   final DocumentWorkspaceViewModel viewModel;
+  final DocumentWorkspaceActions actions;
 
   static const height = 40.0;
 
@@ -37,14 +43,14 @@ class DocumentWorkspaceToolbar extends StatelessWidget {
             Expanded(
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: _Tools(viewModel: viewModel),
+                child: _Tools(viewModel: viewModel, actions: actions),
               ),
             ),
-            _Navigation(viewModel: viewModel),
+            _Navigation(viewModel: viewModel, actions: actions),
             Expanded(
               child: Align(
                 alignment: Alignment.centerRight,
-                child: _Panels(viewModel: viewModel),
+                child: _Panels(viewModel: viewModel, actions: actions),
               ),
             ),
           ],
@@ -55,9 +61,10 @@ class DocumentWorkspaceToolbar extends StatelessWidget {
 }
 
 class _Tools extends StatelessWidget {
-  const _Tools({required this.viewModel});
+  const _Tools({required this.viewModel, required this.actions});
 
   final DocumentWorkspaceViewModel viewModel;
+  final DocumentWorkspaceActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -71,14 +78,14 @@ class _Tools extends StatelessWidget {
           icon: Symbols.arrow_selector_tool,
           tooltip: l10n.toolSelect,
           isSelected: viewModel.selectedTool == WorkspaceTool.select,
-          onPressed: () => viewModel.onToolSelected(WorkspaceTool.select),
+          onPressed: () => actions.onToolSelected(WorkspaceTool.select),
         ),
         if (viewModel.capabilities.textSelection)
           ToolbarIconButton(
             icon: Symbols.dictionary,
             tooltip: l10n.toolDictionary,
             isSelected: viewModel.selectedTool == WorkspaceTool.dictionary,
-            onPressed: () => viewModel.onToolSelected(WorkspaceTool.dictionary),
+            onPressed: () => actions.onToolSelected(WorkspaceTool.dictionary),
           ),
       ],
     );
@@ -86,9 +93,10 @@ class _Tools extends StatelessWidget {
 }
 
 class _Navigation extends StatelessWidget {
-  const _Navigation({required this.viewModel});
+  const _Navigation({required this.viewModel, required this.actions});
 
   final DocumentWorkspaceViewModel viewModel;
+  final DocumentWorkspaceActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -102,25 +110,25 @@ class _Navigation extends StatelessWidget {
         ToolbarIconButton(
           icon: Icons.keyboard_arrow_up,
           tooltip: l10n.toolPreviousPage,
-          onPressed: page != null && page > 1 ? viewModel.previousPage : null,
+          onPressed: page != null && page > 1 ? actions.previousPage : null,
         ),
         PageIndicator(
           currentPage: page,
           pageCount: viewModel.pageCount,
-          onGotoPage: viewModel.onGotoPage,
+          onGotoPage: actions.onGotoPage,
         ),
         ToolbarIconButton(
           icon: Icons.keyboard_arrow_down,
           tooltip: l10n.toolNextPage,
           onPressed: page != null && page < viewModel.pageCount
-              ? viewModel.nextPage
+              ? actions.nextPage
               : null,
         ),
         const _Separator(),
         ToolbarIconButton(
           icon: Icons.remove,
           tooltip: l10n.toolZoomOut,
-          onPressed: viewModel.zoomOut,
+          onPressed: actions.zoomOut,
         ),
         SizedBox(
           width: 48,
@@ -133,18 +141,18 @@ class _Navigation extends StatelessWidget {
         ToolbarIconButton(
           icon: Icons.add,
           tooltip: l10n.toolZoomIn,
-          onPressed: viewModel.zoomIn,
+          onPressed: actions.zoomIn,
         ),
         const _Separator(),
         ToolbarIconButton(
           icon: Symbols.fit_page_width,
           tooltip: l10n.toolFitWidth,
-          onPressed: viewModel.fitWidth,
+          onPressed: actions.fitWidth,
         ),
         ToolbarIconButton(
           icon: Symbols.fit_page,
           tooltip: l10n.toolFitPage,
-          onPressed: viewModel.fitPage,
+          onPressed: actions.fitPage,
         ),
       ],
     );
@@ -152,9 +160,10 @@ class _Navigation extends StatelessWidget {
 }
 
 class _Panels extends StatelessWidget {
-  const _Panels({required this.viewModel});
+  const _Panels({required this.viewModel, required this.actions});
 
   final DocumentWorkspaceViewModel viewModel;
+  final DocumentWorkspaceActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +174,7 @@ class _Panels extends StatelessWidget {
       tooltip: panel.label(context),
       isSelected: viewModel.selectedPanel == panel,
       // Selecting the open panel again closes it (see the bloc).
-      onPressed: () => viewModel.onPanelSelected(panel),
+      onPressed: () => actions.onPanelSelected(panel),
     );
 
     return Row(
