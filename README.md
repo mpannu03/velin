@@ -43,9 +43,10 @@ Velin currently provides a growing collection of PDF functionality, including:
 * 🖼️ **PDF to image** conversion
 * 📑 **Image to PDF** conversion
 * 🗜️ **Compress PDF** files
-* 🔐 **PDF security tools**
+* 💧 **Watermark** pages with text or an image
+* 🔐 **Encrypt and decrypt** PDFs with a password
 * 🌗 **Light and dark themes**
-* 🌍 **Localization**
+* 🌍 **Ready for translation** (English today)
 * 📱 **Responsive interface** designed for desktop and mobile
 
 The available tools and capabilities will continue to expand as Velin develops.
@@ -54,11 +55,11 @@ The available tools and capabilities will continue to expand as Velin develops.
 
 The latest version of Velin is available from the GitHub Releases page.
 
-**Latest release: [Velin 0.5.0](https://github.com/mpannu03/velin/releases/tag/v0.5.0)**
+**[Download the latest release](https://github.com/mpannu03/velin/releases/latest)**
 
 Download the appropriate build for your platform from the release assets.
 
-> Velin 0.5.0 is currently released for desktop platforms. Mobile support is actively under development and will be released separately when ready.
+> Velin is currently released for desktop platforms. Mobile support is actively under development and will be released separately when ready.
 
 ## Why Velin?
 
@@ -92,8 +93,8 @@ Velin is built with:
 
 * [Flutter](https://flutter.dev/)
 * [Dart](https://dart.dev/)
-* [pdfrx](https://pub.dev/packages/pdfrx)
-* [pdf_cos](https://pub.dev/packages/pdf_cos)
+* [pdfrx](https://pub.dev/packages/pdfrx) for rendering (PDFium)
+* [pdf_manipulator](https://pub.dev/packages/pdf_manipulator) and [pdf_cos](https://pub.dev/packages/pdf_cos) for the PDF tools
 
 The application uses a feature-oriented architecture with separate contracts, data access, services, and PDF engine implementations. This keeps the UI and document workflows independent from the underlying PDF implementation.
 
@@ -167,6 +168,7 @@ lib/
 ├── engine/
 ├── features/
 ├── l10n/
+├── platform/
 ├── services/
 └── shared/
 ```
@@ -176,13 +178,14 @@ lib/
 * `core/` contains contracts and domain concepts.
 * `data/` contains data access and persistence-related functionality.
 * `engine/` contains concrete PDF and document processing implementations.
+* `platform/` contains code that talks to the operating system (windows, file picker, logs).
 * `services/` contains reusable application-level services.
 * `features/` contains user-facing functionality and feature-specific UI.
 * `shared/` contains reusable UI components, extensions, and utilities.
 * `app/` contains application-level configuration and orchestration.
 * `l10n/` contains localization resources and generated localization code.
 
-Velin intentionally keeps the architecture straightforward and avoids unnecessary abstraction and code generation.
+Layers import downwards only, and an architecture test enforces it. The reasoning is in [ADR 0001](docs/decisions/0001-layer-architecture.md).
 
 ## Roadmap
 
@@ -196,7 +199,7 @@ Velin is actively developed. Areas of ongoing development include:
 * Performance improvements
 * Additional platform support and release improvements
 
-The roadmap may evolve as the project develops.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for what is planned now, next and later, linked to the GitHub issues.
 
 ## Contributing
 
@@ -218,7 +221,7 @@ See [SECURITY.md](SECURITY.md) for information about reporting security vulnerab
 
 ## License
 
-Velin is open source and distributed under the project's existing license.
+Velin is free software, licensed under the [GNU Affero General Public License v3.0](LICENSE).
 
 See the [LICENSE](LICENSE) file for the complete license terms.
 

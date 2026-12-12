@@ -5,7 +5,7 @@ import 'package:velin/app/di/repositories.dart';
 import 'package:velin/app/di/services.dart';
 import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/core/di/injection.dart';
-import 'package:velin/core/logging/logging.dart';
+import 'package:velin/platform/logging/logging.dart';
 
 void configureDependencies({
   required AppLogging logging,
