@@ -1,6 +1,7 @@
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/data/pdf_compress_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/decrypt_pdf/data/pdf_decrypt_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/encrypt_pdf/data/pdf_encrypt_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/data/pdf_extract_pdf_engine.dart';
@@ -32,7 +33,7 @@ void registerEngineDependencies() {
     () => PdfDecryptPdfEngine(pdf: getIt<Pdf>()),
   );
 
-  getIt.registerLazySingleton<CompressPdfEngine>(CompressPdfEngine.new);
+  getIt.registerLazySingleton<CompressPdfEngine>(PdfCompressPdfEngine.new);
 
   getIt.registerLazySingleton<AddWatermarkEngine>(
     () => AddWatermarkEngine(pdf: getIt<Pdf>()),

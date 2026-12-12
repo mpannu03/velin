@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/domain/domain.dart';
 
 /// User-facing model for the Compress PDF tool.
 @immutable

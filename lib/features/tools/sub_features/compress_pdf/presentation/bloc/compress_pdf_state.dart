@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/presentation/bloc/compress_pdf_tool_input.dart';
 
 @immutable
 class CompressPdfState extends Equatable {
