@@ -32,7 +32,7 @@ const _allowList = {
   r"lib/features/reader/layout/reader_mobile_layout.dart: 'Selected document: ${viewModel.selectedDocument!.path}'",
   "lib/features/reader/widgets/mobile_document_switcher.dart: 'Close document'",
   "lib/features/tools/layout/tools_mobile_layout.dart: 'Mobile Tools Layout'",
-  "lib/features/tools/sub_features/add_watermark/layout/add_watermark_mobile_layout.dart: 'Mobile Layout'",
+  "lib/features/tools/sub_features/add_watermark/presentation/layout/add_watermark_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/compress_pdf/presentation/layout/compress_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/decrypt_pdf/presentation/layout/decrypt_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/encrypt_pdf/presentation/layout/encrypt_pdf_mobile_layout.dart: 'Mobile Layout'",

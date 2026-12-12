@@ -52,7 +52,7 @@ const _allowList = {
   'lib/features/home/widgets/recent_table.dart: SizedBox(width: 160',
   'lib/features/reader/widgets/reader_empty_state.dart: SizedBox(height: 20',
   'lib/features/reader/widgets/reader_empty_state.dart: SizedBox(height: 6',
-  'lib/features/tools/sub_features/add_watermark/widgets/label_slider.dart: SizedBox(width: 110',
+  'lib/features/tools/sub_features/add_watermark/presentation/widgets/label_slider.dart: SizedBox(width: 110',
   'lib/features/tools/widgets/file_selection/selected_file_item.dart: SizedBox(height: 3',
   'lib/features/tools/widgets/file_selection/single_file_picker.dart: EdgeInsets.symmetric(horizontal: 24, vertical: 32)',
   'lib/features/tools/widgets/file_selection/single_file_picker.dart: SizedBox(height: 16',

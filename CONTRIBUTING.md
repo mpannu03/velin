@@ -171,9 +171,9 @@ Data-layer implementations should remain separate from feature UI and should exp
 
 ### `engine`
 
-Contains concrete implementations of document and PDF processing functionality.
+Contains the shared PDF infrastructure: the document engine behind the reader and page rendering. It integrates the PDF libraries and implements contracts defined in `core`.
 
-This includes integrations with PDF/document processing libraries and implementations of contracts defined in `core`.
+Each PDF tool's engine is not here: it lives in its tool sub-feature, as an interface in `domain/` and its implementation in `data/` (see `features` below).
 
 PDF processing should remain separated from feature UI code.
 
@@ -240,7 +240,7 @@ Avoid placing feature-specific code in `shared`.
 
 `test/architecture/architecture_test.dart` checks these on every test run. It parses the code with `package:analyzer`, so formatting and conditional imports cannot hide an import.
 
-* **Layers import downwards only** ([ADR 0001](docs/decisions/0001-layer-architecture.md)). `core` imports only `core`; `engine`, `data`, `platform` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `services` and `l10n`, never `engine`, `data` or `platform` (today's feature-to-engine imports are allow-listed until the tools own their engines).
+* **Layers import downwards only** ([ADR 0001](docs/decisions/0001-layer-architecture.md)). `core` imports only `core`; `engine`, `data`, `platform` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `services` and `l10n`, never `engine`, `data` or `platform` (two feature-to-engine imports, the document workspace page and the pages preview, are allow-listed until their renderer is injected, [#45](https://github.com/mpannu03/velin/issues/45)).
 * **Features use each other only through their public barrel**, `lib/features/<name>/<name>.dart`, never another feature's internals.
 * **Widgets, layouts and views are dumb.** Files under a feature's `widgets/` and `layout/`, and `*_view.dart` files, never import a bloc, `flutter_bloc` or get_it; they get data and callbacks through constructor arguments or their ViewModel. Pages (`*_page.dart`) connect to blocs.
 * **get_it only where things are wired**: pages, `lib/app` and `lib/main.dart`.
@@ -321,7 +321,7 @@ PDF functionality is intentionally separated from the UI.
 
 Features should depend on the appropriate core contract rather than directly coupling application UI to a concrete PDF implementation whenever a contract already exists.
 
-Concrete PDF processing implementations belong under `engine/`.
+Concrete PDF processing implementations belong under `engine/` when several features share them, and under the tool's own `data/` folder when one tool uses them.
 
 This separation allows PDF libraries and implementations to evolve without requiring the feature layer to know their internal details.
 
