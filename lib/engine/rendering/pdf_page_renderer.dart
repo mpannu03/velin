@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
 import 'package:pdfrx_engine/pdfrx_engine.dart';
+import 'package:velin/core/isolate/run_in_background.dart';
 import 'package:velin/core/rendering/page_image_renderer.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/engine/isolate/run_in_background.dart';
 import 'package:velin/engine/rendering/pdf_preview_document.dart';
 
 class PdfPageRenderer implements PageImageRenderer {

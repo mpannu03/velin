@@ -7,10 +7,9 @@ import 'package:pdf_manipulator/io.dart';
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
+import 'package:velin/core/isolate/run_in_background.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
-import 'package:velin/engine/isolate/run_in_background.dart';
-
 import 'package:velin/engine/tools/add_watermark_input.dart';
 
 class AddWatermarkEngine {
