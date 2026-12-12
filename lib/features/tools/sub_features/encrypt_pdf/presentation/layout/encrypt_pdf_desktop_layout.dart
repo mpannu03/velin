@@ -4,9 +4,14 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class EncryptPdfDesktopLayout extends StatelessWidget {
-  const EncryptPdfDesktopLayout({super.key, required this.viewModel});
+  const EncryptPdfDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final EncryptPdfViewModel viewModel;
+  final EncryptPdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class EncryptPdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsProtectPdf,
       description: l10n.toolsProtectIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
@@ -26,8 +31,8 @@ class EncryptPdfDesktopLayout extends StatelessWidget {
             child: PasswordEditor(
               userPassword: viewModel.userPassword,
               ownerPassword: viewModel.ownerPassword,
-              onUserPasswordChanged: viewModel.onUserPasswordChanged,
-              onOwnerPasswordChanged: viewModel.onOwnerPasswordChanged,
+              onUserPasswordChanged: actions.onUserPasswordChanged,
+              onOwnerPasswordChanged: actions.onOwnerPasswordChanged,
             ),
           ),
           ToolSectionCard(
@@ -35,28 +40,28 @@ class EncryptPdfDesktopLayout extends StatelessWidget {
             child: SecurityEditor(
               level: viewModel.level,
               permissions: viewModel.permissions,
-              onLevelChanged: viewModel.onLevelChanged,
-              onPermissionsChanged: viewModel.onPermissionsChanged,
+              onLevelChanged: actions.onLevelChanged,
+              onPermissionsChanged: actions.onPermissionsChanged,
             ),
           ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsProtectSubmitting,
               canAction: viewModel.canProtect,
               icon: Icons.lock_outline,
               label: l10n.toolsProtectButton,
               hintText: l10n.toolsProtectButtonDisabledHint,
-              onAction: viewModel.onProtect,
+              onAction: actions.onProtect,
             )
           : null,
       child: ToolSectionCard(
@@ -64,7 +69,7 @@ class EncryptPdfDesktopLayout extends StatelessWidget {
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
           emptyStateDescription: l10n.toolsProtectAlreadyProtectedDescription,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );
