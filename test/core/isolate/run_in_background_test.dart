@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:velin/core/error/error.dart';
-import 'package:velin/engine/isolate/run_in_background.dart';
+import 'package:velin/core/isolate/run_in_background.dart';
 
 int _sum(List<int> values) => values.fold(0, (a, b) => a + b);
 

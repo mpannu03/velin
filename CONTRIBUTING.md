@@ -157,6 +157,7 @@ Examples include:
 * Result handling
 * Tasks
 * File-related abstractions
+* `runInBackground`, the helper that runs CPU-heavy work on a background isolate ([ADR 0002](docs/decisions/0002-run-in-background-in-core.md))
 
 Core code should remain independent of UI and concrete implementation details wherever practical.
 

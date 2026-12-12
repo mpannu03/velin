@@ -5,9 +5,8 @@ import 'package:image/image.dart' as img;
 import 'package:pdfrx_engine/pdfrx_engine.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
+import 'package:velin/core/isolate/run_in_background.dart';
 import 'package:velin/core/task/task_context.dart';
-import 'package:velin/engine/isolate/run_in_background.dart';
-
 import 'package:velin/engine/tools/image_to_pdf_input.dart';
 
 class ImageToPdfEngine {
