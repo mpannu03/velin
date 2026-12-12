@@ -5,9 +5,14 @@ import 'package:velin/features/tools/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class PdfToImageDesktopLayout extends StatelessWidget {
-  const PdfToImageDesktopLayout({super.key, required this.viewModel});
+  const PdfToImageDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final PdfToImageViewModel viewModel;
+  final PdfToImageActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -19,31 +24,31 @@ class PdfToImageDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsPdfToImage,
       description: l10n.toolsPdfToImageIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
             title: l10n.toolsPdfToImageFormatSectionTitle,
             child: FormatSelector(
               format: viewModel.format,
-              onFormatChanged: viewModel.onFormatChanged,
+              onFormatChanged: actions.onFormatChanged,
             ),
           ),
           ToolSectionCard(
             title: l10n.toolsPdfToImageColorSectionTitle,
             child: ColorModeSelector(
               colorMode: viewModel.colorMode,
-              onColorModeChanged: viewModel.onColorModeChanged,
+              onColorModeChanged: actions.onColorModeChanged,
             ),
           ),
           ToolSectionCard(
             title: l10n.toolsPdfToImageResolutionSectionTitle,
             child: ResolutionEditor(
               quality: viewModel.quality,
-              onQualityChanged: viewModel.onQualityChanged,
+              onQualityChanged: actions.onQualityChanged,
               supportsQuality: viewModel.supportsQuality,
               dpi: viewModel.dpi,
-              onDpiChanged: viewModel.onDpiChanged,
+              onDpiChanged: actions.onDpiChanged,
             ),
           ),
           ToolSectionCard(
@@ -55,12 +60,12 @@ class PdfToImageDesktopLayout extends StatelessWidget {
               requiresSelection: viewModel.scope.requiresSelection,
               allPagesLabel: l10n.toolsPdfToImageScopeAll,
               selectedPagesLabel: l10n.toolsPdfToImageScopeSelected,
-              onScopeChanged: viewModel.onScopeChanged,
+              onScopeChanged: actions.onScopeChanged,
               selection: viewModel.selection,
               selectionFieldKey: const ValueKey('pdf-to-image-page-selection'),
               selectionHintText: l10n.toolsPdfToImageSelectionHint,
               selectionHelperText: l10n.toolsPdfToImageSelectionHelper,
-              onSelectionChanged: viewModel.onSelectionChanged,
+              onSelectionChanged: actions.onSelectionChanged,
             ),
           ),
           OutputFilePicker(
@@ -68,27 +73,27 @@ class PdfToImageDesktopLayout extends StatelessWidget {
             directoryPath: viewModel.outputDirectory,
             showFileName: false,
             onFileNameChanged: (_) {},
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsPdfToImageSubmitting,
               canAction: viewModel.canConvert,
               icon: Icons.image_outlined,
               label: l10n.toolsPdfToImageButton,
               hintText: l10n.toolsPdfToImageButtonDisabledHint,
-              onAction: viewModel.onConvert,
+              onAction: actions.onConvert,
             )
           : null,
       child: ToolSectionCard(
         title: l10n.toolsPdfToImageSourceSectionTitle,
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );
