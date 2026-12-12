@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
-import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/rotate_pdf/domain/domain.dart';
 
 /// How the selected pages should be turned.
 ///

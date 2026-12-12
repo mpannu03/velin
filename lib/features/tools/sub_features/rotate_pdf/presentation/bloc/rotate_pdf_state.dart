@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/features/tools/sub_features/rotate_pdf/bloc/rotate_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/rotate_pdf/presentation/bloc/rotate_pdf_tool_input.dart';
 
 @immutable
 class RotatePdfState extends Equatable {

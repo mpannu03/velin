@@ -5,10 +5,13 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
+import 'package:velin/features/tools/sub_features/rotate_pdf/domain/domain.dart';
 
-class RotatePdfEngine {
-  const RotatePdfEngine();
+/// [RotatePdfEngine] on pdfium, through pdfrx.
+final class PdfRotatePdfEngine implements RotatePdfEngine {
+  const PdfRotatePdfEngine();
 
+  @override
   Future<File> rotate({
     required File inputFile,
     required File outputFile,
