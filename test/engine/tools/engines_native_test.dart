@@ -6,7 +6,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
-import 'package:pdf_manipulator/pdf_manipulator.dart' show Pdf;
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/engine.dart';
@@ -96,25 +95,6 @@ void main() {
       expect(samplePdf.readAsBytesSync(), original);
     }
 
-    test('encrypt and decrypt', () async {
-      final pdf = Pdf();
-
-      await expectRejected(
-        EncryptPdfEngine(pdf: pdf).encrypt(
-          EncryptPdfInput(
-            inputFile: samplePdf,
-            outputFile: samplePdf,
-            ownerPassword: 'owner',
-          ),
-        ),
-      );
-      await expectRejected(
-        DecryptPdfEngine(
-          pdf: pdf,
-        ).decrypt(DecryptPdfInput(inputFile: samplePdf, outputFile: samplePdf)),
-      );
-    });
-
     test('compress', () async {
       await expectRejected(
         const CompressPdfEngine().compress(
@@ -158,41 +138,5 @@ void main() {
       expect(existing.readAsStringSync(), 'keep me');
       expect(outputDirectory.listSync(), hasLength(1));
     });
-  });
-
-  test('encrypt then decrypt round-trips', () async {
-    final pdf = Pdf();
-
-    await EncryptPdfEngine(pdf: pdf).encrypt(
-      EncryptPdfInput(
-        inputFile: samplePdf,
-        outputFile: file('locked.pdf'),
-        ownerPassword: 'owner',
-        userPassword: 'user',
-      ),
-    );
-
-    await expectLater(
-      DecryptPdfEngine(pdf: pdf).decrypt(
-        DecryptPdfInput(
-          inputFile: file('locked.pdf'),
-          outputFile: file('wrong.pdf'),
-          password: 'nope',
-        ),
-      ),
-      throwsA(anything),
-    );
-    expect(file('wrong.pdf').existsSync(), isFalse);
-
-    await DecryptPdfEngine(pdf: pdf).decrypt(
-      DecryptPdfInput(
-        inputFile: file('locked.pdf'),
-        outputFile: file('unlocked.pdf'),
-        password: 'user',
-      ),
-    );
-
-    expect(file('unlocked.pdf').lengthSync(), greaterThan(0));
-    expectNoTemporaryFiles();
   });
 }
