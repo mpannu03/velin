@@ -1,13 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 
+import 'package:velin/features/reader/view/reader_actions.dart';
 import 'package:velin/features/reader/view/reader_view_model.dart';
 import 'package:velin/features/reader/widgets/widgets.dart';
 
 class ReaderDesktopLayout extends StatelessWidget {
-  const ReaderDesktopLayout({super.key, required this.viewModel});
+  const ReaderDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final ReaderViewModel viewModel;
+  final ReaderActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -16,20 +22,20 @@ class ReaderDesktopLayout extends StatelessWidget {
     return ReaderShortcuts(
       documents: viewModel.documents,
       selectedDocument: selectedDocument,
-      onDocumentSelected: viewModel.onDocumentSelected,
-      onDocumentClosed: viewModel.onDocumentClosed,
+      onDocumentSelected: actions.onDocumentSelected,
+      onDocumentClosed: actions.onDocumentClosed,
       child: Column(
         children: [
           ReaderDocumentTabs(
             documents: viewModel.documents,
             selectedDocument: selectedDocument,
-            onDocumentSelected: viewModel.onDocumentSelected,
-            onDocumentClosed: viewModel.onDocumentClosed,
-            onOpenDocument: viewModel.onOpenDocument,
+            onDocumentSelected: actions.onDocumentSelected,
+            onDocumentClosed: actions.onDocumentClosed,
+            onOpenDocument: actions.onOpenDocument,
           ),
           Expanded(
             child: selectedDocument == null
-                ? ReaderEmptyState(onOpenDocument: viewModel.onOpenDocument)
+                ? ReaderEmptyState(onOpenDocument: actions.onOpenDocument)
                 : IndexedStack(
                     index: viewModel.documents.indexOf(selectedDocument),
                     children: [

@@ -8,6 +8,7 @@ import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 import 'package:velin/features/reader/layout/reader_desktop_layout.dart';
+import 'package:velin/features/reader/view/reader_actions.dart';
 import 'package:velin/features/reader/view/reader_view_model.dart';
 import 'package:velin/features/reader/widgets/widgets.dart';
 
@@ -20,6 +21,17 @@ class MockDocumentWorkspaceBloc
 class MockDocumentEngineFactory extends Mock implements DocumentEngineFactory;
 
 class MockDocumentEngine extends Mock implements DocumentEngine;
+
+Widget createLayout(ReaderViewModel viewModel) {
+  return ReaderDesktopLayout(
+    viewModel: viewModel,
+    actions: ReaderActions(
+      onOpenDocument: () {},
+      onDocumentSelected: (_) {},
+      onDocumentClosed: (_) {},
+    ),
+  );
+}
 
 void main() {
   final getIt = GetIt.instance;
@@ -74,12 +86,9 @@ void main() {
       final viewModel = ReaderViewModel(
         documents: [firstDocument, secondDocument],
         selectedDocument: firstDocument,
-        onDocumentSelected: (_) {},
-        onDocumentClosed: (_) {},
-        onOpenDocument: () {},
       );
 
-      await pumpApp(tester, ReaderDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, createLayout(viewModel));
 
       expect(find.byType(ReaderDocumentTabs), findsOneWidget);
       expect(find.byType(DocumentWorkspacePage), findsOneWidget);
@@ -88,15 +97,9 @@ void main() {
     testWidgets('shows empty state when no document is selected', (
       tester,
     ) async {
-      final viewModel = ReaderViewModel(
-        documents: [firstDocument],
-        selectedDocument: null,
-        onDocumentSelected: (_) {},
-        onDocumentClosed: (_) {},
-        onOpenDocument: () {},
-      );
+      final viewModel = ReaderViewModel(documents: [firstDocument]);
 
-      await pumpApp(tester, ReaderDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, createLayout(viewModel));
 
       expect(find.byType(ReaderEmptyState), findsOneWidget);
       expect(find.byType(DocumentWorkspacePage), findsNothing);
@@ -108,12 +111,9 @@ void main() {
       final viewModel = ReaderViewModel(
         documents: [firstDocument, secondDocument],
         selectedDocument: secondDocument,
-        onDocumentSelected: (_) {},
-        onDocumentClosed: (_) {},
-        onOpenDocument: () {},
       );
 
-      await pumpApp(tester, ReaderDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, createLayout(viewModel));
 
       final tabs = tester.widget<ReaderDocumentTabs>(
         find.byType(ReaderDocumentTabs),

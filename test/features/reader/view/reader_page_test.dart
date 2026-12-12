@@ -64,6 +64,26 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
     });
 
+    testWidgets('keeps the same actions when the state changes', (
+      tester,
+    ) async {
+      whenListen(
+        bloc,
+        Stream<ReaderState>.value(
+          ReaderLoaded(documents: [document], selectedDocument: document),
+        ),
+        initialState: const ReaderLoaded(documents: []),
+      );
+
+      await pumpApp(tester, const ReaderPage());
+      final before = tester.widget<ReaderView>(find.byType(ReaderView));
+      await tester.pump();
+      final after = tester.widget<ReaderView>(find.byType(ReaderView));
+
+      expect(after.viewModel.selectedDocument, document);
+      expect(after.actions, same(before.actions));
+    });
+
     testWidgets('shows error message when loading fails', (tester) async {
       whenListen(
         bloc,
@@ -88,7 +108,7 @@ void main() {
       verify(() => bloc.add(const ReaderStarted())).called(1);
     });
 
-    testWidgets('adds document selected event from view model callback', (
+    testWidgets('adds document selected event from the view actions', (
       tester,
     ) async {
       whenListen(
@@ -104,13 +124,13 @@ void main() {
 
       final view = tester.widget<ReaderView>(find.byType(ReaderView));
 
-      view.viewModel.onDocumentSelected(document);
+      view.actions.onDocumentSelected(document);
 
       verify(() => bloc.add(any(that: isA<ReaderDocumentSelected>())))
           .called(1);
     });
 
-    testWidgets('adds document closed event from view model callback', (
+    testWidgets('adds document closed event from the view actions', (
       tester,
     ) async {
       whenListen(
@@ -126,12 +146,12 @@ void main() {
 
       final view = tester.widget<ReaderView>(find.byType(ReaderView));
 
-      view.viewModel.onDocumentClosed(document);
+      view.actions.onDocumentClosed(document);
 
       verify(() => bloc.add(any(that: isA<ReaderDocumentClosed>()))).called(1);
     });
 
-    testWidgets('adds open document event from view model callback', (
+    testWidgets('adds open document event from the view actions', (
       tester,
     ) async {
       whenListen(
@@ -147,7 +167,7 @@ void main() {
 
       final view = tester.widget<ReaderView>(find.byType(ReaderView));
 
-      view.viewModel.onOpenDocument();
+      view.actions.onOpenDocument();
 
       verify(() => bloc.add(const ReaderDocumentOpened())).called(1);
     });
