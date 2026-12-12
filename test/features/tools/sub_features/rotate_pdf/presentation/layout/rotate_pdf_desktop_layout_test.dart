@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
@@ -7,7 +8,7 @@ import '../../../../../../helpers/helpers.dart';
 
 void main() {
   group('RotatePdfDesktopLayout', () {
-    RotatePdfViewModel createViewModel({
+    RotatePdfDesktopLayout createLayout({
       String? inputFilePath,
       RotatePdfDirection direction = RotatePdfDirection.clockwise90,
       RotatePdfPageScope scope = RotatePdfPageScope.allPages,
@@ -24,32 +25,35 @@ void main() {
       VoidCallback? onChooseOutputFolder,
       VoidCallback? onRotate,
       VoidCallback? onBack,
+      ToolTaskHandle? task,
     }) {
-      return RotatePdfViewModel(
-        inputFilePath: inputFilePath,
-        direction: direction,
-        scope: scope,
-        selection: selection,
-        outputFileName: outputFileName,
-        outputDirectory: outputDirectory,
-        isSubmitting: isSubmitting,
-        canRotate: canRotate,
-        onPickFile: onPickFile ?? () {},
-        onDirectionChanged: onDirectionChanged ?? (_) {},
-        onScopeChanged: onScopeChanged ?? (_) {},
-        onSelectionChanged: onSelectionChanged ?? (_) {},
-        onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
-        onChooseOutputFolder: onChooseOutputFolder ?? () {},
-        onRotate: onRotate ?? () {},
-        onBack: onBack ?? () {},
+      return RotatePdfDesktopLayout(
+        viewModel: RotatePdfViewModel(
+          inputFilePath: inputFilePath,
+          direction: direction,
+          scope: scope,
+          selection: selection,
+          outputFileName: outputFileName,
+          outputDirectory: outputDirectory,
+          isSubmitting: isSubmitting,
+          canRotate: canRotate,
+        ),
+        actions: RotatePdfActions(
+          task: task ?? ToolTaskHandle(),
+          onBack: onBack ?? () {},
+          onPickFile: onPickFile ?? () {},
+          onDirectionChanged: onDirectionChanged ?? (_) {},
+          onScopeChanged: onScopeChanged ?? (_) {},
+          onSelectionChanged: onSelectionChanged ?? (_) {},
+          onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
+          onChooseOutputFolder: onChooseOutputFolder ?? () {},
+          onRotate: onRotate ?? () {},
+        ),
       );
     }
 
     testWidgets('renders source section without an input file', (tester) async {
-      await pumpApp(
-        tester,
-        RotatePdfDesktopLayout(viewModel: createViewModel()),
-      );
+      await pumpApp(tester, createLayout());
 
       final l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -66,12 +70,7 @@ void main() {
     testWidgets('does not show tool sections for whitespace-only input path', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        RotatePdfDesktopLayout(
-          viewModel: createViewModel(inputFilePath: '   '),
-        ),
-      );
+      await pumpApp(tester, createLayout(inputFilePath: '   '));
 
       final l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -84,9 +83,7 @@ void main() {
     testWidgets('renders all tool sections with an input file', (tester) async {
       await pumpApp(
         tester,
-        RotatePdfDesktopLayout(
-          viewModel: createViewModel(inputFilePath: '/documents/sample.pdf'),
-        ),
+        createLayout(inputFilePath: '/documents/sample.pdf'),
       );
 
       final l10n = lookupAppLocalizations(const Locale('en'));
@@ -103,15 +100,13 @@ void main() {
     testWidgets('passes values to child widgets', (tester) async {
       await pumpApp(
         tester,
-        RotatePdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            direction: RotatePdfDirection.counterClockwise90,
-            scope: RotatePdfPageScope.selectedPages,
-            selection: '1-5,8',
-            outputFileName: 'rotated-output.pdf',
-            outputDirectory: '/documents/output',
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          direction: RotatePdfDirection.counterClockwise90,
+          scope: RotatePdfPageScope.selectedPages,
+          selection: '1-5,8',
+          outputFileName: 'rotated-output.pdf',
+          outputDirectory: '/documents/output',
         ),
       );
 
@@ -153,18 +148,16 @@ void main() {
 
       await pumpApp(
         tester,
-        RotatePdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            onPickFile: () => pickFileCalled = true,
-            onDirectionChanged: (value) => direction = value,
-            onScopeChanged: (value) => scope = value,
-            onSelectionChanged: (value) => selection = value,
-            onOutputFileNameChanged: (value) => outputFileName = value,
-            onChooseOutputFolder: () => chooseFolderCalled = true,
-            onRotate: () => rotateCalled = true,
-            onBack: () => backCalled = true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          onPickFile: () => pickFileCalled = true,
+          onDirectionChanged: (value) => direction = value,
+          onScopeChanged: (value) => scope = value,
+          onSelectionChanged: (value) => selection = value,
+          onOutputFileNameChanged: (value) => outputFileName = value,
+          onChooseOutputFolder: () => chooseFolderCalled = true,
+          onRotate: () => rotateCalled = true,
+          onBack: () => backCalled = true,
         ),
       );
 
@@ -212,12 +205,10 @@ void main() {
     testWidgets('passes action state to ToolActionBar', (tester) async {
       await pumpApp(
         tester,
-        RotatePdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            isSubmitting: true,
-            canRotate: false,
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          isSubmitting: true,
+          canRotate: false,
         ),
       );
 

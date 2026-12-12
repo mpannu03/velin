@@ -4,9 +4,14 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class RotatePdfDesktopLayout extends StatelessWidget {
-  const RotatePdfDesktopLayout({super.key, required this.viewModel});
+  const RotatePdfDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final RotatePdfViewModel viewModel;
+  final RotatePdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,14 +23,14 @@ class RotatePdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsRotatePdf,
       description: l10n.toolsRotateIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
             title: l10n.toolsRotateDirectionSectionTitle,
             child: DirectionSelector(
               direction: viewModel.direction,
-              onDirectionChanged: viewModel.onDirectionChanged,
+              onDirectionChanged: actions.onDirectionChanged,
             ),
           ),
           ToolSectionCard(
@@ -37,39 +42,39 @@ class RotatePdfDesktopLayout extends StatelessWidget {
               requiresSelection: viewModel.scope.requiresSelection,
               allPagesLabel: l10n.toolsRotateScopeAll,
               selectedPagesLabel: l10n.toolsRotateScopeSelected,
-              onScopeChanged: viewModel.onScopeChanged,
+              onScopeChanged: actions.onScopeChanged,
               selection: viewModel.selection,
               selectionFieldKey: const ValueKey('rotate-page-selection'),
               selectionHintText: l10n.toolsRotateSelectionHint,
               selectionHelperText: l10n.toolsRotateSelectionHelper,
-              onSelectionChanged: viewModel.onSelectionChanged,
+              onSelectionChanged: actions.onSelectionChanged,
             ),
           ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsRotateSubmitting,
               canAction: viewModel.canRotate,
               icon: Icons.rotate_right,
               label: l10n.toolsRotateButton,
               hintText: l10n.toolsRotateButtonDisabledHint,
-              onAction: viewModel.onRotate,
+              onAction: actions.onRotate,
             )
           : null,
       child: ToolSectionCard(
         title: l10n.toolsRotateSourceSectionTitle,
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );

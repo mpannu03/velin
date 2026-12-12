@@ -28,7 +28,12 @@ void main() {
 
       await pumpApp(tester, const RotatePdfPage());
 
-      expect(find.byType(RotatePdfView), findsOneWidget);
+      final view = tester.widget<RotatePdfView>(find.byType(RotatePdfView));
+      expect(
+        view.viewModel,
+        RotatePdfViewModel.fromState(const RotatePdfState()),
+      );
+      expect(view.actions.task, same(cubit.task));
     });
   });
 }
