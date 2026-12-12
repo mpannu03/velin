@@ -1,7 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/tools/bloc/tool_task_runner.dart';
+import 'package:equatable/equatable.dart';
+import 'package:velin/features/tools/tools.dart';
 
-class ExtractPdfViewModel {
+/// What the Extract PDF screen shows. Data only; its callbacks are in
+/// `ExtractPdfActions`.
+class ExtractPdfViewModel extends Equatable {
   const ExtractPdfViewModel({
     required this.inputFilePath,
     required this.pageSelection,
@@ -9,31 +11,33 @@ class ExtractPdfViewModel {
     required this.outputDirectory,
     required this.isSubmitting,
     required this.canExtract,
-    required this.onPickFile,
-    required this.onSelectionChanged,
-    required this.onOutputFileNameChanged,
-    required this.onChooseOutputFolder,
-    required this.onExtract,
-    required this.onBack,
-    this.task,
   });
+
+  factory ExtractPdfViewModel.fromState(ExtractPdfState state) {
+    return ExtractPdfViewModel(
+      inputFilePath: state.filePath,
+      pageSelection: state.pageSelection,
+      outputFileName: state.outputFileName,
+      outputDirectory: state.outputDirectory,
+      isSubmitting: state.isSubmitting,
+      canExtract: state.canExtract,
+    );
+  }
 
   final String? inputFilePath;
   final String? pageSelection;
   final String? outputFileName;
   final String? outputDirectory;
-
   final bool isSubmitting;
-
-  /// Progress and cancellation of the running task.
-
-  final ToolTaskHandle? task;
   final bool canExtract;
 
-  final VoidCallback onPickFile;
-  final ValueChanged<String> onSelectionChanged;
-  final ValueChanged<String> onOutputFileNameChanged;
-  final VoidCallback onChooseOutputFolder;
-  final VoidCallback onExtract;
-  final VoidCallback onBack;
+  @override
+  List<Object?> get props => [
+    inputFilePath,
+    pageSelection,
+    outputFileName,
+    outputDirectory,
+    isSubmitting,
+    canExtract,
+  ];
 }

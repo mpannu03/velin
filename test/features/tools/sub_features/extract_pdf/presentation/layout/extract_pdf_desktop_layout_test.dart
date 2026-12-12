@@ -1,12 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import '../../../../../../helpers/helpers.dart';
 
 void main() {
   group('ExtractPdfDesktopLayout', () {
-    ExtractPdfViewModel createViewModel({
+    ExtractPdfDesktopLayout createLayout({
       String? inputFilePath,
       String? pageSelection,
       String? outputFileName,
@@ -19,28 +20,31 @@ void main() {
       ValueChanged<String?>? onOutputFileNameChanged,
       VoidCallback? onChooseOutputFolder,
       VoidCallback? onExtract,
+      ToolTaskHandle? task,
     }) {
-      return ExtractPdfViewModel(
-        inputFilePath: inputFilePath,
-        pageSelection: pageSelection,
-        outputFileName: outputFileName,
-        outputDirectory: outputDirectory,
-        isSubmitting: isSubmitting,
-        canExtract: canExtract,
-        onBack: onBack ?? () {},
-        onPickFile: onPickFile ?? () {},
-        onSelectionChanged: onSelectionChanged ?? (_) {},
-        onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
-        onChooseOutputFolder: onChooseOutputFolder ?? () {},
-        onExtract: onExtract ?? () {},
+      return ExtractPdfDesktopLayout(
+        viewModel: ExtractPdfViewModel(
+          inputFilePath: inputFilePath,
+          pageSelection: pageSelection,
+          outputFileName: outputFileName,
+          outputDirectory: outputDirectory,
+          isSubmitting: isSubmitting,
+          canExtract: canExtract,
+        ),
+        actions: ExtractPdfActions(
+          task: task ?? ToolTaskHandle(),
+          onBack: onBack ?? () {},
+          onPickFile: onPickFile ?? () {},
+          onSelectionChanged: onSelectionChanged ?? (_) {},
+          onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
+          onChooseOutputFolder: onChooseOutputFolder ?? () {},
+          onExtract: onExtract ?? () {},
+        ),
       );
     }
 
     testWidgets('renders source picker without input file', (tester) async {
-      await pumpApp(
-        tester,
-        ExtractPdfDesktopLayout(viewModel: createViewModel()),
-      );
+      await pumpApp(tester, createLayout());
 
       expect(find.byType(ToolScaffold), findsOneWidget);
       expect(find.byType(SingleFilePicker), findsOneWidget);
@@ -52,10 +56,7 @@ void main() {
     testWidgets('hides dependent controls for empty input path', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        ExtractPdfDesktopLayout(viewModel: createViewModel(inputFilePath: '')),
-      );
+      await pumpApp(tester, createLayout(inputFilePath: ''));
 
       expect(find.byType(SingleFilePicker), findsOneWidget);
       expect(find.byType(PageSelectionField), findsNothing);
@@ -68,13 +69,11 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        ExtractPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            pageSelection: '1-3',
-            outputFileName: 'extracted.pdf',
-            outputDirectory: '/documents',
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          pageSelection: '1-3',
+          outputFileName: 'extracted.pdf',
+          outputDirectory: '/documents',
         ),
       );
 
@@ -87,11 +86,9 @@ void main() {
     testWidgets('passes page selection to selection field', (tester) async {
       await pumpApp(
         tester,
-        ExtractPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            pageSelection: '1,3,5-7',
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          pageSelection: '1,3,5-7',
         ),
       );
 
@@ -107,11 +104,9 @@ void main() {
     testWidgets('passes action state to action bar', (tester) async {
       await pumpApp(
         tester,
-        ExtractPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            isSubmitting: true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          isSubmitting: true,
         ),
       );
 
@@ -132,15 +127,13 @@ void main() {
 
       await pumpApp(
         tester,
-        ExtractPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            onPickFile: () => pickedFile = true,
-            onSelectionChanged: (value) => selectedPages = value,
-            onOutputFileNameChanged: (value) => outputFileName = value,
-            onChooseOutputFolder: () => choseFolder = true,
-            onExtract: () => extracted = true,
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          onPickFile: () => pickedFile = true,
+          onSelectionChanged: (value) => selectedPages = value,
+          onOutputFileNameChanged: (value) => outputFileName = value,
+          onChooseOutputFolder: () => choseFolder = true,
+          onExtract: () => extracted = true,
         ),
       );
 
@@ -175,12 +168,10 @@ void main() {
     testWidgets('passes output values to output picker', (tester) async {
       await pumpApp(
         tester,
-        ExtractPdfDesktopLayout(
-          viewModel: createViewModel(
-            inputFilePath: '/documents/sample.pdf',
-            outputFileName: 'pages.pdf',
-            outputDirectory: '/documents/output',
-          ),
+        createLayout(
+          inputFilePath: '/documents/sample.pdf',
+          outputFileName: 'pages.pdf',
+          outputDirectory: '/documents/output',
         ),
       );
 

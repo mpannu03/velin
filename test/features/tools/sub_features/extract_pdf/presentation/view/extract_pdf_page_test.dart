@@ -28,7 +28,12 @@ void main() {
 
       await pumpApp(tester, const ExtractPdfPage());
 
-      expect(find.byType(ExtractPdfView), findsOneWidget);
+      final view = tester.widget<ExtractPdfView>(find.byType(ExtractPdfView));
+      expect(
+        view.viewModel,
+        ExtractPdfViewModel.fromState(const ExtractPdfState()),
+      );
+      expect(view.actions.task, same(cubit.task));
     });
   });
 }

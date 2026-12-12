@@ -3,9 +3,14 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
 class ExtractPdfDesktopLayout extends StatelessWidget {
-  const ExtractPdfDesktopLayout({super.key, required this.viewModel});
+  const ExtractPdfDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final ExtractPdfViewModel viewModel;
+  final ExtractPdfActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +21,7 @@ class ExtractPdfDesktopLayout extends StatelessWidget {
     return ToolScaffold(
       title: l10n.toolsExtractPdf,
       description: l10n.toolsExtractIntro,
-      onBack: viewModel.onBack,
+      onBack: actions.onBack,
       settings: [
         if (hasInputFile) ...[
           ToolSectionCard(
@@ -26,34 +31,34 @@ class ExtractPdfDesktopLayout extends StatelessWidget {
               fieldKey: const ValueKey('extract-page-selection'),
               width: 260,
               hintText: l10n.toolsExtractSelectionHint,
-              onSubmitted: viewModel.onSelectionChanged,
+              onSubmitted: actions.onSelectionChanged,
             ),
           ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
-            onFileNameChanged: viewModel.onOutputFileNameChanged,
-            onChooseFolder: viewModel.onChooseOutputFolder,
+            onFileNameChanged: actions.onOutputFileNameChanged,
+            onChooseFolder: actions.onChooseOutputFolder,
           ),
         ],
       ],
       action: hasInputFile
           ? ToolActionBar(
               isSubmitting: viewModel.isSubmitting,
-              task: viewModel.task,
+              task: actions.task,
               submittingText: l10n.toolsExtractSubmitting,
               canAction: viewModel.canExtract,
               icon: Icons.content_cut_outlined,
               label: l10n.toolsExtractButton,
               hintText: l10n.toolsExtractButtonDisabledHint,
-              onAction: viewModel.onExtract,
+              onAction: actions.onExtract,
             )
           : null,
       child: ToolSectionCard(
         title: l10n.toolsExtractSourceSectionTitle,
         child: SingleFilePicker(
           filePath: viewModel.inputFilePath,
-          onPickFile: viewModel.onPickFile,
+          onPickFile: actions.onPickFile,
         ),
       ),
     );
