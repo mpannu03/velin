@@ -28,7 +28,12 @@ void main() {
 
       await pumpApp(tester, const CompressPdfPage());
 
-      expect(find.byType(CompressPdfView), findsOneWidget);
+      final view = tester.widget<CompressPdfView>(find.byType(CompressPdfView));
+      expect(
+        view.viewModel,
+        CompressPdfViewModel.fromState(const CompressPdfState()),
+      );
+      expect(view.actions.task, same(cubit.task));
     });
   });
 }
