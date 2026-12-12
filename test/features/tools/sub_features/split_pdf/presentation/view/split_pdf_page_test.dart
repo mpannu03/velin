@@ -28,7 +28,12 @@ void main() {
 
       await pumpApp(tester, const SplitPdfPage());
 
-      expect(find.byType(SplitPdfView), findsOneWidget);
+      final view = tester.widget<SplitPdfView>(find.byType(SplitPdfView));
+      expect(
+        view.viewModel,
+        SplitPdfViewModel.fromState(const SplitPdfState()),
+      );
+      expect(view.actions.task, same(cubit.task));
     });
   });
 }
