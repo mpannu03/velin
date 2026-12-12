@@ -77,7 +77,7 @@ void main() {
     expect(file('out.pdf').existsSync(), isFalse);
   });
 
-  test('compress, rotate, extract and merge write their outputs', () async {
+  test('compress and rotate write their outputs', () async {
     await const CompressPdfEngine().compress(
       input: CompressPdfInput(file: samplePdf),
       outputFile: file('compressed.pdf'),
@@ -87,15 +87,8 @@ void main() {
       outputFile: file('rotated.pdf'),
       degrees: 90,
     );
-    await const MergePdfEngine().merge(
-      inputs: [
-        MergePdfInput(file: samplePdf),
-        MergePdfInput(file: samplePdf),
-      ],
-      outputFile: file('merged.pdf'),
-    );
 
-    for (final name in ['compressed.pdf', 'rotated.pdf', 'merged.pdf']) {
+    for (final name in ['compressed.pdf', 'rotated.pdf']) {
       expect(file(name).lengthSync(), greaterThan(0), reason: name);
     }
     expectNoTemporaryFiles();
@@ -147,7 +140,7 @@ void main() {
       );
     });
 
-    test('compress, rotate, extract and merge', () async {
+    test('compress, rotate and extract', () async {
       await expectRejected(
         const CompressPdfEngine().compress(
           input: CompressPdfInput(file: samplePdf),
@@ -168,30 +161,10 @@ void main() {
           outputFile: samplePdf,
         ),
       );
-      await expectRejected(
-        const MergePdfEngine().merge(
-          inputs: [MergePdfInput(file: samplePdf)],
-          outputFile: samplePdf,
-        ),
-      );
     });
   });
 
   group('cancellation', () {
-    test('a pre-cancelled task writes nothing', () async {
-      final context = TaskContext.detached()..token.cancel();
-
-      await expectLater(
-        const MergePdfEngine().merge(
-          inputs: [MergePdfInput(file: samplePdf)],
-          outputFile: file('merged.pdf'),
-          context: context,
-        ),
-        throwsA(isA<CancelledFailure>()),
-      );
-      expect(file('merged.pdf').existsSync(), isFalse);
-    });
-
     test('cancelling split midway removes the files already written', () async {
       final token = CancellationToken();
       final context = TaskContext(

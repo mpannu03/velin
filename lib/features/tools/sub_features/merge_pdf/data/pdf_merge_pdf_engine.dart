@@ -4,17 +4,13 @@ import 'package:pdfrx_engine/pdfrx_engine.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/domain/domain.dart';
 
-class MergePdfInput {
-  const MergePdfInput({required this.file, this.selection});
+/// [MergePdfEngine] on pdfium, through pdfrx.
+final class PdfMergePdfEngine implements MergePdfEngine {
+  const PdfMergePdfEngine();
 
-  final File file;
-  final PageSelection? selection;
-}
-
-class MergePdfEngine {
-  const MergePdfEngine();
-
+  @override
   Future<File> merge({
     required List<MergePdfInput> inputs,
     required File outputFile,

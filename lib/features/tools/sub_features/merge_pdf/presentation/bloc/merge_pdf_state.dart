@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/features/tools/sub_features/merge_pdf/bloc/merge_pdf_input.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/presentation/bloc/merge_pdf_tool_input.dart';
 
 @immutable
 class MergePdfState extends Equatable {

@@ -1,11 +1,13 @@
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/engine/engine.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/data/pdf_merge_pdf_engine.dart';
+import 'package:velin/features/tools/tools.dart';
 
 void registerEngineDependencies() {
   getIt.registerLazySingleton<DocumentEngineFactory>(DocumentEngineFactory.new);
 
-  getIt.registerLazySingleton<MergePdfEngine>(MergePdfEngine.new);
+  getIt.registerLazySingleton<MergePdfEngine>(PdfMergePdfEngine.new);
 
   getIt.registerLazySingleton<SplitPdfEngine>(SplitPdfEngine.new);
 

@@ -81,8 +81,6 @@ const _layerAllowList = {
   'lib/features/tools/sub_features/image_to_pdf/widgets/fit_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/widgets/orientation_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/widgets/page_size_selector.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/merge_pdf/bloc/merge_pdf_cubit.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/merge_pdf/bloc/merge_pdf_input.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_cubit.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_state.dart -> lib/engine/engine.dart',
