@@ -1,19 +1,22 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:equatable/equatable.dart';
 import 'package:velin/core/document/document.dart';
+import 'package:velin/features/reader/bloc/bloc.dart';
 
-class ReaderViewModel {
-  const ReaderViewModel({
-    required this.documents,
-    required this.selectedDocument,
-    required this.onOpenDocument,
-    required this.onDocumentSelected,
-    required this.onDocumentClosed,
-  });
+/// What the reader shows: the open documents and the selected one.
+class ReaderViewModel extends Equatable {
+  const ReaderViewModel({required this.documents, this.selectedDocument});
+
+  /// The view model of a loaded reader [state].
+  factory ReaderViewModel.fromState(ReaderLoaded state) {
+    return ReaderViewModel(
+      documents: state.documents,
+      selectedDocument: state.selectedDocument,
+    );
+  }
 
   final List<Document> documents;
   final Document? selectedDocument;
 
-  final VoidCallback onOpenDocument;
-  final ValueChanged<Document> onDocumentSelected;
-  final ValueChanged<Document> onDocumentClosed;
+  @override
+  List<Object?> get props => [documents, selectedDocument];
 }
