@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/recent/recent.dart';
-import 'package:velin/features/home/view/home_view_model.dart';
+import 'package:velin/features/home/view/home_actions.dart';
 import 'package:velin/features/home/widgets/recent_helpers.dart';
 import 'package:velin/features/home/widgets/recent_progress_bar.dart';
 import 'package:velin/shared/extensions/extensions.dart';
@@ -11,7 +11,7 @@ import 'package:velin/shared/theme/theme.dart';
 class RecentTable extends StatelessWidget {
   const RecentTable({
     required this.documents,
-    required this.viewModel,
+    required this.actions,
     required this.sort,
     required this.onSortChanged,
     super.key,
@@ -19,7 +19,7 @@ class RecentTable extends StatelessWidget {
 
   /// Already sorted and filtered.
   final List<RecentDocument> documents;
-  final HomeViewModel viewModel;
+  final HomeActions actions;
   final RecentSortMode sort;
   final ValueChanged<RecentSortMode> onSortChanged;
 
@@ -62,7 +62,7 @@ class RecentTable extends StatelessWidget {
             ),
             for (final doc in documents) ...[
               const Divider(),
-              _DocumentRow(document: doc, viewModel: viewModel),
+              _DocumentRow(document: doc, actions: actions),
             ],
           ],
         ),
@@ -149,10 +149,10 @@ class _HeaderCell extends StatelessWidget {
 }
 
 class _DocumentRow extends StatefulWidget {
-  const _DocumentRow({required this.document, required this.viewModel});
+  const _DocumentRow({required this.document, required this.actions});
 
   final RecentDocument document;
-  final HomeViewModel viewModel;
+  final HomeActions actions;
 
   @override
   State<_DocumentRow> createState() => _DocumentRowState();
@@ -175,7 +175,7 @@ class _DocumentRowState extends State<_DocumentRow> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
-        onTap: () => widget.viewModel.onRecentDocumentSelected(doc),
+        onTap: () => widget.actions.onRecentDocumentSelected(doc),
         child: Container(
           height: 40,
           color: _hovered ? colors.surfaceContainerLow : colors.surface,

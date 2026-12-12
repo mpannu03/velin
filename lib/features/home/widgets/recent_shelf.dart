@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/recent/recent.dart';
-import 'package:velin/features/home/view/home_view_model.dart';
+import 'package:velin/features/home/view/home_actions.dart';
 import 'package:velin/features/home/widgets/recent_helpers.dart';
 import 'package:velin/features/home/widgets/recent_progress_bar.dart';
 import 'package:velin/features/home/widgets/recent_thumbnail.dart';
@@ -12,14 +12,14 @@ import 'package:velin/shared/theme/theme.dart';
 class RecentShelf extends StatelessWidget {
   const RecentShelf({
     required this.documents,
-    required this.viewModel,
+    required this.actions,
     this.maxItems = 10,
     super.key,
   });
 
   /// Most recent first.
   final List<RecentDocument> documents;
-  final HomeViewModel viewModel;
+  final HomeActions actions;
   final int maxItems;
 
   static const _minItemWidth = 148.0;
@@ -45,7 +45,7 @@ class RecentShelf extends StatelessWidget {
               if (index > 0) const SizedBox(width: _gap),
               SizedBox(
                 width: itemWidth,
-                child: _ShelfItem(document: doc, viewModel: viewModel),
+                child: _ShelfItem(document: doc, actions: actions),
               ),
             ],
           ],
@@ -56,10 +56,10 @@ class RecentShelf extends StatelessWidget {
 }
 
 class _ShelfItem extends StatefulWidget {
-  const _ShelfItem({required this.document, required this.viewModel});
+  const _ShelfItem({required this.document, required this.actions});
 
   final RecentDocument document;
-  final HomeViewModel viewModel;
+  final HomeActions actions;
 
   @override
   State<_ShelfItem> createState() => _ShelfItemState();
@@ -79,7 +79,7 @@ class _ShelfItemState extends State<_ShelfItem> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
-        onTap: () => widget.viewModel.onRecentDocumentSelected(doc),
+        onTap: () => widget.actions.onRecentDocumentSelected(doc),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -115,7 +115,7 @@ class _ShelfItemState extends State<_ShelfItem> {
                     children: [
                       RecentThumbnail(
                         path: doc.path,
-                        loader: widget.viewModel.thumbnailLoader,
+                        loader: widget.actions.thumbnailLoader,
                       ),
                       Align(
                         alignment: Alignment.bottomCenter,

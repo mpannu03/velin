@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/app/navigation/app_router.dart';
 import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/recent/recent.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
 import 'package:velin/l10n/app_localizations.dart';
 
 class MockHomeBloc extends MockBloc<HomeEvent, HomeState> implements HomeBloc;
+
+class MockThumbnailRepository extends Mock implements ThumbnailRepository;
 
 class MockReaderBloc extends MockBloc<ReaderEvent, ReaderState>
     implements ReaderBloc;
@@ -26,6 +29,7 @@ void main() {
     // when(() => readerBloc.close()).thenAnswer((_) async {});
     getIt.registerSingleton<ReaderBloc>(readerBloc);
     getIt.registerSingleton<HomeBloc>(homeBloc);
+    getIt.registerSingleton<ThumbnailRepository>(MockThumbnailRepository());
   });
 
   tearDown(getIt.reset);

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/home/view/home_actions.dart';
 import 'package:velin/features/home/view/home_view_model.dart';
 import 'package:velin/features/home/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
@@ -9,9 +10,14 @@ import 'package:velin/shared/widgets/widgets.dart';
 /// sortable, searchable table of all of them; the most used tools sit in a
 /// side pane (inline under the covers on narrow windows).
 class HomeDesktopLayout extends StatefulWidget {
-  const HomeDesktopLayout({super.key, required this.viewModel});
+  const HomeDesktopLayout({
+    super.key,
+    required this.viewModel,
+    required this.actions,
+  });
 
   final HomeViewModel viewModel;
+  final HomeActions actions;
 
   /// Narrower than this, the tools pane folds into the page.
   static const sidePaneBreakpoint = 1000.0;
@@ -27,6 +33,7 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
   @override
   Widget build(BuildContext context) {
     final viewModel = widget.viewModel;
+    final actions = widget.actions;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -36,10 +43,15 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
         final documents = viewModel.recentDocuments.isEmpty
             ? RecentEmptyState(
                 isOpening: viewModel.isOpening,
-                onOpenDocument: viewModel.onOpenDocument,
-                onBrowseTools: viewModel.onBrowseTools,
+                onOpenDocument: actions.onOpenDocument,
+                onBrowseTools: actions.onBrowseTools,
               )
-            : _buildDocuments(context, viewModel, inlineTools: !withPane);
+            : _buildDocuments(
+                context,
+                viewModel,
+                actions,
+                inlineTools: !withPane,
+              );
 
         if (!withPane) return documents;
 
@@ -51,8 +63,8 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
             SizedBox(
               width: HomeToolsPane.width,
               child: HomeToolsPane(
-                onToolSelected: viewModel.onToolSelected,
-                onBrowseTools: viewModel.onBrowseTools,
+                onToolSelected: actions.onToolSelected,
+                onBrowseTools: actions.onBrowseTools,
               ),
             ),
           ],
@@ -63,7 +75,8 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
 
   Widget _buildDocuments(
     BuildContext context,
-    HomeViewModel viewModel, {
+    HomeViewModel viewModel,
+    HomeActions actions, {
     required bool inlineTools,
   }) {
     final l10n = context.l10n;
@@ -85,7 +98,7 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
           HomeHeader(
             title: l10n.homeJumpBackIn,
             isOpening: viewModel.isOpening,
-            onOpenDocument: viewModel.onOpenDocument,
+            onOpenDocument: actions.onOpenDocument,
           ),
           // Hidden rather than removed while searching, so the search box
           // below keeps its place in the tree (and its focus and text).
@@ -100,12 +113,12 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  RecentShelf(documents: latest, viewModel: viewModel),
+                  RecentShelf(documents: latest, actions: actions),
                   if (inlineTools) ...[
                     const SizedBox(height: AppSpacing.xxl + AppSpacing.sm),
                     HomeQuickTools(
-                      onToolSelected: viewModel.onToolSelected,
-                      onBrowseTools: viewModel.onBrowseTools,
+                      onToolSelected: actions.onToolSelected,
+                      onBrowseTools: actions.onBrowseTools,
                     ),
                   ],
                 ],
@@ -132,7 +145,7 @@ class _HomeDesktopLayoutState extends State<HomeDesktopLayout> {
           else
             RecentTable(
               documents: rows,
-              viewModel: viewModel,
+              actions: actions,
               sort: _sort,
               onSortChanged: (s) => setState(() => _sort = s),
             ),
