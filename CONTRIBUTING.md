@@ -211,6 +211,18 @@ Pages generally own the feature-level BLoC, dependency injection, and orchestrat
 
 Views compose layouts and feature UI, while widgets should remain as dumb and reusable as practical.
 
+A feature that owns logic beyond its UI splits into layers ([ADR 0001](docs/decisions/0001-layer-architecture.md), rule 6). The tools sub-features move to this shape one per PR ([#43](https://github.com/mpannu03/velin/issues/43)); `merge_pdf` is the template:
+
+```
+merge_pdf/
+├── domain/        # input model and `abstract interface class MergePdfEngine`; no Flutter
+├── data/          # `PdfMergePdfEngine`, the pdfrx implementation
+├── presentation/  # bloc, view, layout and widgets
+└── merge_pdf.dart # barrel: domain and presentation
+```
+
+`lib/app/di` registers the `data` implementation against the `domain` interface, so the cubit only knows the interface and its tests mock it. The engine's native test (tagged `pdfium`) sits next to the implementation under `test/.../data/`.
+
 ### `l10n`
 
 Contains localization resources and generated localization code.
@@ -232,7 +244,8 @@ Avoid placing feature-specific code in `shared`.
 * **Widgets, layouts and views are dumb.** Files under a feature's `widgets/` and `layout/`, and `*_view.dart` files, never import a bloc, `flutter_bloc` or get_it; they get data and callbacks through constructor arguments or their ViewModel. Pages (`*_page.dart`) connect to blocs.
 * **get_it only where things are wired**: pages, `lib/app` and `lib/main.dart`.
 * **Files stay short**: at most 300 lines for UI (`widgets/`, `view/`, `layout/`, `shell/`, `navigation/`) and 400 for everything else. Split the file when it grows.
-* **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`.
+* **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`, plus `domain`, `data` and `presentation`. A feature with `domain/` or `data/` keeps `bloc`, `layout`, `view` and `widgets` under `presentation/` and nowhere else; a feature without them has no `presentation/`.
+* **Feature layers.** Inside a feature, `domain` imports no Flutter (`package:flutter*`, `material_ui`), `data` or `presentation`, and `presentation` never imports `data`.
 
 `test/architecture/hard_coded_text_test.dart` fails on string literals with words in `Text(...)`, `SelectableText(...)` and text arguments such as `hintText`, `labelText`, `tooltip`, `message` and `semanticLabel`. Put the text in `lib/l10n/app_en.arb` instead.
 
