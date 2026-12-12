@@ -28,7 +28,12 @@ void main() {
 
       await pumpApp(tester, const ImageToPdfPage());
 
-      expect(find.byType(ImageToPdfView), findsOneWidget);
+      final view = tester.widget<ImageToPdfView>(find.byType(ImageToPdfView));
+      expect(
+        view.viewModel,
+        ImageToPdfViewModel.fromState(const ImageToPdfState()),
+      );
+      expect(view.actions.task, same(cubit.task));
     });
   });
 }
