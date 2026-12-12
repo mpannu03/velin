@@ -201,7 +201,7 @@ Features generally contain their own:
 * Page
 * BLoC
 * View
-* ViewModel
+* ViewModel and Actions
 * Widgets
 * Layouts
 * Models
@@ -212,7 +212,7 @@ Pages generally own the feature-level BLoC, dependency injection, and orchestrat
 
 Views compose layouts and feature UI, while widgets should remain as dumb and reusable as practical.
 
-A feature that owns logic beyond its UI splits into layers ([ADR 0001](docs/decisions/0001-layer-architecture.md), rule 6). The tools sub-features move to this shape one per PR ([#43](https://github.com/mpannu03/velin/issues/43)); `merge_pdf` is the template:
+A feature that owns logic beyond its UI splits into layers ([ADR 0001](docs/decisions/0001-layer-architecture.md), rule 6). All tools sub-features have this shape; `merge_pdf` is the template:
 
 ```
 merge_pdf/
@@ -223,6 +223,15 @@ merge_pdf/
 ```
 
 `lib/app/di` registers the `data` implementation against the `domain` interface, so the cubit only knows the interface and its tests mock it. The engine's native test (tagged `pdfium`) sits next to the implementation under `test/.../data/`.
+
+#### ViewModel and Actions
+
+A page hands its view two objects, and the view takes nothing else ([#44](https://github.com/mpannu03/velin/issues/44); pages move to this one per PR, `merge_pdf` first):
+
+* `x_view_model.dart`: **data only**, extends `Equatable`, built by a pure `XViewModel.fromState(state)` factory (no `BuildContext`, no cubit). Unit-test `fromState`.
+* `x_actions.dart`: **callbacks only**, created once per page, e.g. `XActions.of(cubit, onBack: context.pop)`. A tool's actions extend `ToolActions`, which also carries the running task's `ToolTaskHandle`: progress ticks too often to live in the state or the ViewModel.
+
+Tool pages wire this with `ToolBlocPage` (`lib/features/tools/view/`): it provides the cubit, creates the actions once and rebuilds the view only when the ViewModel changes. View and layout tests build a ViewModel by hand and pass fake actions; no bloc needed.
 
 ### `l10n`
 
