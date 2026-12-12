@@ -36,13 +36,20 @@ bool _isDumbUi(String path) =>
 /// public barrel `<name>.dart`.
 const _featureFolders = {
   'bloc',
+  'data',
+  'domain',
   'layout',
   'models',
+  'presentation',
   'registry',
   'sub_features',
   'view',
   'widgets',
 };
+
+/// UI folders. A feature with `domain/` or `data/` keeps them under
+/// `presentation/`, and only there (ADR 0001, rule 6).
+const _presentationFolders = {'bloc', 'layout', 'view', 'widgets'};
 
 const _maxUiLines = 300;
 const _maxLines = 400;
@@ -168,6 +175,32 @@ void main() {
     );
   });
 
+  test('feature layers: domain is pure, presentation skips data', () {
+    final found = [
+      for (final file in files)
+        if (_featureLayer(file.path) case final layer?) ...[
+          for (final target in file.localImports)
+            if (switch ((layer, _featureLayer(target))) {
+              ('domain', 'data' || 'presentation') => true,
+              ('presentation', 'data') => true,
+              _ => false,
+            })
+              '${file.path} -> $target',
+          if (layer == 'domain')
+            for (final package in file.packageImports)
+              if (package.startsWith('package:flutter') ||
+                  package.startsWith('package:material_ui/'))
+                '${file.path} -> $package',
+        ],
+    ];
+
+    expectNoNewViolations(
+      found: found,
+      allowed: const {},
+      rule: 'feature layers (domain / data / presentation)',
+    );
+  });
+
   test('get_it is used only in pages and the composition root', () {
     final found = [
       for (final file in files)
@@ -208,14 +241,23 @@ void main() {
       if (!File('$path/$name.dart').existsSync()) {
         found.add('$path/$name.dart (missing barrel)');
       }
+      final folders = {
+        for (final entity in dir.listSync().whereType<Directory>())
+          entity.path.replaceAll(r'\', '/').split('/').last,
+      };
+      final layered = folders.contains('domain') || folders.contains('data');
       for (final entity in dir.listSync()) {
         final entry = entity.path.replaceAll(r'\', '/');
         final base = entry.split('/').last;
         final ok = entity is Directory
-            ? _featureFolders.contains(base)
+            ? _featureFolders.contains(base) &&
+                  (layered
+                      ? !_presentationFolders.contains(base)
+                      : base != 'presentation')
             : base == '$name.dart';
         if (!ok) found.add(entry);
       }
+      if (layered) found.addAll(_unexpectedPresentationEntries(path));
     }
 
     expectNoNewViolations(
@@ -224,6 +266,32 @@ void main() {
       rule: 'feature folder shape',
     );
   });
+}
+
+/// Entries of `<feature>/presentation/` other than the UI folders.
+Iterable<String> _unexpectedPresentationEntries(String featurePath) sync* {
+  final presentation = Directory('$featurePath/presentation');
+  if (!presentation.existsSync()) return;
+  for (final entity in presentation.listSync()) {
+    final entry = entity.path.replaceAll(r'\', '/');
+    if (entity is! Directory ||
+        !_presentationFolders.contains(entry.split('/').last)) {
+      yield entry;
+    }
+  }
+}
+
+/// Which layer of a layered feature [path] is in: `domain`, `data` or
+/// `presentation`, or null outside one. The layer folder sits right below
+/// the feature or tools sub-feature folder.
+String? _featureLayer(String path) {
+  final parts = path.split('/');
+  final depth = parts.length > 3 && parts[3] == 'sub_features' ? 5 : 3;
+  if (parts.length <= depth + 1) return null;
+  final layer = parts[depth];
+  return const {'domain', 'data', 'presentation'}.contains(layer)
+      ? layer
+      : null;
 }
 
 /// Whether [target] is inside a different feature than [source] without
