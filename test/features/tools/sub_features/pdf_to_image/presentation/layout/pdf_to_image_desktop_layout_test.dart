@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/features/tools/bloc/tool_task_handle.dart';
 import 'package:velin/features/tools/sub_features/sub_features.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 import 'package:velin/l10n/app_localizations.dart';
@@ -14,7 +15,7 @@ void main() {
       l10n = lookupAppLocalizations(const Locale('en'));
     });
 
-    PdfToImageViewModel createViewModel({
+    PdfToImageDesktopLayout createLayout({
       String? inputFilePath,
       PdfToImagePageScope scope = PdfToImagePageScope.allPages,
       String selection = '',
@@ -36,45 +37,51 @@ void main() {
       VoidCallback? onChooseOutputFolder,
       VoidCallback? onConvert,
       VoidCallback? onBack,
+      ToolTaskHandle? task,
     }) {
-      return PdfToImageViewModel(
-        inputFilePath: inputFilePath,
-        scope: scope,
-        selection: selection,
-        format: format,
-        colorMode: colorMode,
-        dpi: dpi,
-        quality: quality,
-        supportsQuality: supportsQuality,
-        outputDirectory: outputDirectory,
-        isSubmitting: isSubmitting,
-        canConvert: canConvert,
-        onPickFile: onPickFile ?? () {},
-        onScopeChanged: onScopeChanged ?? (_) {},
-        onSelectionChanged: onSelectionChanged ?? (_) {},
-        onFormatChanged: onFormatChanged ?? (_) {},
-        onColorModeChanged: onColorModeChanged ?? (_) {},
-        onDpiChanged: onDpiChanged ?? (_) {},
-        onQualityChanged: onQualityChanged ?? (_) {},
-        onChooseOutputFolder: onChooseOutputFolder ?? () {},
-        onConvert: onConvert ?? () {},
-        onBack: onBack ?? () {},
+      return PdfToImageDesktopLayout(
+        viewModel: PdfToImageViewModel(
+          inputFilePath: inputFilePath,
+          scope: scope,
+          selection: selection,
+          format: format,
+          colorMode: colorMode,
+          dpi: dpi,
+          quality: quality,
+          supportsQuality: supportsQuality,
+          outputDirectory: outputDirectory,
+          isSubmitting: isSubmitting,
+          canConvert: canConvert,
+        ),
+        actions: PdfToImageActions(
+          task: task ?? ToolTaskHandle(),
+          onBack: onBack ?? () {},
+          onPickFile: onPickFile ?? () {},
+          onScopeChanged: onScopeChanged ?? (_) {},
+          onSelectionChanged: onSelectionChanged ?? (_) {},
+          onFormatChanged: onFormatChanged ?? (_) {},
+          onColorModeChanged: onColorModeChanged ?? (_) {},
+          onDpiChanged: onDpiChanged ?? (_) {},
+          onQualityChanged: onQualityChanged ?? (_) {},
+          onChooseOutputFolder: onChooseOutputFolder ?? () {},
+          onConvert: onConvert ?? () {},
+        ),
       );
     }
 
     testWidgets('renders title and description', (tester) async {
-      final viewModel = createViewModel();
+      final layout = createLayout();
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       expect(find.text(l10n.toolsPdfToImage), findsOneWidget);
       expect(find.text(l10n.toolsPdfToImageIntro), findsOneWidget);
     });
 
     testWidgets('always renders the source section', (tester) async {
-      final viewModel = createViewModel();
+      final layout = createLayout();
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       expect(find.text(l10n.toolsPdfToImageSourceSectionTitle), findsOneWidget);
       expect(find.byType(SingleFilePicker), findsOneWidget);
@@ -83,9 +90,9 @@ void main() {
     testWidgets('hides configuration sections when no input file is selected', (
       tester,
     ) async {
-      final viewModel = createViewModel();
+      final layout = createLayout();
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       expect(find.text(l10n.toolsPdfToImageFormatSectionTitle), findsNothing);
       expect(find.text(l10n.toolsPdfToImageColorSectionTitle), findsNothing);
@@ -101,9 +108,9 @@ void main() {
     testWidgets('renders configuration sections when input file is selected', (
       tester,
     ) async {
-      final viewModel = createViewModel(inputFilePath: '/documents/input.pdf');
+      final layout = createLayout(inputFilePath: '/documents/input.pdf');
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       expect(find.text(l10n.toolsPdfToImageFormatSectionTitle), findsOneWidget);
       expect(find.text(l10n.toolsPdfToImageColorSectionTitle), findsOneWidget);
@@ -119,9 +126,9 @@ void main() {
     testWidgets('treats a whitespace-only input path as no input file', (
       tester,
     ) async {
-      final viewModel = createViewModel(inputFilePath: '   ');
+      final layout = createLayout(inputFilePath: '   ');
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       expect(find.text(l10n.toolsPdfToImageFormatSectionTitle), findsNothing);
       expect(find.byType(OutputFilePicker), findsNothing);
@@ -129,9 +136,9 @@ void main() {
     });
 
     testWidgets('passes input file to source picker', (tester) async {
-      final viewModel = createViewModel(inputFilePath: '/documents/input.pdf');
+      final layout = createLayout(inputFilePath: '/documents/input.pdf');
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final picker = tester.widget<SingleFilePicker>(
         find.byType(SingleFilePicker),
@@ -141,12 +148,12 @@ void main() {
     });
 
     testWidgets('passes format to FormatSelector', (tester) async {
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         format: PdfImageFormat.jpeg,
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final selector = tester.widget<FormatSelector>(
         find.byType(FormatSelector),
@@ -156,12 +163,12 @@ void main() {
     });
 
     testWidgets('passes color mode to ColorModeSelector', (tester) async {
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         colorMode: PdfImageColorMode.grayscale,
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final selector = tester.widget<ColorModeSelector>(
         find.byType(ColorModeSelector),
@@ -171,14 +178,14 @@ void main() {
     });
 
     testWidgets('passes resolution values to ResolutionEditor', (tester) async {
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         dpi: 300,
         quality: 75,
         supportsQuality: true,
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final editor = tester.widget<ResolutionEditor>(
         find.byType(ResolutionEditor),
@@ -190,13 +197,13 @@ void main() {
     });
 
     testWidgets('passes page configuration to PageScopeEditor', (tester) async {
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         scope: PdfToImagePageScope.selectedPages,
         selection: '1-5, last',
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final editor = tester.widget<PageScopeEditor<PdfToImagePageScope>>(
         find.byType(PageScopeEditor<PdfToImagePageScope>),
@@ -208,12 +215,12 @@ void main() {
     });
 
     testWidgets('passes output directory to OutputFilePicker', (tester) async {
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         outputDirectory: '/documents/output',
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final picker = tester.widget<OutputFilePicker>(
         find.byType(OutputFilePicker),
@@ -225,12 +232,12 @@ void main() {
     });
 
     testWidgets('passes action state to ToolActionBar', (tester) async {
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         isSubmitting: true,
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final actionBar = tester.widget<ToolActionBar>(
         find.byType(ToolActionBar),
@@ -245,13 +252,13 @@ void main() {
     testWidgets('forwards source picker callback', (tester) async {
       var called = false;
 
-      final viewModel = createViewModel(
+      final layout = createLayout(
         onPickFile: () {
           called = true;
         },
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final picker = tester.widget<SingleFilePicker>(
         find.byType(SingleFilePicker),
@@ -265,14 +272,14 @@ void main() {
     testWidgets('forwards output folder callback', (tester) async {
       var called = false;
 
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         onChooseOutputFolder: () {
           called = true;
         },
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final picker = tester.widget<OutputFilePicker>(
         find.byType(OutputFilePicker),
@@ -286,7 +293,7 @@ void main() {
     testWidgets('forwards convert callback', (tester) async {
       var called = false;
 
-      final viewModel = createViewModel(
+      final layout = createLayout(
         inputFilePath: '/documents/input.pdf',
         canConvert: true,
         onConvert: () {
@@ -294,7 +301,7 @@ void main() {
         },
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final actionBar = tester.widget<ToolActionBar>(
         find.byType(ToolActionBar),
@@ -308,13 +315,13 @@ void main() {
     testWidgets('forwards back callback to ToolScaffold', (tester) async {
       var called = false;
 
-      final viewModel = createViewModel(
+      final layout = createLayout(
         onBack: () {
           called = true;
         },
       );
 
-      await pumpApp(tester, PdfToImageDesktopLayout(viewModel: viewModel));
+      await pumpApp(tester, layout);
 
       final scaffold = tester.widget<ToolScaffold>(find.byType(ToolScaffold));
 
