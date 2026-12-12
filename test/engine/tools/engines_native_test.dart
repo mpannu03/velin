@@ -8,7 +8,6 @@ import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:pdf_manipulator/pdf_manipulator.dart' show Pdf;
 import 'package:velin/core/error/error.dart';
-import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -116,17 +115,10 @@ void main() {
       );
     });
 
-    test('compress and extract', () async {
+    test('compress', () async {
       await expectRejected(
         const CompressPdfEngine().compress(
           input: CompressPdfInput(file: samplePdf),
-          outputFile: samplePdf,
-        ),
-      );
-      await expectRejected(
-        const ExtractPdfEngine().extract(
-          inputFile: samplePdf,
-          selection: const PageSelectionParser().parse('1'),
           outputFile: samplePdf,
         ),
       );

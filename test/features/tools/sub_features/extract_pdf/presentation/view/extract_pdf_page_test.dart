@@ -5,7 +5,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/extract_pdf.dart';
 
-import '../../../../../helpers/helpers.dart';
+import '../../../../../../helpers/helpers.dart';
 
 class MockExtractPdfCubit extends MockCubit<ExtractPdfState>
     implements ExtractPdfCubit;

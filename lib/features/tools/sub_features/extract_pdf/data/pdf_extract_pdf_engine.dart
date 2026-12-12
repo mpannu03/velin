@@ -4,12 +4,13 @@ import 'package:pdfrx_engine/pdfrx_engine.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
 import 'package:velin/core/task/task_context.dart';
+import 'package:velin/features/tools/sub_features/extract_pdf/domain/domain.dart';
 
-class ExtractPdfInput;
+/// [ExtractPdfEngine] on pdfium, through pdfrx.
+final class PdfExtractPdfEngine implements ExtractPdfEngine {
+  const PdfExtractPdfEngine();
 
-class ExtractPdfEngine {
-  const ExtractPdfEngine();
-
+  @override
   Future<File> extract({
     required File inputFile,
     required PageSelection selection,

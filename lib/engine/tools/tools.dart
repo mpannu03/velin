@@ -5,7 +5,6 @@ export 'decrypt_pdf_engine.dart';
 export 'decrypt_pdf_input.dart';
 export 'encrypt_pdf_engine.dart';
 export 'encrypt_pdf_input.dart';
-export 'extract_pdf_engine.dart';
 export 'image_to_pdf_engine.dart';
 export 'image_to_pdf_input.dart';
 export 'pdf_to_image_engine.dart';
