@@ -74,12 +74,6 @@ const _layerAllowList = {
   'lib/features/tools/sub_features/image_to_pdf/widgets/fit_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/widgets/orientation_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/widgets/page_size_selector.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_cubit.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_state.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/pdf_to_image/view/pdf_to_image_viewmodel.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/pdf_to_image/widgets/color_mode_selector.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/pdf_to_image/widgets/format_selector.dart -> lib/engine/engine.dart',
   'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/engine/rendering/rendering.dart',
 };
 
@@ -88,7 +82,7 @@ const _getItAllowList = <String>{};
 const _dumbWidgetAllowList = {
   'lib/features/document_workspace/widgets/panel/dictionary_panel.dart -> lib/features/document_workspace/bloc/bloc.dart',
   'lib/features/document_workspace/widgets/panel/document_workspace_panel.dart -> lib/features/document_workspace/bloc/bloc.dart',
-  'lib/features/tools/sub_features/pdf_to_image/widgets/resolution_editor.dart -> lib/features/tools/sub_features/pdf_to_image/bloc/bloc.dart',
+  'lib/features/tools/sub_features/pdf_to_image/presentation/widgets/resolution_editor.dart -> lib/features/tools/sub_features/pdf_to_image/presentation/bloc/bloc.dart',
   'lib/features/tools/widgets/tool_action_bar.dart -> lib/features/tools/bloc/tool_task_runner.dart',
   'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/core/di/injection.dart',
 };

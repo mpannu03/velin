@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/engine/engine.dart';
-import 'package:velin/features/tools/sub_features/pdf_to_image/bloc/pdf_to_image_input.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/domain/domain.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/presentation/bloc/pdf_to_image_tool_input.dart';
 
 @immutable
 class PdfToImageState extends Equatable {

@@ -9,13 +9,16 @@ import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/isolate/run_in_background.dart';
 import 'package:velin/core/page_selection/page_selection_error.dart';
 import 'package:velin/core/task/task_context.dart';
-import 'package:velin/engine/tools/pdf_to_image_input.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/domain/domain.dart';
 
-class PdfToImageEngine {
-  const PdfToImageEngine();
+/// [PdfToImageEngine] on pdfium, through pdfrx; images are encoded on a
+/// background isolate.
+final class PdfPdfToImageEngine implements PdfToImageEngine {
+  const PdfPdfToImageEngine();
 
   static const _supportedDpi = {72, 150, 300, 600};
 
+  @override
   Future<List<File>> convert({
     required PdfToImageInput input,
     required Directory outputDirectory,

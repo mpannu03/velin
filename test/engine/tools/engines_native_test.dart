@@ -4,63 +4,25 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:velin/core/error/error.dart';
-import 'package:velin/core/task/task_context.dart';
 import 'package:velin/engine/engine.dart';
 
 import '../../helpers/native_pdf.dart';
 
-/// Checks of the tool engines against the real pdfium and
-/// pdf_manipulator binaries.
-///
-/// These cover what mocks cannot: background-isolate work interleaved with
-/// pdfium, and atomic writes. Run only these with `flutter test --tags pdfium`.
+/// Checks of the tool engines still in `lib/engine/tools` against the real
+/// pdfium binary. Each moves next to its implementation as its tool moves
+/// into its feature (#43). Run only these with `flutter test --tags pdfium`.
 void main() {
   late Directory dir;
-  late File samplePdf;
 
   setUpAll(initializePdfium);
 
-  setUp(() async {
-    dir = Directory.systemTemp.createTempSync('velin_engines_');
-    samplePdf = await createSamplePdf(dir);
-  });
+  setUp(() => dir = Directory.systemTemp.createTempSync('velin_engines_'));
 
   tearDown(() => dir.deleteSync(recursive: true));
 
   File file(String name) => File(p.join(dir.path, name));
-
-  void expectNoTemporaryFiles() {
-    expect(
-      dir.listSync(recursive: true).where((e) => e.path.endsWith('.tmp')),
-      isEmpty,
-    );
-  }
-
-  test('image to PDF produces one page per image', () async {
-    final images = await const PdfToImageEngine().convert(
-      input: PdfToImageInput(file: samplePdf),
-      outputDirectory: Directory(p.join(dir.path, 'images')),
-    );
-
-    expect(images, hasLength(3));
-    expectNoTemporaryFiles();
-  });
-
-  test('PDF to image encodes valid images off the UI isolate', () async {
-    final images = await const PdfToImageEngine().convert(
-      input: PdfToImageInput(
-        file: samplePdf,
-        colorMode: PdfImageColorMode.grayscale,
-        format: PdfImageFormat.jpeg,
-      ),
-      outputDirectory: Directory(p.join(dir.path, 'images')),
-    );
-
-    expect(img.decodeJpg(images.first.readAsBytesSync()), isNotNull);
-  });
 
   test('image to PDF rejects an unreadable image', () async {
     final notAnImage = file('fake.png')..writeAsStringSync('not an image');
@@ -73,40 +35,5 @@ void main() {
       throwsA(isA<InvalidImageFailure>()),
     );
     expect(file('out.pdf').existsSync(), isFalse);
-  });
-
-  group('cancellation', () {
-    test('PDF to image reports progress up to completion', () async {
-      final progress = <double>[];
-
-      await const PdfToImageEngine().convert(
-        input: PdfToImageInput(file: samplePdf, dpi: 72),
-        outputDirectory: Directory(p.join(dir.path, 'images')),
-        context: TaskContext(onProgress: progress.add),
-      );
-
-      expect(progress.first, 0);
-      expect(progress.last, 1);
-      expect(progress, orderedEquals([...progress]..sort()));
-    });
-
-    test('declining to overwrite leaves existing images untouched', () async {
-      final outputDirectory = Directory(p.join(dir.path, 'images'))
-        ..createSync();
-      final existing = File(p.join(outputDirectory.path, 'sample_page_1.png'))
-        ..writeAsStringSync('keep me');
-
-      await expectLater(
-        const PdfToImageEngine().convert(
-          input: PdfToImageInput(file: samplePdf, dpi: 72),
-          outputDirectory: outputDirectory,
-          confirmOverwrite: (_) async => false,
-        ),
-        throwsA(isA<CancelledFailure>()),
-      );
-
-      expect(existing.readAsStringSync(), 'keep me');
-      expect(outputDirectory.listSync(), hasLength(1));
-    });
   });
 }
