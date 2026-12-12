@@ -6,21 +6,13 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
 import 'package:velin/core/isolate/run_in_background.dart';
 import 'package:velin/core/task/task_context.dart';
+import 'package:velin/features/tools/sub_features/compress_pdf/domain/domain.dart';
 
-class CompressPdfInput {
-  const CompressPdfInput({required this.file, this.compressionLevel = 75})
-    : assert(
-        compressionLevel >= 0 && compressionLevel <= 100,
-        'compressionLevel must be 0-100',
-      );
+/// [CompressPdfEngine] on pdf_cos, run on a background isolate.
+final class PdfCompressPdfEngine implements CompressPdfEngine {
+  const PdfCompressPdfEngine();
 
-  final File file;
-  final int compressionLevel;
-}
-
-class CompressPdfEngine {
-  const CompressPdfEngine();
-
+  @override
   Future<File> compress({
     required CompressPdfInput input,
     required File outputFile,

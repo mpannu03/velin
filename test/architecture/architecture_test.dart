@@ -67,8 +67,6 @@ const _layerAllowList = {
   'lib/features/tools/sub_features/add_watermark/view/add_watermark_viewmodel.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/add_watermark/widgets/style_editor.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/add_watermark/widgets/watermark_content_editor.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/compress_pdf/bloc/compress_pdf_cubit.dart -> lib/engine/engine.dart',
-  'lib/features/tools/sub_features/compress_pdf/bloc/compress_pdf_input.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_cubit.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_input.dart -> lib/engine/engine.dart',
   'lib/features/tools/sub_features/image_to_pdf/bloc/image_to_pdf_state.dart -> lib/engine/engine.dart',

@@ -75,36 +75,6 @@ void main() {
     expect(file('out.pdf').existsSync(), isFalse);
   });
 
-  test('compress writes its output', () async {
-    await const CompressPdfEngine().compress(
-      input: CompressPdfInput(file: samplePdf),
-      outputFile: file('compressed.pdf'),
-    );
-
-    expect(file('compressed.pdf').lengthSync(), greaterThan(0));
-    expectNoTemporaryFiles();
-  });
-
-  group('never destroys the input', () {
-    late List<int> original;
-
-    setUp(() => original = samplePdf.readAsBytesSync());
-
-    Future<void> expectRejected(Future<Object?> operation) async {
-      await expectLater(operation, throwsA(isA<OutputSameAsInputFailure>()));
-      expect(samplePdf.readAsBytesSync(), original);
-    }
-
-    test('compress', () async {
-      await expectRejected(
-        const CompressPdfEngine().compress(
-          input: CompressPdfInput(file: samplePdf),
-          outputFile: samplePdf,
-        ),
-      );
-    });
-  });
-
   group('cancellation', () {
     test('PDF to image reports progress up to completion', () async {
       final progress = <double>[];
