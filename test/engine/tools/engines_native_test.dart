@@ -77,38 +77,14 @@ void main() {
     expect(file('out.pdf').existsSync(), isFalse);
   });
 
-  test('compress and rotate write their outputs', () async {
+  test('compress writes its output', () async {
     await const CompressPdfEngine().compress(
       input: CompressPdfInput(file: samplePdf),
       outputFile: file('compressed.pdf'),
     );
-    await const RotatePdfEngine().rotate(
-      inputFile: samplePdf,
-      outputFile: file('rotated.pdf'),
-      degrees: 90,
-    );
 
-    for (final name in ['compressed.pdf', 'rotated.pdf']) {
-      expect(file(name).lengthSync(), greaterThan(0), reason: name);
-    }
+    expect(file('compressed.pdf').lengthSync(), greaterThan(0));
     expectNoTemporaryFiles();
-  });
-
-  test('rotate rejects page numbers beyond the document', () async {
-    await expectLater(
-      const RotatePdfEngine().rotate(
-        inputFile: samplePdf,
-        outputFile: file('rotated.pdf'),
-        degrees: 90,
-        selection: const PageSelectionParser().parse('9'),
-      ),
-      // Engines may throw the raw selection error; the task boundary maps it.
-      throwsA(
-        predicate<Object>(
-          (error) => mapError(error, null) is InvalidPageSelectionFailure,
-        ),
-      ),
-    );
   });
 
   group('never destroys the input', () {
@@ -140,18 +116,11 @@ void main() {
       );
     });
 
-    test('compress, rotate and extract', () async {
+    test('compress and extract', () async {
       await expectRejected(
         const CompressPdfEngine().compress(
           input: CompressPdfInput(file: samplePdf),
           outputFile: samplePdf,
-        ),
-      );
-      await expectRejected(
-        const RotatePdfEngine().rotate(
-          inputFile: samplePdf,
-          outputFile: samplePdf,
-          degrees: 90,
         ),
       );
       await expectRejected(
