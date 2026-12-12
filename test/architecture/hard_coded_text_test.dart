@@ -39,8 +39,8 @@ const _allowList = {
   "lib/features/tools/sub_features/extract_pdf/presentation/layout/extract_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/image_to_pdf/layout/image_to_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/merge_pdf/presentation/layout/merge_pdf_mobile_layout.dart: 'Mobile Layout'",
-  "lib/features/tools/sub_features/pdf_to_image/layout/pdf_to_image_mobile_layout.dart: 'Mobile Layout'",
-  r"lib/features/tools/sub_features/pdf_to_image/widgets/resolution_editor.dart: '$dpi DPI'",
+  "lib/features/tools/sub_features/pdf_to_image/presentation/layout/pdf_to_image_mobile_layout.dart: 'Mobile Layout'",
+  r"lib/features/tools/sub_features/pdf_to_image/presentation/widgets/resolution_editor.dart: '$dpi DPI'",
   "lib/features/tools/sub_features/rotate_pdf/presentation/layout/rotate_pdf_mobile_layout.dart: 'Mobile Layout'",
   "lib/features/tools/sub_features/split_pdf/presentation/layout/split_pdf_mobile_layout.dart: 'Mobile Layout'",
 };

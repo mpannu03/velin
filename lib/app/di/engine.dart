@@ -6,6 +6,7 @@ import 'package:velin/features/tools/sub_features/decrypt_pdf/data/pdf_decrypt_p
 import 'package:velin/features/tools/sub_features/encrypt_pdf/data/pdf_encrypt_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/data/pdf_extract_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/data/pdf_merge_pdf_engine.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/data/pdf_pdf_to_image_engine.dart';
 import 'package:velin/features/tools/sub_features/rotate_pdf/data/pdf_rotate_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/split_pdf/data/pdf_split_pdf_engine.dart';
 import 'package:velin/features/tools/tools.dart';
@@ -21,7 +22,7 @@ void registerEngineDependencies() {
 
   getIt.registerLazySingleton<RotatePdfEngine>(PdfRotatePdfEngine.new);
 
-  getIt.registerLazySingleton<PdfToImageEngine>(PdfToImageEngine.new);
+  getIt.registerLazySingleton<PdfToImageEngine>(PdfPdfToImageEngine.new);
 
   getIt.registerLazySingleton<ImageToPdfEngine>(ImageToPdfEngine.new);
 
