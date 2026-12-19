@@ -11,7 +11,11 @@ class DictionaryState extends Equatable {
   final DictionaryEntry? result;
   final bool isLoading;
 
-  DictionaryState copyWith({Object? query, Object? result, bool? isLoading}) {
+  DictionaryState copyWith({
+    Object? query = unset,
+    Object? result = unset,
+    bool? isLoading,
+  }) {
     return DictionaryState(
       query: copyNullable(query, this.query),
       result: copyNullable(result, this.result),
