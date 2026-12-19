@@ -92,36 +92,50 @@ class _OutputFilePickerState extends State<OutputFilePicker> {
                   left: AppSpacing.md,
                   right: AppSpacing.xs,
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.folder_outlined,
-                      size: 16,
-                      color: colors.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Tooltip(
-                        message: _hasDirectory ? widget.directoryPath! : '',
-                        child: Text(
-                          _hasDirectory
-                              ? widget.directoryPath!
-                              : l10n.toolsChooseOutputFolder,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: _hasDirectory
-                                ? colors.onSurface
-                                : colors.onSurfaceVariant,
+                // The button takes at most half the row, so a large text
+                // scale or a long translation shortens its label instead of
+                // pushing the row past its edge.
+                child: LayoutBuilder(
+                  builder: (context, constraints) => Row(
+                    children: [
+                      Icon(
+                        Icons.folder_outlined,
+                        size: 16,
+                        color: colors.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Tooltip(
+                          message: _hasDirectory ? widget.directoryPath! : '',
+                          child: Text(
+                            _hasDirectory
+                                ? widget.directoryPath!
+                                : l10n.toolsChooseOutputFolder,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: _hasDirectory
+                                  ? colors.onSurface
+                                  : colors.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    TextButton(
-                      onPressed: widget.onChooseFolder,
-                      child: Text(l10n.toolsChooseFolder),
-                    ),
-                  ],
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: constraints.maxWidth / 2,
+                        ),
+                        child: TextButton(
+                          onPressed: widget.onChooseFolder,
+                          child: Text(
+                            l10n.toolsChooseFolder,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
