@@ -87,9 +87,11 @@ jobs:
       - name: Coverage floor
         run: dart tool/check_coverage.dart
 
-      # Reports only; the floor above is the gate. Pull requests from forks
-      # get no OIDC token, so a failed upload never fails the job.
+      # Reports only; the floor above is the gate. A failed upload never
+      # fails the job: fork pull requests get no OIDC token, and GitHub's
+      # token service can time out before fail_ci_if_error applies.
       - name: Upload coverage
+        continue-on-error: true
         uses: codecov/codecov-action@v7
         with:
           files: coverage/lcov.info
@@ -157,7 +159,9 @@ jobs:
         run: flutter test --tags pdfium test/engine --coverage
 
       # The engine code these tests reach shows as untested without them.
+      # Reports only, like the unit coverage upload.
       - name: Upload native engine coverage
+        continue-on-error: true
         if: matrix.target == 'linux'
         uses: codecov/codecov-action@v7
         with:
