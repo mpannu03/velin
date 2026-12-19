@@ -32,12 +32,16 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     }
   });
 
-  // Golden tests: CI compares the platform-independent CI goldens; a
-  // developer's machine also draws readable platform goldens to look at.
+  // Golden tests compare only the committed, platform-independent CI
+  // goldens. Readable platform goldens are git-ignored, so they are drawn
+  // only by `--update-goldens` on a developer's machine, for review;
+  // comparing them would fail on any fresh clone.
   final isCi = Platform.environment.containsKey('CI');
   await AlchemistConfig.runWithConfig(
     config: AlchemistConfig(
-      platformGoldensConfig: PlatformGoldensConfig(enabled: !isCi),
+      platformGoldensConfig: PlatformGoldensConfig(
+        enabled: autoUpdateGoldenFiles && !isCi,
+      ),
       ciGoldensConfig: const CiGoldensConfig(diffThreshold: _ciDiffThreshold),
     ),
     run: testMain,
