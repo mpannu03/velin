@@ -10,20 +10,23 @@ issue before starting something from **Next** or **Later**.
 
 Make views testable on their own.
 
-- Split each page's ViewModel into data and Actions
-  ([#44](https://github.com/mpannu03/velin/issues/44)), one PR per page, `merge_pdf` first as the template
-- Then golden (screenshot) tests with alchemist
+- Golden (screenshot) tests with alchemist
   ([#29](https://github.com/mpannu03/velin/issues/29))
+- An architecture test that views take only a data ViewModel and Actions
+  ([#96](https://github.com/mpannu03/velin/issues/96), needs a decision on
+  the document viewer slot)
+- Decrypting an unencrypted PDF should fail, not succeed
+  ([#72](https://github.com/mpannu03/velin/issues/72))
 
 ## Next
 
 - Clear the architecture allow-lists
   ([#45](https://github.com/mpannu03/velin/issues/45)) and hard-coded text
   ([#46](https://github.com/mpannu03/velin/issues/46))
+- Value equality for the document capability types
+  ([#95](https://github.com/mpannu03/velin/issues/95))
 - Editor settings, dependency check and line endings
   ([#47](https://github.com/mpannu03/velin/issues/47))
-- Decrypting an unencrypted PDF should fail, not succeed
-  ([#72](https://github.com/mpannu03/velin/issues/72))
 
 ## Later
 
@@ -45,5 +48,7 @@ Make views testable on their own.
   ([#42](https://github.com/mpannu03/velin/issues/42))
 - Each PDF tool owns its engine contract and implementation
   ([#43](https://github.com/mpannu03/velin/issues/43))
+- Each page's ViewModel split into data and Actions
+  ([#44](https://github.com/mpannu03/velin/issues/44))
 - Stable failure codes and `equatable` for value equality
   ([#48](https://github.com/mpannu03/velin/issues/48))
