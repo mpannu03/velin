@@ -25,14 +25,14 @@ final _actions = DocumentWorkspaceActions(
 );
 
 final _bookmarks = [
-  Bookmark(id: '1', title: 'Introduction', page: 1),
-  Bookmark(
+  const Bookmark(id: '1', title: 'Introduction', page: 1),
+  const Bookmark(
     id: '2',
     title: 'Results',
     page: 4,
     children: [Bookmark(id: '2.1', title: 'Revenue', page: 5)],
   ),
-  Bookmark(id: '3', title: 'Appendix', page: 9),
+  const Bookmark(id: '3', title: 'Appendix', page: 9),
 ];
 
 DocumentWorkspaceViewModel _viewModel({WorkspacePanel? selectedPanel}) {
