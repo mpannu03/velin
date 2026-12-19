@@ -15,7 +15,7 @@ class ResponsiveLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (appPlatform == AppPlatform.desktop) {
+    if (appPlatformOf(Theme.of(context).platform) == AppPlatform.desktop) {
       return desktop;
     }
 

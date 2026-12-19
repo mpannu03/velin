@@ -92,4 +92,20 @@ void main() {
       await resetViewSize(tester);
     },
   );
+
+  testWidgets('follows the theme platform, not only the host', (tester) async {
+    // Tests run as Android; a desktop theme picks the desktop layout.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(platform: TargetPlatform.linux),
+        home: const ResponsiveLayout(
+          desktop: Text('Desktop'),
+          mobilePortrait: Text('Mobile Portrait'),
+        ),
+      ),
+    );
+
+    expect(find.text('Desktop'), findsOneWidget);
+    expect(find.text('Mobile Portrait'), findsNothing);
+  });
 }

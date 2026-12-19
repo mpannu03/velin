@@ -376,6 +376,36 @@ Tests should focus on behavior rather than implementation details.
 
 When fixing a bug, a regression test is encouraged whenever practical.
 
+### Golden tests
+
+Golden (screenshot) tests catch visual regressions in each screen. They use
+[alchemist](https://pub.dev/packages/alchemist) and draw a page's
+`*_view.dart` from a hand-built ViewModel and fake Actions: no bloc, no
+mocks.
+
+* Write them with `viewGoldenTest` from `test/helpers/golden.dart`, in
+  `<view>_golden_test.dart` next to the view's other tests. One call draws
+  a view state in light and dark, at text scale 1.0 and 1.5, in a desktop
+  window.
+* Keep inputs fixed: no `DateTime.now()` (use dates older than five weeks,
+  which show as a date), no real files.
+* Only the CI goldens (`goldens/ci/`) are committed. They draw text as
+  blocks, so they match on Windows, macOS and Linux. Your machine also
+  draws readable `goldens/<platform>/` images to look at; git ignores them.
+* CI goldens pass when up to 0.02% of pixels differ (`_ciDiffThreshold` in
+  `test/flutter_test_config.dart`): operating systems round fractional text
+  widths differently, leaving 1px slivers. Anything visible changes far
+  more and still fails. Don't raise it to make a test pass.
+  A view that measurably needs more passes `ciDiffThreshold` to
+  `viewGoldenTest`, with the measured reason next to it (today only the
+  document workspace: its centred toolbar shifts 1px between systems).
+* After an intended visual change, update them deliberately with
+  `flutter test --tags golden --update-goldens` and commit the new images;
+  reviewers check the image diff in the pull request.
+* When a golden fails, its `failures/` folder (git-ignored) holds the
+  expected, actual and difference images. In CI, download the
+  `golden-failures` artifact from the run.
+
 ## Code Style
 
 Follow the existing Dart and Flutter conventions used throughout the repository.

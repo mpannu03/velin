@@ -49,3 +49,11 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Golden tests: only the CI goldens (goldens/ci/) are committed. Readable
+# platform goldens are for local review, and failures/ holds the diffs of a
+# failed run.
+**/goldens/macos/
+**/goldens/linux/
+**/goldens/windows/
+**/failures/

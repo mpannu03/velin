@@ -1,10 +1,12 @@
+import 'package:equatable/equatable.dart';
+
 abstract interface class AnnotationCapability {
   Future<List<Annotation>> get annotations;
 
   void goto(Annotation annotation);
 }
 
-class Annotation {
+class Annotation extends Equatable {
   const Annotation({
     required this.id,
     required this.pageNumber,
@@ -20,4 +22,14 @@ class Annotation {
   final String? content;
   final String? creationDate;
   final int pageNumber;
+
+  @override
+  List<Object?> get props => [
+    id,
+    title,
+    subject,
+    content,
+    creationDate,
+    pageNumber,
+  ];
 }
