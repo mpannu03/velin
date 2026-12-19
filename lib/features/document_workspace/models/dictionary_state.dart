@@ -1,4 +1,7 @@
-part of 'document_workspace_bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
+import 'package:velin/services/dictionary/dictionary.dart';
 
 @immutable
 class DictionaryState extends Equatable {
