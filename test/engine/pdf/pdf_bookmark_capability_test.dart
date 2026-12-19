@@ -80,7 +80,7 @@ void main() {
   });
 
   test('goes to the bookmark page', () {
-    final bookmark = Bookmark(id: '0', title: 'Chapter 1', page: 5);
+    const bookmark = Bookmark(id: '0', title: 'Chapter 1', page: 5);
 
     capability.goto(bookmark);
 
