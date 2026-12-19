@@ -53,6 +53,12 @@ DocumentWorkspaceViewModel _viewModel({WorkspacePanel? selectedPanel}) {
   );
 }
 
+/// The toolbar's middle group is centred, and its width includes text with
+/// fractional widths: Linux rounds the centre 1px differently from Windows,
+/// so the whole group shifts by a pixel (282 pixels, 0.028%, measured on
+/// CI). 0.05% absorbs that shift; anything larger still fails.
+const _ciDiffThreshold = 0.0005;
+
 /// Stands in for the engine's page viewer, which needs pdfium.
 const _documentViewer = ColoredBox(color: Color(0xFF9E9E9E));
 
@@ -65,6 +71,7 @@ void main() {
       actions: _actions,
       documentViewer: _documentViewer,
     ),
+    ciDiffThreshold: _ciDiffThreshold,
   );
 
   viewGoldenTest(
@@ -75,5 +82,6 @@ void main() {
       actions: _actions,
       documentViewer: _documentViewer,
     ),
+    ciDiffThreshold: _ciDiffThreshold,
   );
 }
