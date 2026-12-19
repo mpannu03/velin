@@ -24,9 +24,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('pdf-to-image-dpi')));
       await tester.pumpAndSettle();
 
-      for (final dpi in PdfToImageToolInput.supportedDpi.where(
-        (d) => d != 300,
-      )) {
+      for (final dpi in PdfToImageInput.supportedDpi.where((d) => d != 300)) {
         expect(find.text('$dpi DPI'), findsOneWidget);
       }
     });
@@ -65,10 +63,7 @@ void main() {
       );
 
       expect(dropdown.value, 150);
-      expect(
-        dropdown.items,
-        hasLength(PdfToImageToolInput.supportedDpi.length),
-      );
+      expect(dropdown.items, hasLength(PdfToImageInput.supportedDpi.length));
     });
 
     testWidgets('forwards DPI changes', (tester) async {

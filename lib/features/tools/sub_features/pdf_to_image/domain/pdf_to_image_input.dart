@@ -27,6 +27,9 @@ class PdfToImageInput extends Equatable {
     this.quality = 90,
   });
 
+  /// The resolutions the engine accepts, lowest first.
+  static const supportedDpi = [72, 150, 300, 600];
+
   final File file;
   final PageSelection? selection;
   final PdfImageFormat format;
