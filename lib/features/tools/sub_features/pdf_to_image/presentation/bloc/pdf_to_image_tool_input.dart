@@ -26,9 +26,6 @@ class PdfToImageToolInput extends Equatable {
     this.quality = 90,
   });
 
-  /// Resolutions accepted by [PdfToImageEngine].
-  static const supportedDpi = [72, 150, 300, 600];
-
   final String filePath;
   final PdfToImagePageScope scope;
 

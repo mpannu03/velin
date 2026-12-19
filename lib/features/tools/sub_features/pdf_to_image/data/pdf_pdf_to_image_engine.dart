@@ -16,8 +16,6 @@ import 'package:velin/features/tools/sub_features/pdf_to_image/domain/domain.dar
 final class PdfPdfToImageEngine implements PdfToImageEngine {
   const PdfPdfToImageEngine();
 
-  static const _supportedDpi = {72, 150, 300, 600};
-
   @override
   Future<List<File>> convert({
     required PdfToImageInput input,
@@ -25,7 +23,7 @@ final class PdfPdfToImageEngine implements PdfToImageEngine {
     TaskContext? context,
     OverwriteConfirmation? confirmOverwrite,
   }) async {
-    if (!_supportedDpi.contains(input.dpi)) {
+    if (!PdfToImageInput.supportedDpi.contains(input.dpi)) {
       throw ArgumentError.value(
         input.dpi,
         'dpi',
