@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:velin/features/tools/bloc/tool_task_handle.dart';
+import 'package:velin/features/tools/models/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class MockImageToPdfCubit extends MockCubit<ImageToPdfState>

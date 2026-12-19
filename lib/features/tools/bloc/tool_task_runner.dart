@@ -7,12 +7,12 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/core/task/task.dart';
-import 'package:velin/features/tools/bloc/tool_task_handle.dart';
+import 'package:velin/features/tools/models/tool_task_handle.dart';
 import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/extensions/app_failure_ext.dart';
 
-export 'tool_task_handle.dart';
+export 'package:velin/features/tools/models/tool_task_handle.dart';
 
 /// Shared plumbing for the PDF tool cubits: file pickers, running the
 /// operation as a background task, and telling the user how it went.
