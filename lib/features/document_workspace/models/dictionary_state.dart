@@ -1,4 +1,7 @@
-part of 'document_workspace_bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
+import 'package:velin/core/copy_with/copy_with.dart';
+import 'package:velin/services/dictionary/dictionary.dart';
 
 @immutable
 class DictionaryState extends Equatable {
@@ -8,7 +11,11 @@ class DictionaryState extends Equatable {
   final DictionaryEntry? result;
   final bool isLoading;
 
-  DictionaryState copyWith({Object? query, Object? result, bool? isLoading}) {
+  DictionaryState copyWith({
+    Object? query = unset,
+    Object? result = unset,
+    bool? isLoading,
+  }) {
     return DictionaryState(
       query: copyNullable(query, this.query),
       result: copyNullable(result, this.result),
