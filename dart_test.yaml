@@ -5,3 +5,7 @@ tags:
   # locally run them with `flutter test --tags pdfium test/engine`, or skip
   # them with `flutter test --exclude-tags pdfium`.
   pdfium:
+  # Golden (screenshot) tests drawn with alchemist; see
+  # test/helpers/golden.dart. Update them with
+  # `flutter test --tags golden --update-goldens`.
+  golden:

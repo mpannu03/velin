@@ -53,7 +53,7 @@ void main() {
 
     test('sends everything else to the bloc as events', () {
       const result = TextSearchResult(index: 0, pageNumber: 1, text: 'velin');
-      final bookmark = Bookmark(id: 'b1', title: 'Intro', page: 1);
+      const bookmark = Bookmark(id: 'b1', title: 'Intro', page: 1);
       const annotation = Annotation(id: 'a1', pageNumber: 1);
 
       actions
