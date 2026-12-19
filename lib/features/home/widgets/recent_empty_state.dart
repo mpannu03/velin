@@ -51,14 +51,16 @@ class RecentEmptyState extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            Row(
-              mainAxisSize: MainAxisSize.min,
+            // Wraps rather than overflowing at large text sizes.
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
               children: [
                 TextButton(
                   onPressed: onBrowseTools,
                   child: Text(l10n.homeBrowseTools),
                 ),
-                const SizedBox(width: AppSpacing.sm),
                 HomeOpenButton(isOpening: isOpening, onPressed: onOpenDocument),
               ],
             ),
