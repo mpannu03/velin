@@ -83,6 +83,16 @@ jobs:
       - name: Test
         run: flutter test --exclude-tags pdfium --coverage
 
+      # A failed golden test leaves the expected, actual and diff images in
+      # a failures/ folder next to its test; download them from the run.
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: golden-failures
+          path: test/**/failures/
+          if-no-files-found: ignore
+
       # Unit-test line coverage may not drop below tool/coverage_floor.txt.
       - name: Coverage floor
         run: dart tool/check_coverage.dart

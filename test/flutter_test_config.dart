@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:io';
+
+import 'package:alchemist/alchemist.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:velin/core/di/injection.dart';
@@ -7,6 +10,8 @@ import 'package:velin/core/result/result.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 
 /// Runs around every test file.
+///
+/// Configures alchemist golden tests (see `test/helpers/golden.dart`).
 ///
 /// Widget tests never load pdfium, so file pickers that preview the
 /// selected PDF get a renderer that reports "no preview" right away. Tests
@@ -18,7 +23,15 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     }
   });
 
-  await testMain();
+  // Golden tests: CI compares the platform-independent CI goldens; a
+  // developer's machine also draws readable platform goldens to look at.
+  final isCi = Platform.environment.containsKey('CI');
+  await AlchemistConfig.runWithConfig(
+    config: AlchemistConfig(
+      platformGoldensConfig: PlatformGoldensConfig(enabled: !isCi),
+    ),
+    run: testMain,
+  );
 }
 
 class NoPreviewPageRenderer extends PdfPageRenderer {

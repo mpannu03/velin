@@ -54,6 +54,9 @@ dependencies or icon fonts without a reason that's been discussed first.
   (`dart tool/check_coverage.dart` after `flutter test --coverage`);
   raise the floor when coverage rises, never lower it. CI also scans for
   secrets (gitleaks) and vulnerable dependencies (OSV-Scanner).
+- Views have golden tests (`viewGoldenTest`, CONTRIBUTING.md "Golden
+  tests"). After an intended visual change, run
+  `flutter test --tags golden --update-goldens` and commit the images.
 
 ## Checks before you push
 
