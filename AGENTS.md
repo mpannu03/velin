@@ -24,6 +24,8 @@ dependencies or icon fonts without a reason that's been discussed first.
 - Dependency wiring lives only in `lib/app/di`; get_it is read only there,
   in `lib/main.dart` and in pages (`*_page.dart`).
 - Features use each other only through `lib/features/<name>/<name>.dart`.
+- A `*_view.dart` takes only `viewModel` (Equatable data, no callbacks)
+  and `actions` (callbacks).
 - Feature `widgets/`, `layout/` and `*_view.dart` are dumb: no bloc,
   `flutter_bloc` or get_it imports.
 - No hard-coded user-facing text in `Text(...)`, `hintText`, `tooltip` and
