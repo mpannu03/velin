@@ -390,8 +390,9 @@ mocks.
 * Keep inputs fixed: no `DateTime.now()` (use dates older than five weeks,
   which show as a date), no real files.
 * Only the CI goldens (`goldens/ci/`) are committed. They draw text as
-  blocks, so they match on Windows, macOS and Linux. Your machine also
-  draws readable `goldens/<platform>/` images to look at; git ignores them.
+  blocks, so they match on Windows, macOS and Linux. `--update-goldens`
+  also draws readable `goldens/<platform>/` images on your machine to look
+  at; git ignores them and normal test runs don't compare them.
 * CI goldens pass when up to 0.02% of pixels differ (`_ciDiffThreshold` in
   `test/flutter_test_config.dart`): operating systems round fractional text
   widths differently, leaving 1px slivers. Anything visible changes far
