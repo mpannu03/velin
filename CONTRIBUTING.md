@@ -392,6 +392,10 @@ mocks.
 * Only the CI goldens (`goldens/ci/`) are committed. They draw text as
   blocks, so they match on Windows, macOS and Linux. Your machine also
   draws readable `goldens/<platform>/` images to look at; git ignores them.
+* CI goldens pass when up to 0.02% of pixels differ (`_ciDiffThreshold` in
+  `test/flutter_test_config.dart`): operating systems round fractional text
+  widths differently, leaving 1px slivers. Anything visible changes far
+  more and still fails. Don't raise it to make a test pass.
 * After an intended visual change, update them deliberately with
   `flutter test --tags golden --update-goldens` and commit the new images;
   reviewers check the image diff in the pull request.
