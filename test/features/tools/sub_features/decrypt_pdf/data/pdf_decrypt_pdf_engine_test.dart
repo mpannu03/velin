@@ -70,6 +70,16 @@ void main() {
     );
   });
 
+  test('reports a document that is not encrypted', () async {
+    await expectLater(
+      engine.decrypt(
+        DecryptPdfInput(inputFile: samplePdf, outputFile: file('out.pdf')),
+      ),
+      throwsA(isA<DocumentNotEncryptedFailure>()),
+    );
+    expect(file('out.pdf').existsSync(), isFalse);
+  });
+
   test('refuses to overwrite its input', () async {
     final original = samplePdf.readAsBytesSync();
 
