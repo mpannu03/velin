@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/tools/bloc/tool_task_handle.dart';
+import 'package:velin/features/tools/models/tool_task_handle.dart';
 
 /// What every tool screen can do, next to its own actions. A tool's
 /// `*Actions` class extends this.
