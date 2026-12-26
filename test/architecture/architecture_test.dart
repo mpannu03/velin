@@ -58,17 +58,14 @@ const _maxLines = 400;
 // is fixed until it is removed here.
 
 const _layerAllowList = {
-  // Features reach engine through core contracts once these get their
-  // renderer injected (#45).
+  // Reaches engine through a core contract once its engine is injected
+  // (#45).
   'lib/features/document_workspace/view/document_workspace_page.dart -> lib/engine/engine.dart',
-  'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/engine/rendering/rendering.dart',
 };
 
 const _getItAllowList = <String>{};
 
-const _dumbWidgetAllowList = {
-  'lib/features/tools/widgets/file_selection/pdf_pages_preview.dart -> lib/core/di/injection.dart',
-};
+const _dumbWidgetAllowList = <String>{};
 
 const _fileLengthAllowList = {
   'lib/features/document_workspace/bloc/document_workspace_bloc.dart',

@@ -6,8 +6,8 @@ import 'package:alchemist/alchemist.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/error/app_failure.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/engine/rendering/rendering.dart';
 
 /// The share of pixels a CI golden may differ by and still pass: 0.02%,
 /// about 200 pixels of a 1280x800 window.
@@ -22,13 +22,12 @@ const _ciDiffThreshold = 0.0002;
 ///
 /// Configures alchemist golden tests (see `test/helpers/golden.dart`).
 ///
-/// Widget tests never load pdfium, so file pickers that preview the
-/// selected PDF get a renderer that reports "no preview" right away. Tests
-/// that need a real or scripted renderer register their own first.
+/// Widget tests never load pdfium, so tool pages get a preview renderer that
+/// reports "no preview" right away.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   setUp(() {
-    if (!getIt.isRegistered<PdfPageRenderer>()) {
-      getIt.registerSingleton<PdfPageRenderer>(NoPreviewPageRenderer());
+    if (!getIt.isRegistered<PagePreviewRenderer>()) {
+      getIt.registerSingleton<PagePreviewRenderer>(NoPreviewPageRenderer());
     }
   });
 
@@ -48,9 +47,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   );
 }
 
-class NoPreviewPageRenderer extends PdfPageRenderer {
+class NoPreviewPageRenderer implements PagePreviewRenderer {
   @override
-  Future<Result<PdfPreviewDocument>> openPreview(String path) async {
+  Future<Result<PagePreviewDocument>> openPreview(String path) async {
     return Failure(FileNotFoundFailure(path: path));
   }
 }

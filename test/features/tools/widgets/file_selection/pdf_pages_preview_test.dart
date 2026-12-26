@@ -2,9 +2,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/error/app_failure.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 
 import '../../../../helpers/helpers.dart';
@@ -14,28 +14,28 @@ import '../../../../helpers/helpers.dart';
 void main() {
   group('PdfPagesPreview', () {
     testWidgets('says so when the file cannot be previewed', (tester) async {
-      // The test-wide renderer from flutter_test_config.dart never opens.
-      await pumpApp(tester, const PdfPagesPreview(filePath: '/docs/a.pdf'));
+      await pumpApp(
+        tester,
+        PagePreviewScope(
+          renderer: _FailingPreviewRenderer(),
+          child: const PdfPagesPreview(filePath: '/docs/a.pdf'),
+        ),
+      );
       await tester.pump();
 
-      expect(
-        find.text('No preview for this file. It may be password protected.'),
-        findsOneWidget,
-      );
+      expect(_noPreview, findsOneWidget);
+    });
+
+    testWidgets('has no preview without a scope', (tester) async {
+      await pumpApp(tester, const PdfPagesPreview(filePath: '/docs/a.pdf'));
+
+      expect(_noPreview, findsOneWidget);
     });
 
     group('with a document', () {
       late _FakePreviewRenderer renderer;
 
-      setUp(() async {
-        renderer = _FakePreviewRenderer();
-        await getIt.unregister<PdfPageRenderer>();
-        getIt.registerSingleton<PdfPageRenderer>(renderer);
-      });
-
-      // flutter_test_config.dart registers its renderer again before the
-      // next test.
-      tearDown(() => getIt.unregister<PdfPageRenderer>());
+      setUp(() => renderer = _FakePreviewRenderer());
 
       Future<void> pumpPreview(
         WidgetTester tester, {
@@ -46,8 +46,11 @@ void main() {
         addTearDown(() => resetViewSize(tester));
         await pumpApp(
           tester,
-          const SingleChildScrollView(
-            child: PdfPagesPreview(filePath: '/docs/a.pdf'),
+          PagePreviewScope(
+            renderer: renderer,
+            child: const SingleChildScrollView(
+              child: PdfPagesPreview(filePath: '/docs/a.pdf'),
+            ),
           ),
         );
         // Open the document, then let the queued page renders finish.
@@ -133,17 +136,28 @@ void main() {
   });
 }
 
-class _FakePreviewRenderer extends PdfPageRenderer {
+final Finder _noPreview = find.text(
+  'No preview for this file. It may be password protected.',
+);
+
+class _FailingPreviewRenderer implements PagePreviewRenderer {
+  @override
+  Future<Result<PagePreviewDocument>> openPreview(String path) async {
+    return Failure(FileNotFoundFailure(path: path));
+  }
+}
+
+class _FakePreviewRenderer implements PagePreviewRenderer {
   int pageCount = 1;
   _FakePreviewDocument? document;
 
   @override
-  Future<Result<PdfPreviewDocument>> openPreview(String path) async {
+  Future<Result<PagePreviewDocument>> openPreview(String path) async {
     return Success(document = _FakePreviewDocument(pageCount));
   }
 }
 
-class _FakePreviewDocument implements PdfPreviewDocument {
+class _FakePreviewDocument implements PagePreviewDocument {
   _FakePreviewDocument(this.pageCount);
 
   @override
