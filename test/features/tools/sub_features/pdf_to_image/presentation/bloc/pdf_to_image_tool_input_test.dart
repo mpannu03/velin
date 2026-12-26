@@ -26,10 +26,6 @@ void main() {
       expect(input.quality, 90);
     });
 
-    test('defines supported DPI values', () {
-      expect(PdfToImageToolInput.supportedDpi, [72, 150, 300, 600]);
-    });
-
     test('supports quality for JPEG', () {
       const input = PdfToImageToolInput(
         filePath: '/documents/input.pdf',

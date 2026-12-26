@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/tools/sub_features/pdf_to_image/presentation/bloc/bloc.dart';
+import 'package:velin/features/tools/sub_features/pdf_to_image/domain/domain.dart';
 import 'package:velin/features/tools/sub_features/pdf_to_image/presentation/widgets/widgets.dart';
 import 'package:velin/features/tools/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
@@ -48,7 +48,7 @@ class ResolutionEditor extends StatelessWidget {
                 }
               },
               items: [
-                for (final dpi in PdfToImageToolInput.supportedDpi)
+                for (final dpi in PdfToImageInput.supportedDpi)
                   DropdownMenuItem(value: dpi, child: Text('$dpi DPI')),
               ],
             ),
