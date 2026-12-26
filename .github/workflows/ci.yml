@@ -1,14 +1,20 @@
 name: CI
 
-# Runs on every pull request to main, and from the Publish workflow before a
-# release is built. It runs again on main after each merge to record main's
-# coverage (unit tests from Checks, native engine tests from Linux), the base
-# Codecov compares pull requests against.
+# What runs when (docs/decisions/0003-ci-platform-jobs.md):
+# - Pull requests: Checks always; Linux unless only docs changed; Windows and
+#   macOS only when the change could behave differently there.
+# - main after each merge: Checks and Linux, which also record main's
+#   coverage, the base Codecov compares pull requests against.
+# - Every night, from the Publish workflow before a release is built, and
+#   when started by hand: everything.
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    # 20:30 UTC, away from the busy top of the hour.
+    - cron: "30 20 * * *"
   workflow_call:
   workflow_dispatch:
 
@@ -17,10 +23,65 @@ permissions:
 
 # A new push to a pull request replaces the run for the old one.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decides which platform jobs this run needs. If it fails, they all run.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    outputs:
+      linux: ${{ steps.decide.outputs.linux }}
+      windows_macos: ${{ steps.decide.outputs.windows_macos }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # A pull request is checked out as a merge commit; its first parent
+          # is main, so the diff between them is what the PR changes.
+          fetch-depth: 2
+
+      - name: Decide which platforms to test
+        id: decide
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          linux=true
+          windows_macos=true
+
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            echo "$files"
+
+            # Files that never reach the app.
+            docs='^(docs/|[^/]+\.md$|LICENSE$)'
+            # Dart code that is the same on every platform. Tool engines
+            # (data/) and the native engine tests are not. A path missing
+            # from this list runs every platform.
+            shared='^(lib/(features|shared|l10n)/|test/)'
+            native='(/data/|^test/engine/)'
+
+            if [ -n "$files" ]; then
+              rest=$(grep -vE "$docs" <<< "$files" || true)
+              if [ -z "$rest" ]; then
+                linux=false
+                windows_macos=false
+              elif ! grep -qvE "$shared" <<< "$rest" && ! grep -qE "$native" <<< "$rest"; then
+                windows_macos=false
+              fi
+            fi
+          elif [ "$EVENT" = "push" ] && [ "$REF" = "refs/heads/main" ]; then
+            windows_macos=false
+          fi
+
+          echo "linux=$linux, windows_macos=$windows_macos"
+          echo "linux=$linux" >> "$GITHUB_OUTPUT"
+          echo "windows_macos=$windows_macos" >> "$GITHUB_OUTPUT"
+
   checks:
     name: Checks
     runs-on: ubuntu-latest
@@ -112,85 +173,54 @@ jobs:
   # Every platform Velin ships on, on the same runners as the release builds:
   # the app must compile there, and the PDF engines must work against that
   # platform's native libraries. Add Android and iOS here when they ship.
-  platform:
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
+  #
+  # Separate jobs, not a matrix: a skipped job counts as passed for the
+  # required checks only when its name is fixed.
+  linux:
+    name: Linux
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.linux != 'false' }}
+    runs-on: ubuntu-22.04
     permissions:
       contents: read
-      # Codecov upload from the Linux job (see Checks).
+      # Codecov upload (see Checks).
       id-token: write
-
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Windows
-            os: windows-latest
-            target: windows
-          - name: macOS
-            os: macos-15
-            target: macos
-          - name: Linux
-            os: ubuntu-22.04
-            target: linux
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Flutter
-        uses: ./.github/actions/setup-flutter
+      - name: Platform checks
+        uses: ./.github/actions/platform-checks
         with:
-          linux-packages: desktop-file-utils xvfb
+          target: linux
 
-      - name: Build
-        run: flutter build ${{ matrix.target }} --debug
+  windows:
+    name: Windows
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.windows_macos != 'false' }}
+    runs-on: windows-latest
 
-      # flutter test does not bundle native assets on Linux and macOS (on
-      # Windows the library is found on its own), so point pdfrx at the
-      # pdfium library the build above just bundled into the app.
-      - name: Use the app's pdfium for tests
-        if: runner.os != 'Windows'
-        run: |
-          lib=$(find build -type f \( -name 'libpdfium.so' -o -name 'libpdfium.dylib' -o -name 'pdfium' \) | head -n 1)
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
 
-          if [ -z "$lib" ]; then
-            echo "::error::No pdfium library in the build output. Candidates:"
-            find build -iname '*pdfium*' | head -n 20
-            exit 1
-          fi
-
-          echo "Using $lib"
-          echo "PDFIUM_PATH=$PWD/$lib" >> "$GITHUB_ENV"
-
-      # Only the engine tests carry the pdfium tag. Pointing flutter test at
-      # test/engine keeps it from compiling the whole suite to find them.
-      - name: Engine tests against native pdfium
-        run: flutter test --tags pdfium test/engine --coverage
-
-      # The engine code these tests reach shows as untested without them.
-      # Reports only, like the unit coverage upload.
-      - name: Upload native engine coverage
-        continue-on-error: true
-        if: matrix.target == 'linux'
-        uses: codecov/codecov-action@v7
+      - name: Platform checks
+        uses: ./.github/actions/platform-checks
         with:
-          files: coverage/lcov.info
-          flags: native
-          use_oidc: true
-          fail_ci_if_error: false
+          target: windows
 
-      # Launches the real app and drives it like a user (integration_test/).
-      # Linux has no display on the runner, so it gets a virtual one.
-      - name: End-to-end tests
-        shell: bash
-        run: |
-          if [ "$RUNNER_OS" = "Linux" ]; then
-            xvfb-run -a flutter test integration_test -d linux
-          else
-            flutter test integration_test -d ${{ matrix.target }}
-          fi
+  macos:
+    name: macOS
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.windows_macos != 'false' }}
+    runs-on: macos-15
 
-      - name: Validate desktop entry
-        if: matrix.target == 'linux'
-        run: desktop-file-validate packaging/linux/velin.desktop
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Platform checks
+        uses: ./.github/actions/platform-checks
+        with:
+          target: macos

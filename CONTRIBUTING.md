@@ -88,7 +88,7 @@ dart tool/check_coverage.dart
 
 It fails when unit-test line coverage drops below `tool/coverage_floor.txt`. When your change raises coverage, raise the floor in the same pull request; never lower it.
 
-Tests tagged `pdfium` load the real native PDF libraries. Run them with `flutter test --tags pdfium test/engine`; CI runs them on Windows, macOS and Linux.
+Tests tagged `pdfium` load the real native PDF libraries. Run them with `flutter test --tags pdfium test/engine`; CI runs them on Windows, macOS and Linux (see [Continuous Integration](#continuous-integration) for when).
 
 End-to-end tests in `integration_test/` launch the real app and drive it like a user (open a PDF, page and zoom, run a tool). They build the app first, so close any running Velin, then run them on your desktop:
 
@@ -96,7 +96,7 @@ End-to-end tests in `integration_test/` launch the real app and drive it like a 
 flutter test integration_test -d windows   # or -d macos, -d linux
 ```
 
-They keep all app data in a temporary folder and fake only the native file dialogs (see `integration_test/helpers/velin_app.dart`). CI runs them on every platform. Group new ones by area, one file per area.
+They keep all app data in a temporary folder and fake only the native file dialogs (see `integration_test/helpers/velin_app.dart`). CI runs them on every platform (see [Continuous Integration](#continuous-integration) for when). Group new ones by area, one file per area.
 
 Check for copy-pasted code (needs Node.js; CI runs it too):
 
@@ -425,12 +425,13 @@ Velin intentionally avoids unnecessary code generation and abstraction layers. N
 
 ## Continuous Integration
 
-Every pull request runs the `CI` workflow:
+Every pull request runs the `CI` workflow. How much of it depends on what changed ([ADR 0003](docs/decisions/0003-ci-platform-jobs.md)):
 
-* **Checks**: formatting, `flutter analyze`, `bloc lint` and the unit and widget tests.
-* **Windows**, **macOS** and **Linux**: a debug build of the app on that platform and the `pdfium` engine tests against its native libraries.
+* **Checks**, always: formatting, `flutter analyze`, `bloc lint` and the unit and widget tests.
+* **Linux**, unless only documentation changed: a debug build of the app, the `pdfium` engine tests against the native libraries, and the end-to-end tests.
+* **Windows** and **macOS**: the same as Linux, when the change could behave differently there. They are skipped when it only touches `lib/features`, `lib/shared`, `lib/l10n`, tests or documentation, except a tool's `data/` engine and `test/engine`.
 
-All of them must pass before a pull request can be merged. The branch does not have to be up to date with `main`: CI runs again on `main` after every merge and reports a break there. Releases run the same workflow before building the installers.
+A skipped job counts as passed; all the others must pass before a pull request can be merged. The branch does not have to be up to date with `main`: Checks and Linux run again on `main` after every merge and report a break there. Every platform is tested on `main` each night and before the installers of a release are built. To run everything on a branch, start the `CI` workflow by hand from the Actions tab.
 
 ## Pull Requests
 

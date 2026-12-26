@@ -15,3 +15,4 @@ Propose a new record in a pull request; merging it accepts the decision.
 | --- | --- | --- |
 | [0001](0001-layer-architecture.md) | Layer architecture: contracts in core, features own their code | Accepted (amended by 0002) |
 | [0002](0002-run-in-background-in-core.md) | `runInBackground` lives in `core` | Accepted |
+| [0003](0003-ci-platform-jobs.md) | CI tests Windows and macOS when a change can affect them, and every night | Accepted |
