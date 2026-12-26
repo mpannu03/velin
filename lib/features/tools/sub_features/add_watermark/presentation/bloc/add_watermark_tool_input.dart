@@ -96,9 +96,6 @@ class AddWatermarkToolInput {
     '#D6336C',
   ];
 
-  /// A six-digit hexadecimal color, with or without the leading `#`.
-  static final colorHexPattern = RegExp(r'^#?[0-9a-fA-F]{6}$');
-
   final String filePath;
   final String outputFilePath;
 
@@ -149,7 +146,7 @@ class AddWatermarkToolInput {
       : imageFilePath != null && imageFilePath!.trim().isNotEmpty;
 
   /// True when [colorHex] can be handed to the engine.
-  bool get hasValidColor => colorHexPattern.hasMatch(colorHex.trim());
+  bool get hasValidColor => isHexColor(colorHex);
 
   /// Parsed page selection, or `null` when every page is watermarked.
   ///
@@ -229,10 +226,4 @@ extension AddWatermarkMapper on AddWatermarkToolInput {
       selection: parsedSelection,
     );
   }
-}
-
-/// Strips the optional leading `#` so the engine always receives the six
-/// digits it expects.
-String normalizeHexColor(String value) {
-  return value.trim().replaceFirst('#', '').toUpperCase();
 }

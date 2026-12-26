@@ -25,8 +25,8 @@ const _exceptions = {
   'lib/core/error/global_error_handlers.dart: Color(0x14808080)',
   'lib/core/error/global_error_handlers.dart: Color(0xFF808080)',
   // Watermark colours are user content, not app styling.
-  'lib/features/tools/sub_features/add_watermark/utils.dart: Colors.black',
-  'lib/features/tools/sub_features/add_watermark/utils.dart: Colors.white',
+  'lib/features/tools/sub_features/add_watermark/presentation/widgets/watermark_color.dart: Colors.black',
+  'lib/features/tools/sub_features/add_watermark/presentation/widgets/watermark_color.dart: Colors.white',
 };
 
 /// Existing debt. May only shrink: fix the literal with a token, then remove

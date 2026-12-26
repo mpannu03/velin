@@ -75,9 +75,7 @@ const _fileLengthAllowList = {
   'lib/features/document_workspace/widgets/panel/dictionary_panel.dart',
 };
 
-const _featureShapeAllowList = {
-  'lib/features/tools/sub_features/add_watermark/utils.dart',
-};
+const _featureShapeAllowList = <String>{};
 
 void main() {
   final files = scanLib();

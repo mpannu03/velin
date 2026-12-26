@@ -84,8 +84,7 @@ class AddWatermarkState extends Equatable {
       : imageFilePath != null && imageFilePath!.trim().isNotEmpty;
 
   /// A malformed color can still be typed, but the tool stays disabled.
-  bool get hasValidColor =>
-      AddWatermarkToolInput.colorHexPattern.hasMatch(colorHex.trim());
+  bool get hasValidColor => isHexColor(colorHex);
 
   bool get canApplyWatermark =>
       hasInputFile &&

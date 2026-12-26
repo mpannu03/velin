@@ -247,18 +247,4 @@ void main() {
       expect(mapped.layer, WatermarkLayer.background);
     });
   });
-
-  group('normalizeHexColor', () {
-    test('removes hash and normalizes case', () {
-      expect(normalizeHexColor('#ff00aa'), 'FF00AA');
-    });
-
-    test('handles bare hexadecimal color', () {
-      expect(normalizeHexColor('ff00aa'), 'FF00AA');
-    });
-
-    test('trims surrounding whitespace', () {
-      expect(normalizeHexColor('  #ff00aa  '), 'FF00AA');
-    });
-  });
 }

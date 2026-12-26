@@ -6,5 +6,6 @@ export 'image_watermark_editor.dart';
 export 'label_slider.dart';
 export 'selected_image_row.dart';
 export 'style_editor.dart';
+export 'watermark_color.dart';
 export 'watermark_content_editor.dart';
 export 'watermark_text_editor.dart';
