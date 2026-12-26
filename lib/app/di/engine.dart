@@ -1,5 +1,6 @@
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/add_watermark/data/pdf_add_watermark_engine.dart';
@@ -15,7 +16,9 @@ import 'package:velin/features/tools/sub_features/split_pdf/data/pdf_split_pdf_e
 import 'package:velin/features/tools/tools.dart';
 
 void registerEngineDependencies() {
-  getIt.registerLazySingleton<DocumentEngineFactory>(DocumentEngineFactory.new);
+  getIt.registerLazySingleton<DocumentEngineFactory>(
+    DocumentEngineFactoryImpl.new,
+  );
 
   getIt.registerLazySingleton<MergePdfEngine>(PdfMergePdfEngine.new);
 

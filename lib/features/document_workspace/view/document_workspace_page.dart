@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
-import 'package:velin/engine/engine.dart';
 import 'package:velin/features/document_workspace/bloc/bloc.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view.dart';
