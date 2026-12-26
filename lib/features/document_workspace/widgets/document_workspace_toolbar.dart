@@ -131,9 +131,12 @@ class _Navigation extends StatelessWidget {
           onPressed: actions.zoomOut,
         ),
         SizedBox(
-          width: 48,
+          // Fixed, so the buttons do not move as the zoom changes, but
+          // scaled with the text so the label fits on one line.
+          width: MediaQuery.textScalerOf(context).scale(48),
           child: Text(
             getPercentagefromDouble(viewModel.currentZoom),
+            maxLines: 1,
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium,
           ),

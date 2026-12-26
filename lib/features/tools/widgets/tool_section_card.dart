@@ -53,8 +53,9 @@ class ToolSectionHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return SizedBox(
-      height: 32,
+    return ConstrainedBox(
+      // A minimum, so the row grows with the system text scale.
+      constraints: const BoxConstraints(minHeight: 32),
       child: Row(
         children: [
           // The title gives way (with an ellipsis) before the trailing
