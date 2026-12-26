@@ -1,11 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
+import 'package:velin/features/tools/widgets/file_selection/page_preview_scope.dart';
 
 /// Connects a tool screen to its cubit.
 ///
 /// Provides the cubit from [create], builds the screen's actions once with
 /// [actions], and rebuilds [view] only when the ViewModel that [viewModel]
-/// derives from the state changes (ViewModels compare by value).
+/// derives from the state changes (ViewModels compare by value). Also gives
+/// the file pickers in it their page previews ([PagePreviewScope]).
 class ToolBlocPage<C extends BlocBase<S>, S, VM, A> extends StatelessWidget {
   const ToolBlocPage({
     required this.create,
@@ -22,9 +26,12 @@ class ToolBlocPage<C extends BlocBase<S>, S, VM, A> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<C>(
-      create: (_) => create(),
-      child: _ToolBlocBody<C, S, VM, A>(page: this),
+    return PagePreviewScope(
+      renderer: getIt<PagePreviewRenderer>(),
+      child: BlocProvider<C>(
+        create: (_) => create(),
+        child: _ToolBlocBody<C, S, VM, A>(page: this),
+      ),
     );
   }
 }

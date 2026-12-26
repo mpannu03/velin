@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/core/result/result.dart';
-import 'package:velin/engine/rendering/rendering.dart';
+import 'package:velin/features/tools/widgets/file_selection/page_preview_scope.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
@@ -13,6 +13,7 @@ import 'package:velin/shared/theme/theme.dart';
 ///
 /// Only the first [maxPages] pages are rendered, small, to keep memory low
 /// on long documents; the rest are summed up in a "+N more pages" line.
+/// The pages come from the renderer in the [PagePreviewScope] above.
 class PdfPagesPreview extends StatefulWidget {
   const PdfPagesPreview({required this.filePath, super.key});
 
@@ -26,7 +27,7 @@ class PdfPagesPreview extends StatefulWidget {
 }
 
 class _PdfPagesPreviewState extends State<PdfPagesPreview> {
-  PdfPreviewDocument? _document;
+  PagePreviewDocument? _document;
   bool _failed = false;
 
   @override
@@ -54,7 +55,13 @@ class _PdfPagesPreviewState extends State<PdfPagesPreview> {
   Future<void> _open() async {
     final path = widget.filePath;
 
-    final result = await getIt<PdfPageRenderer>().openPreview(path);
+    final renderer = PagePreviewScope.maybeRead(context);
+    if (renderer == null) {
+      _failed = true;
+      return;
+    }
+
+    final result = await renderer.openPreview(path);
     if (!mounted || path != widget.filePath) {
       if (result case Success(:final data)) await data.dispose();
       return;
@@ -131,7 +138,7 @@ class _PdfPagesPreviewState extends State<PdfPagesPreview> {
 class _PageThumbnail extends StatefulWidget {
   const _PageThumbnail({required this.document, required this.page, super.key});
 
-  final PdfPreviewDocument document;
+  final PagePreviewDocument document;
   final int page;
 
   @override

@@ -2,14 +2,13 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:pdfrx_engine/pdfrx_engine.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
 
-/// An open document that renders small page images for on-screen previews,
-/// e.g. the page grid next to a tool form.
+/// The pdfium-backed [PagePreviewDocument].
 ///
 /// Renders run one at a time, in the order they were asked for, so a long
-/// grid never floods pdfium. Call [dispose] when the preview goes away;
-/// renders still queued then resolve to null.
-class PdfPreviewDocument {
+/// grid never floods pdfium.
+class PdfPreviewDocument implements PagePreviewDocument {
   PdfPreviewDocument._(this._document);
 
   static Future<PdfPreviewDocument> open(String path) async {
@@ -20,16 +19,16 @@ class PdfPreviewDocument {
   Future<void> _queue = Future.value();
   bool _disposed = false;
 
+  @override
   int get pageCount => _document.pages.length;
 
-  /// Width / height of [page] (1-based), as shown on screen.
+  @override
   double aspectRatio(int page) {
     final pdfPage = _document.pages[page - 1];
     return pdfPage.width / pdfPage.height;
   }
 
-  /// Renders [page] (1-based) [width] pixels wide, or null if the preview
-  /// was disposed first or pdfium could not render it.
+  @override
   Future<ui.Image?> renderPage(int page, {required int width}) {
     final result = _queue.then((_) => _render(page, width));
     _queue = result.then((_) {}, onError: (_) {});
@@ -79,6 +78,7 @@ class PdfPreviewDocument {
     }
   }
 
+  @override
   Future<void> dispose() async {
     if (_disposed) return;
     _disposed = true;

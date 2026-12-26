@@ -1,5 +1,6 @@
 import 'package:pdf_manipulator/pdf_manipulator.dart';
 import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/engine/engine.dart';
 import 'package:velin/features/tools/sub_features/add_watermark/data/pdf_add_watermark_engine.dart';
 import 'package:velin/features/tools/sub_features/compress_pdf/data/pdf_compress_pdf_engine.dart';
@@ -43,4 +44,6 @@ void registerEngineDependencies() {
   );
 
   getIt.registerLazySingleton<PdfPageRenderer>(PdfPageRenderer.new);
+
+  getIt.registerLazySingleton<PagePreviewRenderer>(getIt.call<PdfPageRenderer>);
 }

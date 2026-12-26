@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import 'counter_cubit.dart';
@@ -64,6 +66,15 @@ void main() {
       await tester.pump();
 
       expect(viewBuilds, 1);
+    });
+
+    testWidgets('gives the view the page preview renderer', (tester) async {
+      await tester.pumpWidget(page());
+
+      expect(
+        PagePreviewScope.maybeRead(tester.element(find.byType(TextButton))),
+        same(getIt<PagePreviewRenderer>()),
+      );
     });
 
     testWidgets('closes the cubit it created when removed', (tester) async {
