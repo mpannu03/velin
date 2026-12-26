@@ -112,7 +112,7 @@ class AddWatermarkCubit extends Cubit<AddWatermarkState>
       return;
     }
 
-    if (!AddWatermarkToolInput.colorHexPattern.hasMatch(normalized)) {
+    if (!isHexColor(normalized)) {
       notifyWarning((l10n) => l10n.toolsWatermarkWarningInvalidColor);
       return;
     }
