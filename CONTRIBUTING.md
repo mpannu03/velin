@@ -249,7 +249,7 @@ Avoid placing feature-specific code in `shared`.
 
 `test/architecture/architecture_test.dart` checks these on every test run. It parses the code with `package:analyzer`, so formatting and conditional imports cannot hide an import.
 
-* **Layers import downwards only** ([ADR 0001](docs/decisions/0001-layer-architecture.md)). `core` imports only `core`; `engine`, `data`, `platform` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `services` and `l10n`, never `engine`, `data` or `platform` (one feature-to-engine import, the document workspace page, is allow-listed until its engine is injected, [#45](https://github.com/mpannu03/velin/issues/45)).
+* **Layers import downwards only** ([ADR 0001](docs/decisions/0001-layer-architecture.md)). `core` imports only `core`; `engine`, `data`, `platform` and `services` import only themselves and `core`; `shared` imports `core` and `l10n`; `features` import `core`, `shared`, `services` and `l10n`, never `engine`, `data` or `platform`.
 * **Features use each other only through their public barrel**, `lib/features/<name>/<name>.dart`, never another feature's internals.
 * **Widgets, layouts and views are dumb.** Files under a feature's `widgets/` and `layout/`, and `*_view.dart` files, never import a bloc, `flutter_bloc` or get_it; they get data and callbacks through constructor arguments or their ViewModel. Pages (`*_page.dart`) connect to blocs.
 * **get_it only where things are wired**: pages, `lib/app` and `lib/main.dart`.

@@ -3,7 +3,7 @@ import 'package:velin/core/document/document.dart';
 import 'package:velin/engine/engine.dart';
 
 void main() {
-  const factory = DocumentEngineFactory();
+  const factory = DocumentEngineFactoryImpl();
 
   test('creates PdfDocumentEngine for pdf files', () {
     final document = Document(

@@ -57,11 +57,7 @@ const _maxLines = 400;
 // Existing debt. These lists may only shrink: the test fails when an entry
 // is fixed until it is removed here.
 
-const _layerAllowList = {
-  // Reaches engine through a core contract once its engine is injected
-  // (#45).
-  'lib/features/document_workspace/view/document_workspace_page.dart -> lib/engine/engine.dart',
-};
+const _layerAllowList = <String>{};
 
 const _getItAllowList = <String>{};
 
