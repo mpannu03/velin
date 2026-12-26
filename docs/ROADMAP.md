@@ -8,23 +8,19 @@ issue before starting something from **Next** or **Later**.
 
 ## Now
 
-Make views testable on their own.
+Pay down the remaining UI and architecture debt.
 
-- Golden (screenshot) tests with alchemist
-  ([#29](https://github.com/mpannu03/velin/issues/29))
-- An architecture test that views take only a data ViewModel and Actions
-  ([#96](https://github.com/mpannu03/velin/issues/96), needs a decision on
-  the document viewer slot)
-- Decrypting an unencrypted PDF should fail, not succeed
-  ([#72](https://github.com/mpannu03/velin/issues/72))
+- Controls clip their text at a large system text scale
+  ([#102](https://github.com/mpannu03/velin/issues/102))
+- Clear the architecture allow-lists
+  ([#45](https://github.com/mpannu03/velin/issues/45), in progress)
 
 ## Next
 
-- Clear the architecture allow-lists
-  ([#45](https://github.com/mpannu03/velin/issues/45)) and hard-coded text
+- Move hard-coded UI text to `app_en.arb`
   ([#46](https://github.com/mpannu03/velin/issues/46))
-- Value equality for the document capability types
-  ([#95](https://github.com/mpannu03/velin/issues/95))
+- Golden test for the Tools hub
+  ([#104](https://github.com/mpannu03/velin/issues/104))
 - Editor settings, dependency check and line endings
   ([#47](https://github.com/mpannu03/velin/issues/47))
 
@@ -32,6 +28,8 @@ Make views testable on their own.
 
 - iOS and Android, starting with adaptive widgets
   ([#49](https://github.com/mpannu03/velin/issues/49))
+- Golden tests for the mobile layouts, after the adaptive widgets
+  ([#103](https://github.com/mpannu03/velin/issues/103))
 - Automated versioning and changelog with release-please
   ([#30](https://github.com/mpannu03/velin/issues/30))
 
@@ -52,3 +50,11 @@ Make views testable on their own.
   ([#44](https://github.com/mpannu03/velin/issues/44))
 - Stable failure codes and `equatable` for value equality
   ([#48](https://github.com/mpannu03/velin/issues/48))
+- Golden (screenshot) tests with alchemist
+  ([#29](https://github.com/mpannu03/velin/issues/29))
+- An architecture test that views take only a data ViewModel and Actions
+  ([#96](https://github.com/mpannu03/velin/issues/96))
+- Decrypting an unencrypted PDF fails instead of succeeding
+  ([#72](https://github.com/mpannu03/velin/issues/72))
+- Value equality for the document capability types
+  ([#95](https://github.com/mpannu03/velin/issues/95))
