@@ -1,4 +1,4 @@
-import 'package:velin/features/tools/bloc/tool_task_handle.dart';
+import 'package:velin/features/tools/models/tool_task_handle.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import '../../../../../../helpers/golden.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:velin/features/tools/bloc/tool_task_handle.dart';
+import 'package:velin/features/tools/models/tool_task_handle.dart';
 
 void main() {
   late ToolTaskHandle handle;
