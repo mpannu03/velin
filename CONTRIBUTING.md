@@ -410,6 +410,16 @@ mocks.
   expected, actual and difference images. In CI, download the
   `golden-failures` artifact from the run.
 
+### README images
+
+The README's screenshots are drawn from the app's own widgets with invented
+documents, not captured by hand. After a visible UI change, redraw them on
+Windows (they use its fonts) and commit the new images:
+
+```sh
+fvm flutter test --tags screenshots --run-skipped
+```
+
 ## Code Style
 
 Follow the existing Dart and Flutter conventions used throughout the repository.

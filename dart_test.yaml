@@ -9,3 +9,8 @@ tags:
   # test/helpers/golden.dart. Update them with
   # `flutter test --tags golden --update-goldens`.
   golden:
+  # Draws the README's images into assets/screenshots; not a test of anything.
+  # Run it on Windows after a visual change:
+  # `flutter test --tags screenshots --run-skipped`.
+  screenshots:
+    skip: Only draws the README images
