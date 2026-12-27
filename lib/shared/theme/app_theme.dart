@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:velin/shared/theme/app_colors.dart';
+import 'package:velin/shared/theme/app_palette.dart';
 import 'package:velin/shared/theme/app_radius.dart';
 import 'package:velin/shared/theme/app_spacing.dart';
+import 'package:velin/shared/theme/app_typography.dart';
 
 /// Velin's Material theme.
 ///
@@ -26,15 +28,23 @@ abstract final class AppTheme {
   static ThemeData _build(Brightness brightness) {
     final colorScheme = AppColors.scheme(brightness);
 
+    final palette = brightness == Brightness.light
+        ? AppPalette.light
+        : AppPalette.dark;
+
     if (!_isDesktop) {
-      return ThemeData(brightness: brightness, colorScheme: colorScheme);
+      return ThemeData(
+        brightness: brightness,
+        colorScheme: colorScheme,
+        extensions: [palette],
+      );
     }
 
     const controlShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(AppRadius.md)),
+      borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg)),
     );
     const surfaceShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg)),
+      borderRadius: BorderRadius.all(Radius.circular(AppRadius.xl)),
     );
     const buttonPadding = EdgeInsets.symmetric(
       horizontal: AppSpacing.lg,
@@ -54,6 +64,8 @@ abstract final class AppTheme {
     return ThemeData(
       brightness: brightness,
       colorScheme: colorScheme,
+      textTheme: AppTypography.desktop,
+      extensions: [palette],
       visualDensity: VisualDensity.compact,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       filledButtonTheme: FilledButtonThemeData(

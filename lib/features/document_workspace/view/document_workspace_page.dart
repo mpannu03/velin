@@ -10,6 +10,7 @@ import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
+import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
 class DocumentWorkspacePage extends StatefulWidget {
@@ -103,9 +104,7 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
       key: _viewerKey,
       child: widget.engine.buildViewer(
         config: DocumentEngineConfig(
-          backgroundColor: Theme.of(context)
-              .colorScheme
-              .surfaceContainerHighest,
+          backgroundColor: AppPalette.of(context).desk,
           passwordProvider: () => showPasswordDialog(context: context),
           initialPageNumber: widget.initialPageNumber,
         ),
