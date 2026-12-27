@@ -8,14 +8,14 @@ issue before starting something from **Next** or **Later**.
 
 ## Now
 
-Pay down the remaining UI debt.
+Give Velin its own look.
 
-- Move hard-coded UI text to `app_en.arb`
-  ([#46](https://github.com/mpannu03/velin/issues/46))
+- Redesign the desktop UI
+  ([#123](https://github.com/mpannu03/velin/issues/123))
 
 ## Next
 
-- Golden test for the Tools hub
+- Golden test for the Tools hub, after its redesign
   ([#104](https://github.com/mpannu03/velin/issues/104))
 - Editor settings, dependency check and line endings
   ([#47](https://github.com/mpannu03/velin/issues/47))
@@ -58,3 +58,5 @@ Pay down the remaining UI debt.
   ([#102](https://github.com/mpannu03/velin/issues/102))
 - The architecture allow-lists are empty
   ([#45](https://github.com/mpannu03/velin/issues/45))
+- Hard-coded UI text moved to `app_en.arb`
+  ([#46](https://github.com/mpannu03/velin/issues/46))
