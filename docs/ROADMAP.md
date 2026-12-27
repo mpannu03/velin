@@ -8,17 +8,13 @@ issue before starting something from **Next** or **Later**.
 
 ## Now
 
-Pay down the remaining UI and architecture debt.
-
-- Controls clip their text at a large system text scale
-  ([#102](https://github.com/mpannu03/velin/issues/102))
-- Clear the architecture allow-lists
-  ([#45](https://github.com/mpannu03/velin/issues/45), in progress)
-
-## Next
+Pay down the remaining UI debt.
 
 - Move hard-coded UI text to `app_en.arb`
   ([#46](https://github.com/mpannu03/velin/issues/46))
+
+## Next
+
 - Golden test for the Tools hub
   ([#104](https://github.com/mpannu03/velin/issues/104))
 - Editor settings, dependency check and line endings
@@ -58,3 +54,7 @@ Pay down the remaining UI and architecture debt.
   ([#72](https://github.com/mpannu03/velin/issues/72))
 - Value equality for the document capability types
   ([#95](https://github.com/mpannu03/velin/issues/95))
+- Controls no longer clip their text at a large system text scale
+  ([#102](https://github.com/mpannu03/velin/issues/102))
+- The architecture allow-lists are empty
+  ([#45](https://github.com/mpannu03/velin/issues/45))
