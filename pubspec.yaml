@@ -3,7 +3,7 @@ description: "A free, open-source PDF application built with Flutter."
 
 publish_to: 'none'
 
-version: 0.5.0+1
+version: 0.6.0+2
 
 environment:
   sdk: ^3.14.0
