@@ -223,6 +223,12 @@ abstract class AppLocalizations {
   /// **'Lists them on Home and reopens each one where you stopped reading.'**
   String get settingsRememberRecentsDescription;
 
+  /// Explains the Remember recent documents setting while it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new is remembered. Earlier documents stay on Home until you clear them.'**
+  String get settingsRememberRecentsOffDescription;
+
   /// Setting row with a button that empties the list of recent documents.
   ///
   /// In en, this message translates to:

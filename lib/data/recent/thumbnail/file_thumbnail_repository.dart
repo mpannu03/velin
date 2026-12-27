@@ -53,6 +53,15 @@ class FileThumbnailRepository implements ThumbnailRepository {
     }
   }
 
+  @override
+  Future<void> clear() async {
+    final directory = await _getDirectory();
+
+    await for (final entry in directory.list()) {
+      if (entry is File) await entry.delete();
+    }
+  }
+
   Future<File> _fileFor(String path) async {
     final directory = await _getDirectory();
     final hash = sha256.convert(utf8.encode(path)).toString();

@@ -9,7 +9,10 @@ import 'package:velin/core/error/error.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/rendering/page_image_renderer.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/core/settings/settings.dart';
 import 'package:velin/services/recent/recent.dart';
+
+import '../../helpers/helpers.dart';
 
 class _MockRecentRepository extends Mock implements RecentDocumentRepository;
 
@@ -23,6 +26,7 @@ void main() {
   late _MockRecentRepository repository;
   late _MockThumbnailRepository thumbnails;
   late _MockPageRenderer renderer;
+  late FakeSettingsRepository settings;
   late RecentDocumentService service;
 
   setUpAll(() {
@@ -42,10 +46,12 @@ void main() {
     repository = _MockRecentRepository();
     thumbnails = _MockThumbnailRepository();
     renderer = _MockPageRenderer();
+    settings = FakeSettingsRepository();
     service = RecentDocumentService(
       repository: repository,
       thumbnailRepository: thumbnails,
       pageRenderer: renderer,
+      settings: settings,
     );
 
     when(() => repository.save(any())).thenAnswer((_) async {});
@@ -55,6 +61,7 @@ void main() {
     when(() => repository.clear()).thenAnswer((_) async {});
     when(() => thumbnails.save(any(), any())).thenAnswer((_) async {});
     when(() => thumbnails.remove(any())).thenAnswer((_) async {});
+    when(() => thumbnails.clear()).thenAnswer((_) async {});
   });
 
   Future<Result<void>> open() => service.open(
@@ -207,6 +214,37 @@ void main() {
         verify(() => repository.clear()).called(1);
       });
     });
+  });
+
+  test('records nothing while remembering is turned off', () {
+    settings.current = const AppSettings(rememberRecents: false);
+
+    fakeAsync((async) {
+      unawaited(open());
+      service.pageChanged(path: _path, currentPage: 7);
+      async.elapse(const Duration(seconds: 1));
+      unawaited(service.flush(_path));
+      async.flushMicrotasks();
+    });
+
+    verifyNever(() => repository.save(any()));
+    verifyNever(() => repository.updateCurrentPage(any(), any()));
+    verifyNever(() => thumbnails.get(any()));
+  });
+
+  test('clear forgets the documents and their thumbnails', () async {
+    expect(await service.clear(), isA<Success<void>>());
+
+    verify(() => repository.clear()).called(1);
+    verify(() => thumbnails.clear()).called(1);
+  });
+
+  test('clear reports thumbnails that could not be deleted', () async {
+    when(() => thumbnails.clear())
+        .thenAnswer((_) async => throw const FileSystemException('locked'));
+
+    expect(await service.clear(), isA<Failure<void>>());
+    verify(() => repository.clear()).called(1);
   });
 
   test('remove and clear never throw', () async {

@@ -92,7 +92,9 @@ class SettingsDesktopLayout extends StatelessWidget {
                   MergeSemantics(
                     child: SettingRow(
                       title: l10n.settingsRememberRecents,
-                      description: l10n.settingsRememberRecentsDescription,
+                      description: settings.rememberRecents
+                          ? l10n.settingsRememberRecentsDescription
+                          : l10n.settingsRememberRecentsOffDescription,
                       control: Switch(
                         value: settings.rememberRecents,
                         onChanged: actions.onRememberRecentsChanged,

@@ -81,6 +81,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lists them on Home and reopens each one where you stopped reading.';
 
   @override
+  String get settingsRememberRecentsOffDescription =>
+      'Nothing new is remembered. Earlier documents stay on Home until you clear them.';
+
+  @override
   String get settingsClearRecents => 'Clear recent documents';
 
   @override

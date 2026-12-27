@@ -9,4 +9,7 @@ abstract interface class ThumbnailRepository {
   Future<void> save(String path, File thumbnail);
 
   Future<void> remove(String path);
+
+  /// Deletes every thumbnail.
+  Future<void> clear();
 }

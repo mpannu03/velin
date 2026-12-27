@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/result/result.dart';
 import 'package:velin/core/settings/settings.dart';
 import 'package:velin/features/settings/settings.dart';
 import 'package:velin/services/recent/recent.dart';
@@ -22,7 +23,7 @@ void main() {
   setUp(() {
     repository = FakeSettingsRepository();
     recents = _MockRecentDocumentService();
-    when(() => recents.clear()).thenAnswer((_) async {});
+    when(() => recents.clear()).thenAnswer((_) async => const Success(null));
     getIt.registerFactory<SettingsCubit>(
       () => SettingsCubit(
         repository: repository,
@@ -51,6 +52,7 @@ void main() {
       ),
     );
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    expect(find.textContaining('Nothing new is remembered.'), findsOneWidget);
     expect(
       find.text('You see one full page without scrolling.'),
       findsOneWidget,

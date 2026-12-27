@@ -36,6 +36,18 @@ void main() {
     expect(source.existsSync(), isTrue, reason: 'the source is copied');
   });
 
+  test('clear deletes every thumbnail, and new ones can be saved', () async {
+    await repository.save('/docs/a.pdf', png('a.png', [1]));
+    await repository.save('/docs/b.pdf', png('b.png', [2]));
+
+    await repository.clear();
+    await repository.clear();
+
+    expect(Directory(p.join(root.path, 'thumbnails')).listSync(), isEmpty);
+    await repository.save('/docs/a.pdf', png('a.png', [3]));
+    expect(stored(await repository.get('/docs/a.pdf')), isNotNull);
+  });
+
   test('each document gets its own file', () async {
     await repository.save('/docs/a.pdf', png('a.png', [1]));
     await repository.save('/docs/b.pdf', png('b.png', [2]));

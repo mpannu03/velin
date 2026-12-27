@@ -64,27 +64,37 @@ void main() {
   });
 
   test('clears the recents once, however often it is asked', () async {
-    final cleared = Completer<void>();
+    final cleared = Completer<Result<void>>();
     when(() => recents.clear()).thenAnswer((_) => cleared.future);
 
     final first = cubit.clearRecents();
     await cubit.clearRecents();
     expect(cubit.state.isClearingRecents, isTrue);
 
-    cleared.complete();
+    cleared.complete(const Success(null));
     await first;
 
     expect(cubit.state.isClearingRecents, isFalse);
     verify(() => recents.clear()).called(1);
   });
 
+  test('reports recents that could not be cleared', () async {
+    const failure = FileAccessDeniedFailure();
+    when(() => recents.clear()).thenAnswer((_) async => const Failure(failure));
+
+    await cubit.clearRecents();
+
+    verify(() => effects.notifyFailure(failure)).called(1);
+    expect(cubit.state.isClearingRecents, isFalse);
+  });
+
   test('may be closed while clearing', () async {
-    final cleared = Completer<void>();
+    final cleared = Completer<Result<void>>();
     when(() => recents.clear()).thenAnswer((_) => cleared.future);
 
     final clearing = cubit.clearRecents();
     await cubit.close();
-    cleared.complete();
+    cleared.complete(const Success(null));
 
     await expectLater(clearing, completes);
   });

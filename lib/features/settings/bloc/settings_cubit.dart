@@ -40,7 +40,11 @@ class SettingsCubit extends Cubit<SettingsState> {
     if (state.isClearingRecents) return;
     emit(state.copyWith(isClearingRecents: true));
 
-    await _recentDocumentService.clear();
+    final cleared = await _recentDocumentService.clear();
+
+    if (cleared case Failure(:final failure)) {
+      _appEffectController.notifyFailure(failure);
+    }
 
     if (isClosed) return;
     emit(state.copyWith(isClearingRecents: false));

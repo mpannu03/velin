@@ -5,6 +5,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/recent/recent.dart';
+import 'package:velin/core/settings/settings.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/platform/logging/logging.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
@@ -29,6 +30,7 @@ void registerServiceDependencies() {
       repository: getIt<RecentDocumentRepository>(),
       thumbnailRepository: getIt<ThumbnailRepository>(),
       pageRenderer: getIt<PdfPageRenderer>(),
+      settings: getIt<SettingsRepository>(),
     ),
   );
 

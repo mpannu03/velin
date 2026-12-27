@@ -30,8 +30,9 @@ class AppSettings extends Equatable {
   final ThemePreference theme;
   final OpeningZoom openingZoom;
 
-  /// Whether opened documents are listed on Home and reopen at the page
-  /// they were left on.
+  /// Whether opening and reading a document is recorded, for the list on
+  /// Home and to reopen it at the same page. Turning it off keeps what was
+  /// recorded before.
   final bool rememberRecents;
 
   AppSettings copyWith({

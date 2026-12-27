@@ -111,6 +111,11 @@
     "description": "Explains the Remember recent documents setting."
   },
 
+  "settingsRememberRecentsOffDescription": "Nothing new is remembered. Earlier documents stay on Home until you clear them.",
+  "@settingsRememberRecentsOffDescription": {
+    "description": "Explains the Remember recent documents setting while it is off."
+  },
+
   "settingsClearRecents": "Clear recent documents",
   "@settingsClearRecents": {
     "description": "Setting row with a button that empties the list of recent documents."
