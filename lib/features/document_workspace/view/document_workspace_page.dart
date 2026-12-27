@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/settings/settings.dart';
 import 'package:velin/features/document_workspace/bloc/bloc.dart';
 import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
@@ -114,6 +115,7 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
           backgroundColor: AppPalette.of(context).desk,
           passwordProvider: () => showPasswordDialog(context: context),
           initialPageNumber: widget.initialPageNumber,
+          openingZoom: getIt<SettingsRepository>().current.openingZoom,
         ),
       ),
     );

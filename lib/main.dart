@@ -16,6 +16,7 @@ import 'package:velin/core/app_info/app_info.dart';
 import 'package:velin/core/bloc/bloc.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/error/global_error_handlers.dart';
+import 'package:velin/data/settings/settings.dart';
 import 'package:velin/platform/logging/logging.dart';
 import 'package:velin/platform/open_files_channel.dart';
 import 'package:velin/platform/window/window_placement.dart';
@@ -62,7 +63,11 @@ void main(List<String> arguments) async {
 
   unawaited(pdfrxFlutterInitialize());
 
-  configureDependencies(logging: logging, appInfo: appInfo);
+  configureDependencies(
+    logging: logging,
+    appInfo: appInfo,
+    settings: await FileSettingsRepository.load(),
+  );
 
   runApp(const VelinApp());
 

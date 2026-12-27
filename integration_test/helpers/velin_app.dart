@@ -13,6 +13,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/data/recent/recent.dart';
+import 'package:velin/data/settings/settings.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/data/pdf_image_to_pdf_engine.dart';
 import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dart';
 import 'package:velin/l10n/app_localizations_en.dart';
@@ -63,7 +64,12 @@ Future<VelinTestApp> startVelin(WidgetTester tester) async {
   );
 
   await getIt.reset();
-  configureDependencies(logging: logging);
+  configureDependencies(
+    logging: logging,
+    settings: await FileSettingsRepository.load(
+      baseDirectory: () async => root,
+    ),
+  );
 
   final filePicker = FakeFilePicker();
   await getIt.unregister<DocumentFilePicker>();

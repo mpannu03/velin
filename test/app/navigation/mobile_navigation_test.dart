@@ -19,6 +19,7 @@ void main() {
       expect(find.text('Reader'), findsOneWidget);
       expect(find.text('Edit'), findsNothing);
       expect(find.text('Tools'), findsOneWidget);
+      expect(find.text('Settings'), findsOneWidget);
     });
 
     testWidgets('calls onItemSelected when an item is tapped', (tester) async {

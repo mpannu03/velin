@@ -5,6 +5,7 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 
+import 'package:velin/core/settings/settings.dart';
 import 'package:velin/engine/pdf/pdf.dart';
 
 class PdfDocumentEngine implements DocumentEngine {
@@ -82,12 +83,13 @@ class PdfDocumentEngine implements DocumentEngine {
         onPageChanged: _onPageChanged,
         onViewerReady: (_, _) => _onViewerReady(),
         sizeDelegateProvider: PdfViewerSizeDelegateProviderLegacy(
-          calculateInitialZoom: (document, _, _, coverZoom) {
-            return config.initialZoom ??
-                initialZoom(
-                  pageWidth: document.pages.first.width,
-                  coverZoom: coverZoom,
-                );
+          calculateInitialZoom: (document, _, fitZoom, coverZoom) {
+            return initialZoom(
+              config.openingZoom,
+              pageWidth: document.pages.first.width,
+              fitZoom: fitZoom,
+              coverZoom: coverZoom,
+            );
           },
         ),
         viewerOverlayBuilder: (context, _, _) => [
@@ -118,24 +120,35 @@ class PdfDocumentEngine implements DocumentEngine {
     );
   }
 
-  /// Widest a page opens at, in logical pixels, so large windows don't blow
-  /// pages up to an uncomfortable reading size.
+  /// Widest a page opens at with [OpeningZoom.comfortable], in logical
+  /// pixels, so large windows don't blow pages up to an uncomfortable
+  /// reading size.
   static const double _maxInitialPageWidth = 1000;
 
   static const double _thumbThickness = 12;
 
   static const double _thumbLength = 56;
 
-  /// Fit-to-width (pdfrx's cover zoom for a vertical page stack), capped at
-  /// [_maxInitialPageWidth].
+  /// The zoom a document opens at.
+  ///
+  /// [fitZoom] shows the whole page the document opens at. [coverZoom] fits
+  /// the width of a vertical page stack; [OpeningZoom.comfortable] caps it
+  /// at [_maxInitialPageWidth].
   @visibleForTesting
-  static double initialZoom({
+  static double initialZoom(
+    OpeningZoom openingZoom, {
     required double pageWidth,
+    required double fitZoom,
     required double coverZoom,
   }) {
-    if (pageWidth <= 0) return coverZoom;
-    final capZoom = _maxInitialPageWidth / pageWidth;
-    return math.min(coverZoom, capZoom);
+    return switch (openingZoom) {
+      OpeningZoom.comfortable when pageWidth > 0 => math.min(
+        coverZoom,
+        _maxInitialPageWidth / pageWidth,
+      ),
+      OpeningZoom.comfortable || OpeningZoom.fitWidth => coverZoom,
+      OpeningZoom.wholePage => fitZoom,
+    };
   }
 
   void _onControllerChanged() {

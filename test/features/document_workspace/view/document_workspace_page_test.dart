@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/settings/settings.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 
 import '../../../helpers/helpers.dart';
@@ -47,7 +48,13 @@ void main() {
 
     await getIt.reset();
 
-    getIt.registerSingleton<DocumentEngineFactory>(engineFactory);
+    getIt
+      ..registerSingleton<DocumentEngineFactory>(engineFactory)
+      ..registerSingleton<SettingsRepository>(
+        FakeSettingsRepository(
+          const AppSettings(openingZoom: OpeningZoom.wholePage),
+        ),
+      );
 
     getIt.registerFactoryParam<DocumentWorkspaceBloc, DocumentEngine, void>(
       (engine, _) => bloc,
@@ -97,6 +104,24 @@ void main() {
 
     expect(find.text('Document Viewer'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('opens the document at the zoom from the settings', (
+    tester,
+  ) async {
+    when(() => bloc.state)
+        .thenReturn(const DocumentWorkspaceOpening(initialPageNumber: 3));
+    when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+
+    final config =
+        verify(() => engine.buildViewer(config: captureAny(named: 'config')))
+                .captured
+                .single
+            as DocumentEngineConfig;
+    expect(config.openingZoom, OpeningZoom.wholePage);
+    expect(config.initialPageNumber, 3);
   });
 
   testWidgets('shows error message when workspace fails', (tester) async {

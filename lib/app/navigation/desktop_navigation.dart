@@ -3,7 +3,7 @@ import 'package:velin/app/navigation/app_navigation.dart';
 import 'package:velin/shared/theme/theme.dart';
 
 /// The side rail of the window frame. The reader has no entry: its open
-/// documents are the tabs in the title bar.
+/// documents are the tabs in the title bar. Settings sits apart at the foot.
 class DesktopNavigation extends StatelessWidget {
   const DesktopNavigation({
     required this.selectedItem,
@@ -30,17 +30,21 @@ class DesktopNavigation extends StatelessWidget {
             for (final item in _items)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                child: _RailItem(
-                  item: item,
-                  selected: item == selectedItem,
-                  onPressed: () => onItemSelected(item),
-                ),
+                child: _buildItem(item),
               ),
+            const Spacer(),
+            _buildItem(AppNavigationItem.settings),
           ],
         ),
       ),
     );
   }
+
+  Widget _buildItem(AppNavigationItem item) => _RailItem(
+    item: item,
+    selected: item == selectedItem,
+    onPressed: () => onItemSelected(item),
+  );
 }
 
 class _RailItem extends StatelessWidget {

@@ -71,6 +71,8 @@ class AppCommandScope extends StatelessWidget {
     switch (command) {
       case AppCommand.openDocument:
         unawaited(handler.openDocument());
+      case AppCommand.settings:
+        handler.openSettings();
       case AppCommand.toggleFullScreen:
         unawaited(handler.toggleFullScreen());
       case AppCommand.openLogsFolder:
@@ -115,12 +117,13 @@ class AppCommandScope extends StatelessWidget {
       onSelected: () => _run(command),
     );
 
-    // macOS convention: About and Quit live in the application menu.
+    // macOS convention: About, Settings and Quit live in the application menu.
     return [
       PlatformMenu(
         label: l10n.appName,
         menus: [
           PlatformMenuItemGroup(members: [item(AppCommand.about)]),
+          PlatformMenuItemGroup(members: [item(AppCommand.settings)]),
           PlatformMenuItemGroup(members: [item(AppCommand.quit)]),
         ],
       ),

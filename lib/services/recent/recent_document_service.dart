@@ -9,6 +9,7 @@ import 'package:velin/core/recent/recent_document_repository.dart';
 import 'package:velin/core/recent/thumbnail_repository.dart';
 import 'package:velin/core/rendering/page_image_renderer.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/core/settings/settings.dart';
 
 final _log = Logger('velin.recent');
 
@@ -16,11 +17,15 @@ final _log = Logger('velin.recent');
 ///
 /// Recents are a convenience: none of these methods throw, and a failure here
 /// never stops a document from opening. Problems are logged instead.
+///
+/// While the user has turned off remembering recent documents, nothing new
+/// is recorded; what was recorded before stays until it is cleared.
 class RecentDocumentService {
   RecentDocumentService({
     required this._repository,
     required this._thumbnailRepository,
     required this._pageRenderer,
+    required this._settings,
   });
 
   static const _pageChangeDebounce = Duration(milliseconds: 500);
@@ -29,6 +34,7 @@ class RecentDocumentService {
   final RecentDocumentRepository _repository;
   final ThumbnailRepository _thumbnailRepository;
   final PageImageRenderer _pageRenderer;
+  final SettingsRepository _settings;
 
   final Map<String, Timer> _pageTimers = {};
   final Map<String, int> _pendingPages = {};
@@ -52,6 +58,8 @@ class RecentDocumentService {
     required int currentPage,
     required DocumentType documentType,
   }) async {
+    if (!_settings.current.rememberRecents) return const Success(null);
+
     final saved = await Result.guard(
       () => _repository.save(
         RecentDocument(
@@ -80,6 +88,8 @@ class RecentDocumentService {
   }
 
   void pageChanged({required String path, required int currentPage}) {
+    if (!_settings.current.rememberRecents) return;
+
     _pendingPages[path] = currentPage;
 
     _pageTimers[path]?.cancel();
@@ -112,7 +122,9 @@ class RecentDocumentService {
     }
   }
 
-  Future<void> clear() async {
+  /// Forgets every document, with its thumbnail. Unlike the rest this
+  /// reports a failure: the user asked for it and must know if traces stay.
+  Future<Result<void>> clear() async {
     for (final timer in _pageTimers.values) {
       timer.cancel();
     }
@@ -120,11 +132,16 @@ class RecentDocumentService {
     _pageTimers.clear();
     _pendingPages.clear();
 
-    final result = await Result.guard(_repository.clear);
+    final result = await Result.guard(
+      () => Future.wait([_repository.clear(), _thumbnailRepository.clear()]),
+    );
 
     if (result case Failure(:final failure)) {
       _log.warning('Could not clear recent documents', failure);
+      return Failure(failure);
     }
+
+    return const Success(null);
   }
 
   Future<void> _persistPendingPage(String path) async {

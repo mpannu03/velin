@@ -22,6 +22,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navigationTools => 'Tools';
 
   @override
+  String get navigationSettings => 'Settings';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeDescription =>
+      'System follows the light or dark mode of your computer.';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsReading => 'Reading';
+
+  @override
+  String get settingsOpeningZoom => 'Open documents at';
+
+  @override
+  String get settingsZoomComfortable => 'Comfortable';
+
+  @override
+  String get settingsZoomFitWidth => 'Fit width';
+
+  @override
+  String get settingsZoomWholePage => 'Whole page';
+
+  @override
+  String get settingsZoomComfortableDescription =>
+      'Pages fill the window, but never get too wide to read easily.';
+
+  @override
+  String get settingsZoomFitWidthDescription =>
+      'Pages always fill the width of the window.';
+
+  @override
+  String get settingsZoomWholePageDescription =>
+      'You see one full page without scrolling.';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsRememberRecents => 'Remember recent documents';
+
+  @override
+  String get settingsRememberRecentsDescription =>
+      'Lists them on Home and reopens each one where you stopped reading.';
+
+  @override
+  String get settingsRememberRecentsOffDescription =>
+      'Nothing new is remembered. Earlier documents stay on Home until you clear them.';
+
+  @override
+  String get settingsClearRecents => 'Clear recent documents';
+
+  @override
+  String get settingsClearRecentsDescription =>
+      'Forgets the list, the covers and your place in each document.';
+
+  @override
+  String get settingsClearRecentsButton => 'Clear…';
+
+  @override
+  String get settingsClearRecentsTitle => 'Clear recent documents?';
+
+  @override
+  String get settingsClearRecentsMessage =>
+      'Velin forgets which documents you opened and where you stopped reading. The files themselves are not touched.';
+
+  @override
+  String get settingsClearRecentsAction => 'Clear';
+
+  @override
   String get commonOpenDocument => 'Open Document';
 
   @override
@@ -169,6 +252,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commandOpenDocument => 'Open…';
+
+  @override
+  String get commandSettings => 'Settings…';
 
   @override
   String get commandToggleFullScreen => 'Full screen';

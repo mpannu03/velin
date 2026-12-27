@@ -115,6 +115,156 @@ abstract class AppLocalizations {
   /// **'Tools'**
   String get navigationTools;
 
+  /// Label for the Settings section in the main application navigation, and the title of that page.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navigationSettings;
+
+  /// Settings section about how the app looks.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Setting that picks light or dark colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// Explains the Theme setting.
+  ///
+  /// In en, this message translates to:
+  /// **'System follows the light or dark mode of your computer.'**
+  String get settingsThemeDescription;
+
+  /// Theme option: follow the operating system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// Theme option: always light colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Theme option: always dark colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// Settings section about reading documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get settingsReading;
+
+  /// Setting that picks how large pages are when a document opens; the options complete the phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Open documents at'**
+  String get settingsOpeningZoom;
+
+  /// Zoom option: as wide as the window, up to a limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get settingsZoomComfortable;
+
+  /// Zoom option: as wide as the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit width'**
+  String get settingsZoomFitWidth;
+
+  /// Zoom option: the whole page is visible.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole page'**
+  String get settingsZoomWholePage;
+
+  /// Explains the Comfortable option.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages fill the window, but never get too wide to read easily.'**
+  String get settingsZoomComfortableDescription;
+
+  /// Explains the Fit width option.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages always fill the width of the window.'**
+  String get settingsZoomFitWidthDescription;
+
+  /// Explains the Whole page option.
+  ///
+  /// In en, this message translates to:
+  /// **'You see one full page without scrolling.'**
+  String get settingsZoomWholePageDescription;
+
+  /// Settings section about what the app remembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// Setting that turns the list of recent documents on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember recent documents'**
+  String get settingsRememberRecents;
+
+  /// Explains the Remember recent documents setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists them on Home and reopens each one where you stopped reading.'**
+  String get settingsRememberRecentsDescription;
+
+  /// Explains the Remember recent documents setting while it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new is remembered. Earlier documents stay on Home until you clear them.'**
+  String get settingsRememberRecentsOffDescription;
+
+  /// Setting row with a button that empties the list of recent documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent documents'**
+  String get settingsClearRecents;
+
+  /// Explains what clearing the recent documents removes.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgets the list, the covers and your place in each document.'**
+  String get settingsClearRecentsDescription;
+
+  /// Button that asks to confirm clearing the recent documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear…'**
+  String get settingsClearRecentsButton;
+
+  /// Title of the dialog that confirms clearing the recent documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent documents?'**
+  String get settingsClearRecentsTitle;
+
+  /// Text of the dialog that confirms clearing the recent documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Velin forgets which documents you opened and where you stopped reading. The files themselves are not touched.'**
+  String get settingsClearRecentsMessage;
+
+  /// Button that confirms clearing the recent documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get settingsClearRecentsAction;
+
   /// Generic action to open a document or file.
   ///
   /// In en, this message translates to:
@@ -360,6 +510,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open…'**
   String get commandOpenDocument;
+
+  /// Menu item that opens the settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings…'**
+  String get commandSettings;
 
   /// Menu item that enters or leaves full screen.
   ///

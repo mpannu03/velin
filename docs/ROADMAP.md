@@ -56,3 +56,5 @@ Nothing in progress. The next step is one of the items under **Later**.
   ([#123](https://github.com/mpannu03/velin/issues/123))
 - Golden test for the Tools page
   ([#104](https://github.com/mpannu03/velin/issues/104))
+- Settings page: theme, opening zoom and recent documents
+  ([#126](https://github.com/mpannu03/velin/issues/126))

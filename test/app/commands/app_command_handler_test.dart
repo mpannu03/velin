@@ -55,6 +55,12 @@ void main() {
     );
   }
 
+  test('openSettings shows the settings page', () {
+    buildHandler().openSettings();
+
+    expect(locations, ['/settings']);
+  });
+
   group('openDocument', () {
     test('shows the reader after a document was opened', () async {
       when(() => documentService.open()).thenAnswer(
