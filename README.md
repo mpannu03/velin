@@ -1,232 +1,119 @@
+<div align="center">
+
+<img src="assets/icons/icon.png" alt="" width="96">
+
 # Velin
 
-**A free, open-source PDF application built with Flutter.**
+**Read PDFs. Fix PDFs. Keep them on your computer.**
 
-Velin is a modern PDF reader and productivity suite focused on providing useful PDF workflows in a fast, clean, and native-feeling application across desktop and mobile.
+A free, open-source PDF reader with ten everyday tools built in,<br>
+for Windows, macOS and Linux.
 
-[![Latest Release](https://img.shields.io/github/v/release/mpannu03/velin)](https://github.com/mpannu03/velin/releases)
-[![License](https://img.shields.io/github/license/mpannu03/velin)](https://github.com/mpannu03/velin/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/mpannu03/velin?color=3B5BDB&label=release)](https://github.com/mpannu03/velin/releases/latest)
 [![CI](https://github.com/mpannu03/velin/actions/workflows/ci.yml/badge.svg)](https://github.com/mpannu03/velin/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/mpannu03/velin/graph/badge.svg)](https://codecov.io/gh/mpannu03/velin)
+[![License: AGPL v3](https://img.shields.io/github/license/mpannu03/velin?color=3B5BDB)](LICENSE)
 
-## Screenshots
+**[Download](#download)** · [Features](#features) · [Privacy](#privacy) · [Build from source](#build-from-source) · [Contribute](#contributing)
 
-### Home
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home_dark.png">
+  <img src="assets/screenshots/home_light.png" alt="Velin's Home: the book you are reading with its progress, recent books, common tools and a list of all documents">
+</picture>
 
-![Velin Home](assets/screenshots/home.jpg)
-
-### PDF Reader
-
-![Velin PDF Reader](assets/screenshots/reader.jpg)
-
-### PDF Tools
-
-![Velin PDF Tools](assets/screenshots/tools.jpg)
-
-### Merge PDF
-
-![Velin Merge PDF](assets/screenshots/merge.jpg)
+</div>
 
 ## Features
 
-Velin currently provides a growing collection of PDF functionality, including:
+### Read without losing your place
 
-* 📖 **PDF reader** with fast document navigation
-* 📑 **Multiple open documents** with persistent document workspaces
-* 🔎 **Text selection and search**
-* 📚 **Dictionary lookup** for selected text
-* 🛠️ **PDF tools** for common document workflows
-* 🔀 **Merge PDF** files
-* ✂️ **Split PDF** documents
-* 📄 **Extract PDF pages**
-* 🔄 **Rotate PDF pages**
-* 🖼️ **PDF to image** conversion
-* 📑 **Image to PDF** conversion
-* 🗜️ **Compress PDF** files
-* 💧 **Watermark** pages with text or an image
-* 🔐 **Encrypt and decrypt** PDFs with a password
-* 🌗 **Light and dark themes**
-* 🌍 **Ready for translation** (English today)
-* 📱 **Responsive interface** designed for desktop and mobile
+Every document reopens on the page where you stopped, and tabs keep several open at once. Search the text, jump through the bookmarks, see the comments in a file, or select a word to look it up.
 
-The available tools and capabilities will continue to expand as Velin develops.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/reader_dark.png">
+  <img src="assets/screenshots/reader_light.png" alt="The reader showing a novel, with a selected word explained in the dictionary panel">
+</picture>
+
+### Ten tools, one click from the page
+
+Tools start with the document you already have open, so there is no picking the same file twice.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/tools_dark.png">
+  <img src="assets/screenshots/tools_light.png" alt="The Tools page: merge, split, extract, rotate, compress, watermark, PDF to image, image to PDF, protect and unlock">
+</picture>
+
+| Arrange pages | Change the file | Lock and unlock |
+| --- | --- | --- |
+| **Merge** several PDFs into one | **Compress** to a smaller file | **Protect** with a password |
+| **Split** one PDF into several | **Watermark** with text or an image | **Unlock** with a password you know |
+| **Extract** some pages as a new PDF | **PDF to image**, page by page | |
+| **Rotate** one page or all of them | **Image to PDF** from your pictures | |
+
+### See what you are doing
+
+Merge shows the actual pages. Click one to leave it out, move files up or down, and the button tells you how many pages you will get.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/merge_dark.png">
+  <img src="assets/screenshots/merge_light.png" alt="The Merge tool with three files, page previews with some pages left out, and the number of pages in the result">
+</picture>
+
+### At home on your desktop
+
+- Light and dark themes that follow your system, or the one you choose
+- Drop files on the window, or use "Open with"
+- Keyboard shortcuts, and the native menu bar on macOS
+- Your choice of how large documents open
 
 ## Download
 
-The latest version of Velin is available from the GitHub Releases page.
+Get the newest version from the **[latest release](https://github.com/mpannu03/velin/releases/latest)**:
 
-**[Download the latest release](https://github.com/mpannu03/velin/releases/latest)**
+| System | File to download |
+| --- | --- |
+| **Windows** (64-bit) | the `.exe` installer |
+| **macOS** | the `.dmg` disk image |
+| **Linux** (64-bit) | the `.AppImage` for any distribution, or the `.deb` for Debian and Ubuntu |
 
-Download the appropriate build for your platform from the release assets.
+The installers are not code-signed yet, so Windows and macOS may warn you the first time you open Velin. Android and iOS versions are planned.
 
-> Velin is currently released for desktop platforms. Mobile support is actively under development and will be released separately when ready.
+## Privacy
 
-## Why Velin?
+- **Your PDFs never leave your computer.** Reading and all ten tools work offline.
+- **No account.**
+- **One feature goes online:** the dictionary sends the word you look up to [Wiktionary](https://www.wiktionary.org).
+- **Recent documents are up to you.** Turn them off or clear them in Settings.
 
-There are many PDF applications, but useful PDF workflows are often scattered across different products.
+## Build from source
 
-Velin aims to bring common PDF tasks together in one application while keeping the experience straightforward.
+You need [Flutter](https://flutter.dev) at the version pinned in [`.fvmrc`](.fvmrc) (the easiest way is [FVM](https://fvm.app)) and the desktop build tools for your system.
 
-### Open Source
-
-Velin is free and open source. The source code is available for anyone to inspect, use, learn from, or contribute to.
-
-### Privacy
-
-Velin is designed around local document workflows. Your PDF files do not need to be uploaded to a remote service simply to perform common PDF operations.
-
-### Native-feeling experience
-
-Velin is built with Flutter and designed to provide a natural experience across supported platforms.
-
-The goal is not to reproduce a web application inside an application window, but to provide an interface that feels appropriate for each platform.
-
-### Practical tools
-
-Velin focuses on everyday PDF operations rather than trying to become an unnecessarily complicated document editor.
-
-The tool system is designed so additional PDF workflows can be added over time without making the reader experience more complicated.
-
-## Technology
-
-Velin is built with:
-
-* [Flutter](https://flutter.dev/)
-* [Dart](https://dart.dev/)
-* [pdfrx](https://pub.dev/packages/pdfrx) for rendering (PDFium)
-* [pdf_manipulator](https://pub.dev/packages/pdf_manipulator) and [pdf_cos](https://pub.dev/packages/pdf_cos) for the PDF tools
-
-The application uses a feature-oriented architecture with separate contracts, data access, services, and PDF engine implementations. This keeps the UI and document workflows independent from the underlying PDF implementation.
-
-## Supported Platforms
-
-Velin is designed as a responsive application with desktop and mobile as first-class platforms.
-
-### Currently Released
-
-* Windows
-* macOS
-* Linux
-
-### Currently in Active Development
-
-* Android
-* iOS
-
-Mobile development is actively underway. The application architecture and responsive UI are being developed to provide a first-class experience on smaller screens rather than treating mobile as a reduced version of the desktop application.
-
-Platform builds may not always be released simultaneously.
-
-## Getting Started
-
-### Requirements
-
-Install [Flutter](https://flutter.dev/) at the version pinned in `.fvmrc`. With [FVM](https://fvm.app/), run `fvm install` in the repository and prefix the commands below with `fvm`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup.
-
-Clone the repository:
-
-```
+```sh
 git clone https://github.com/mpannu03/velin.git
 cd velin
+fvm install
+fvm flutter pub get
+fvm flutter run
 ```
 
-Install dependencies:
-
-```
-flutter pub get
-```
-
-Run the application:
-
-```
-flutter run
-```
-
-### Build
-
-To build a release for a supported desktop platform, use the corresponding Flutter build command.
-
-For example, on Windows:
-
-```
-flutter build windows --release
-```
-
-Refer to the Flutter documentation for platform-specific build requirements.
-
-## Project Structure
-
-Velin follows a feature-oriented architecture with a clear separation between application concerns, core contracts, data access, services, PDF engines, and UI features.
-
-The main project structure is:
-
-```
-lib/
-├── app/
-├── core/
-├── data/
-├── engine/
-├── features/
-├── l10n/
-├── platform/
-├── services/
-└── shared/
-```
-
-### Architecture Principles
-
-* `core/` contains contracts and domain concepts.
-* `data/` contains data access and persistence-related functionality.
-* `engine/` contains concrete PDF and document processing implementations.
-* `platform/` contains code that talks to the operating system (windows, file picker, logs).
-* `services/` contains reusable application-level services.
-* `features/` contains user-facing functionality and feature-specific UI.
-* `shared/` contains reusable UI components, extensions, and utilities.
-* `app/` contains application-level configuration and orchestration.
-* `l10n/` contains localization resources and generated localization code.
-
-Layers import downwards only, and an architecture test enforces it. The reasoning is in [ADR 0001](docs/decisions/0001-layer-architecture.md).
-
-## Roadmap
-
-Velin is actively developed. Areas of ongoing development include:
-
-* Mobile support
-* Additional PDF tools
-* Improvements to document workflows
-* UI and responsive layout improvements
-* Additional localization
-* Performance improvements
-* Additional platform support and release improvements
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) for what is planned now, next and later, linked to the GitHub issues.
+For an installable build, run `fvm flutter build windows --release` (or `macos`, `linux`).
 
 ## Contributing
 
-Contributions are welcome.
+Bug reports, ideas and pull requests are welcome.
 
-Before making a significant change, please consider opening an issue to discuss the idea first.
+- **Found a bug or miss something?** [Open an issue](https://github.com/mpannu03/velin/issues/new/choose).
+- **Want to write code?** [CONTRIBUTING.md](CONTRIBUTING.md) covers the setup, the architecture and the checks.
+- **Curious where it is going?** See the [roadmap](docs/ROADMAP.md) and the [design decisions](docs/decisions/README.md).
+- **Found a security problem?** Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
-For development guidelines, architecture conventions, testing requirements, and contribution workflow, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Code of Conduct
+## Built with
 
-Please read and follow the [Code of Conduct](CODE_OF_CONDUCT.md) when participating in the project.
-
-## Security
-
-If you discover a security vulnerability, please do not report it through a public GitHub issue.
-
-See [SECURITY.md](SECURITY.md) for information about reporting security vulnerabilities.
+[Flutter](https://flutter.dev), [pdfrx](https://pub.dev/packages/pdfrx) and PDFium for rendering, and [pdf_manipulator](https://pub.dev/packages/pdf_manipulator) and [pdf_cos](https://pub.dev/packages/pdf_cos) for the tools. Thank you to everyone who maintains them.
 
 ## License
 
-Velin is free software, licensed under the [GNU Affero General Public License v3.0](LICENSE).
-
-See the [LICENSE](LICENSE) file for the complete license terms.
-
-## Acknowledgements
-
-Velin is built with the help of the open-source Flutter and Dart ecosystem and the libraries that make PDF rendering and processing possible.
-
-Special thanks to the maintainers and contributors of the projects Velin depends on.
+Velin is free software under the [GNU Affero General Public License v3.0](LICENSE).
