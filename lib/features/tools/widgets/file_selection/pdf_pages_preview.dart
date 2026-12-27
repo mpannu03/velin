@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/features/tools/widgets/file_selection/page_preview_builder.dart';
 import 'package:velin/features/tools/widgets/file_selection/page_thumbnail.dart';
+import 'package:velin/features/tools/widgets/helper_text.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
@@ -24,7 +25,7 @@ class PdfPagesPreview extends StatelessWidget {
     return PagePreviewBuilder(
       filePath: filePath,
       builder: (context, document, {required failed}) {
-        if (failed) return _MutedText(context.l10n.toolsPreviewUnavailable);
+        if (failed) return HelperText(context.l10n.toolsPreviewUnavailable);
         if (document == null) {
           return const SizedBox(
             height: 160,
@@ -53,7 +54,7 @@ class _PageGrid extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _MutedText(l10n.toolsPreviewPageCount(pageCount)),
+        HelperText(l10n.toolsPreviewPageCount(pageCount)),
         const SizedBox(height: AppSpacing.md),
         Wrap(
           spacing: AppSpacing.lg,
@@ -86,26 +87,9 @@ class _PageGrid extends StatelessWidget {
         ),
         if (pageCount > shown) ...[
           const SizedBox(height: AppSpacing.md),
-          _MutedText(l10n.toolsPreviewMorePages(pageCount - shown)),
+          HelperText(l10n.toolsPreviewMorePages(pageCount - shown)),
         ],
       ],
-    );
-  }
-}
-
-class _MutedText extends StatelessWidget {
-  const _MutedText(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Text(
-      text,
-      style: theme.textTheme.bodySmall?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
     );
   }
 }
