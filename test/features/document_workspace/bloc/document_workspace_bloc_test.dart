@@ -6,9 +6,7 @@ import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
-import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/services/recent/recent.dart';
-import 'package:velin/shared/effects/effects.dart';
 
 class MockDocumentEngine extends Mock implements DocumentEngine;
 
@@ -16,24 +14,16 @@ class MockTextSearchCapability extends Mock implements TextSearchCapability;
 
 class MockRecentDocumentService extends Mock implements RecentDocumentService;
 
-class MockDictionaryService extends Mock implements DictionaryService;
-
-class MockAppEffectController extends Mock implements AppEffectController;
-
 void main() {
   late MockDocumentEngine engine;
   late MockTextSearchCapability textSearch;
   late MockRecentDocumentService recentDocumentService;
-  late MockAppEffectController appEffectController;
-  late MockDictionaryService dictionaryService;
   late TextSearchResult result;
 
   DocumentWorkspaceBloc buildBloc() {
     return DocumentWorkspaceBloc(
       engine: engine,
       recentDocumentService: recentDocumentService,
-      appEffectController: appEffectController,
-      dictionaryService: dictionaryService,
     );
   }
 
@@ -46,8 +36,6 @@ void main() {
     engine = MockDocumentEngine();
     textSearch = MockTextSearchCapability();
     recentDocumentService = MockRecentDocumentService();
-    appEffectController = MockAppEffectController();
-    dictionaryService = MockDictionaryService();
 
     result = const TextSearchResult(index: 0, pageNumber: 1, text: 'needle');
 
@@ -306,5 +294,61 @@ void main() {
     verify: (_) {
       verify(() => textSearch.clear()).called(1);
     },
+  );
+
+  blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
+    'text selected with the dictionary tool opens the panel and asks for a '
+    'lookup, again for the same text',
+    build: buildBloc,
+    seed: () => const DocumentWorkspaceLoaded(
+      pageCount: 1,
+      currentZoom: 1,
+      currentPage: 1,
+      selectedTool: WorkspaceTool.dictionary,
+    ),
+    act: (bloc) => bloc
+      ..add(const DocumentWorkspaceTextSelected('ledger'))
+      ..add(const DocumentWorkspaceTextSelected('ledger')),
+    expect: () => [
+      for (final id in [1, 2])
+        isA<DocumentWorkspaceLoaded>()
+            .having(
+              (state) => state.selectedPanel,
+              'selectedPanel',
+              WorkspacePanel.dictionary,
+            )
+            .having(
+              (state) => state.dictionaryLookupRequest,
+              'dictionaryLookupRequest',
+              DictionaryLookupRequest(id: id, text: 'ledger'),
+            ),
+    ],
+  );
+
+  blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
+    'selecting text with another tool, or blank text, asks for no lookup',
+    build: buildBloc,
+    seed: () => const DocumentWorkspaceLoaded(
+      pageCount: 1,
+      currentZoom: 1,
+      currentPage: 1,
+    ),
+    act: (bloc) => bloc
+      ..add(const DocumentWorkspaceTextSelected('ledger'))
+      ..add(const DocumentWorkspaceToolSelected(WorkspaceTool.dictionary))
+      ..add(const DocumentWorkspaceTextSelected('  ')),
+    expect: () => [
+      isA<DocumentWorkspaceLoaded>()
+          .having(
+            (state) => state.selectedTool,
+            'selectedTool',
+            WorkspaceTool.dictionary,
+          )
+          .having(
+            (state) => state.dictionaryLookupRequest,
+            'dictionaryLookupRequest',
+            null,
+          ),
+    ],
   );
 }

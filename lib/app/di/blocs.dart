@@ -2,7 +2,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/core/file/file_picker.dart';
-import 'package:velin/features/document_workspace/bloc/document_workspace_bloc.dart';
+import 'package:velin/features/document_workspace/document_workspace.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
 import 'package:velin/features/tools/tools.dart';
@@ -23,6 +23,11 @@ void registerBlocDependencies() {
     (engine, _) => DocumentWorkspaceBloc(
       engine: engine,
       recentDocumentService: getIt<RecentDocumentService>(),
+    ),
+  );
+
+  getIt.registerFactory<DictionaryCubit>(
+    () => DictionaryCubit(
       dictionaryService: getIt<DictionaryService>(),
       appEffectController: getIt<AppEffectController>(),
     ),

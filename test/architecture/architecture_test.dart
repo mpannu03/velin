@@ -63,10 +63,7 @@ const _getItAllowList = <String>{};
 
 const _dumbWidgetAllowList = <String>{};
 
-const _fileLengthAllowList = {
-  'lib/features/document_workspace/bloc/document_workspace_bloc.dart',
-  'lib/features/document_workspace/widgets/panel/dictionary_panel.dart',
-};
+const _fileLengthAllowList = <String>{};
 
 const _featureShapeAllowList = <String>{};
 

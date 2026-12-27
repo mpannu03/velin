@@ -24,7 +24,7 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
     this.searchState = const SearchState(),
     this.bookmarks = const [],
     this.annotations = const [],
-    this.dictionaryState = const DictionaryState(),
+    this.dictionaryLookupRequest,
   });
 
   final int currentPage;
@@ -35,7 +35,10 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
   final SearchState searchState;
   final List<Bookmark> bookmarks;
   final List<Annotation> annotations;
-  final DictionaryState dictionaryState;
+
+  /// The latest text selected with the dictionary tool; the page passes it
+  /// on to the `DictionaryCubit`.
+  final DictionaryLookupRequest? dictionaryLookupRequest;
 
   DocumentWorkspaceLoaded copyWith({
     int? currentPage,
@@ -46,7 +49,7 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
     SearchState? searchState,
     List<Bookmark>? bookmarks,
     List<Annotation>? annotations,
-    DictionaryState? dictionaryState,
+    DictionaryLookupRequest? dictionaryLookupRequest,
   }) {
     return DocumentWorkspaceLoaded(
       currentPage: currentPage ?? this.currentPage,
@@ -57,7 +60,8 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
       searchState: searchState ?? this.searchState,
       bookmarks: bookmarks ?? this.bookmarks,
       annotations: annotations ?? this.annotations,
-      dictionaryState: dictionaryState ?? this.dictionaryState,
+      dictionaryLookupRequest:
+          dictionaryLookupRequest ?? this.dictionaryLookupRequest,
     );
   }
 }
