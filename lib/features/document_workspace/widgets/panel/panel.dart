@@ -6,5 +6,8 @@ export 'dictionary_panel.dart';
 export 'document_workspace_panel.dart';
 export 'empty_state_shell.dart';
 export 'page_indicator.dart';
+export 'panel_search_field.dart';
 export 'panel_shell.dart';
 export 'search_panel.dart';
+export 'search_result_item.dart';
+export 'tools_panel.dart';

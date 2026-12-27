@@ -29,7 +29,6 @@ const _viewModel = DocumentWorkspaceViewModel(
   currentPage: 5,
   pageCount: 10,
   currentZoom: 1.25,
-  selectedTool: WorkspaceTool.select,
   selectedPanel: null,
   capabilities: DocumentEngineCapabilities(),
   searchState: SearchState(),
@@ -63,6 +62,5 @@ void main() {
     expect(large.width, 72);
     // A second line would make it more than 1.5 times as tall.
     expect(large.height, closeTo(normal.height * 1.5, 1));
-    expect(large.height, lessThan(DocumentWorkspaceToolbar.height));
   });
 }

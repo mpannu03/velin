@@ -14,9 +14,7 @@ void main() {
           onTextSearch: (_, _) {},
           onClearSearch: () {},
           onTextSearchResultSelected: (_) {},
-          results: const [],
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(),
         ),
       );
 
@@ -39,9 +37,7 @@ void main() {
           },
           onClearSearch: () {},
           onTextSearchResultSelected: (_) {},
-          results: const [],
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(),
         ),
       );
 
@@ -67,9 +63,7 @@ void main() {
           },
           onClearSearch: () {},
           onTextSearchResultSelected: (_) {},
-          results: const [],
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(),
         ),
       );
 
@@ -92,9 +86,7 @@ void main() {
           onTextSearch: (_, _) => searchCalled = true,
           onClearSearch: () => clearCalled = true,
           onTextSearchResultSelected: (_) {},
-          results: const [],
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(),
         ),
       );
 
@@ -113,13 +105,12 @@ void main() {
           onTextSearch: (_, _) {},
           onClearSearch: () => clearCalled = true,
           onTextSearchResultSelected: (_) {},
-          results: const [],
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(),
         ),
       );
 
       await tester.enterText(find.byType(TextField), 'flutter');
+      await tester.pump();
 
       await tester.tap(find.byTooltip('Clear Search'));
 
@@ -147,17 +138,15 @@ void main() {
           onTextSearch: (_, _) {},
           onClearSearch: () {},
           onTextSearchResultSelected: (_) {},
-          results: results,
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(results: results),
         ),
       );
 
       expect(find.byType(SearchResultItem), findsNWidgets(2));
       expect(find.text('Flutter is a UI toolkit.'), findsOneWidget);
       expect(find.text('Flutter supports multiple platforms.'), findsOneWidget);
-      expect(find.text('Page 2'), findsOneWidget);
-      expect(find.text('Page 5'), findsOneWidget);
+      expect(find.text('2'), findsOneWidget);
+      expect(find.text('5'), findsOneWidget);
     });
 
     testWidgets('displays result count', (tester) async {
@@ -172,9 +161,7 @@ void main() {
           onTextSearch: (_, _) {},
           onClearSearch: () {},
           onTextSearchResultSelected: (_) {},
-          results: results,
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(results: results),
         ),
       );
 
@@ -198,9 +185,7 @@ void main() {
           onTextSearchResultSelected: (value) {
             selectedResult = value;
           },
-          results: const [result],
-          currentIndex: null,
-          isLoading: false,
+          searchState: const SearchState(results: [result]),
         ),
       );
 
@@ -216,13 +201,10 @@ void main() {
           onTextSearch: (_, _) {},
           onClearSearch: () {},
           onTextSearchResultSelected: (_) {},
-          results: const [],
-          currentIndex: null,
-          isLoading: true,
+          searchState: const SearchState(isLoading: true),
         ),
       );
 
-      expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
@@ -235,15 +217,9 @@ void main() {
             onTextSearch: (_, _) {},
             onClearSearch: () {},
             onTextSearchResultSelected: (_) {},
-            results: const [],
-            currentIndex: null,
-            isLoading: false,
+            searchState: const SearchState(query: 'flutter'),
           ),
         );
-
-        await tester.enterText(find.byType(TextField), 'flutter');
-        await tester.testTextInput.receiveAction(TextInputAction.search);
-        await tester.pumpAndSettle();
 
         expect(find.text('No match found'), findsOneWidget);
       },

@@ -1,1 +1,0 @@
-enum WorkspaceTool { select, dictionary }

@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/widgets/panel/dictionary_entry_details.dart';
 import 'package:velin/features/document_workspace/widgets/panel/empty_state_shell.dart';
+import 'package:velin/features/document_workspace/widgets/panel/panel_search_field.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
-import 'package:velin/shared/widgets/widgets.dart';
 
+/// Looks up typed words and, while open, words selected on the page.
 class DictionaryPanel extends StatefulWidget {
   const DictionaryPanel({
     super.key,
@@ -40,9 +41,7 @@ class _DictionaryPanelState extends State<DictionaryPanel> {
   void didUpdateWidget(covariant DictionaryPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
     final next = widget.dictionaryState.query ?? '';
-    if (next != oldWidget.dictionaryState.query &&
-        next != _controller.text &&
-        !_focusNode.hasFocus) {
+    if (next != oldWidget.dictionaryState.query && next != _controller.text) {
       _controller.text = next;
     }
   }
@@ -67,65 +66,24 @@ class _DictionaryPanelState extends State<DictionaryPanel> {
     _controller.clear();
     widget.onClear();
     _focusNode.requestFocus();
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final state = widget.dictionaryState;
-    final hasText = _controller.text.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
+        PanelSearchField(
           controller: _controller,
           focusNode: _focusNode,
-          autofocus: true,
-          textInputAction: TextInputAction.search,
-          onChanged: (_) => setState(() {}),
-          onSubmitted: (_) => _handleSubmit(),
-          decoration: InputDecoration(
-            hintText: context.l10n.panelDictionaryHint,
-            suffixIcon: hasText
-                ? IconButton(
-                    onPressed: _handleSubmit,
-                    icon: const Icon(Symbols.search),
-                  )
-                : null,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            isDense: true,
-          ),
+          hintText: context.l10n.panelDictionaryHint,
+          clearTooltip: context.l10n.panelDictionaryClear,
+          onSubmitted: _handleSubmit,
+          onCleared: _handleClear,
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Row(
-          children: [
-            if (state.query != null && state.query!.isNotEmpty)
-              Expanded(
-                child: Text(
-                  state.query!,
-                  style: Theme.of(context).textTheme.labelMedium
-                      ?.copyWith(fontWeight: FontWeight.w600),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              )
-            else
-              const Spacer(),
-            VelinToolButton(
-              icon: Symbols.clear_all,
-              toolTip: context.l10n.panelDictionaryClear,
-              onPressed: _handleClear,
-            ),
-          ],
-        ),
-        if (state.isLoading)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: LinearProgressIndicator(minHeight: AppSpacing.xxs),
-          ),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.md),
         Expanded(child: _buildBody(context, state)),
       ],
     );

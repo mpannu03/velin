@@ -415,18 +415,6 @@ abstract class AppLocalizations {
   /// **'Licensed under the GNU Affero General Public License v3.0.'**
   String get aboutLicense;
 
-  /// Label for the Select action.
-  ///
-  /// In en, this message translates to:
-  /// **'Select'**
-  String get toolSelect;
-
-  /// Label for the Dictionary action.
-  ///
-  /// In en, this message translates to:
-  /// **'Dictionary'**
-  String get toolDictionary;
-
   /// Label for the Comments panel.
   ///
   /// In en, this message translates to:
@@ -466,7 +454,7 @@ abstract class AppLocalizations {
   /// Message shown in the Dictionary panel before any lookup.
   ///
   /// In en, this message translates to:
-  /// **'Enter a word to look up its meaning'**
+  /// **'Select any word on the page to look it up. Definitions come from Wiktionary and need a connection.'**
   String get panelDictionaryEmpty;
 
   /// Message shown in the Dictionary panel when no definition was found.
@@ -516,6 +504,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page number'**
   String get toolPageNumber;
+
+  /// Heading of the reader's side panel listing the PDF tools for the open document.
+  ///
+  /// In en, this message translates to:
+  /// **'Use on this document'**
+  String get panelToolsTitle;
+
+  /// Follows the page number field in the reader toolbar, as in 'page 12 of 40'.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String toolPageTotal(int total);
 
   /// Tooltip of the button that closes the reader's side panel.
   ///

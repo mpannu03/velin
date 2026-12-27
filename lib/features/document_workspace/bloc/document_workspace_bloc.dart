@@ -20,7 +20,6 @@ class DocumentWorkspaceBloc
     on<DocumentWorkspaceStarted>(_onStarted);
     on<DocumentWorkspacePageChanged>(_onPageChanged);
     on<DocumentWorkspaceZoomChanged>(_onZoomChanged);
-    on<DocumentWorkspaceToolSelected>(_onToolSelected);
     on<DocumentWorkspacePanelSelected>(_onPanelSelected);
     on<DocumentWorkspacePanelClosed>(_onPanelClosed);
     on<DocumentWorkspaceReady>(_onReady);
@@ -151,19 +150,6 @@ class DocumentWorkspaceBloc
     emit(currentState.copyWith(currentZoom: event.zoom));
   }
 
-  void _onToolSelected(
-    DocumentWorkspaceToolSelected event,
-    Emitter<DocumentWorkspaceState> emit,
-  ) {
-    final currentState = state;
-
-    if (currentState is! DocumentWorkspaceLoaded) {
-      return;
-    }
-
-    emit(currentState.copyWith(selectedTool: event.tool));
-  }
-
   void _onPanelSelected(
     DocumentWorkspacePanelSelected event,
     Emitter<DocumentWorkspaceState> emit,
@@ -208,10 +194,7 @@ class DocumentWorkspaceBloc
 
     emit(
       currentState.copyWith(
-        searchState: currentState.searchState.copyWith(
-          results: const [],
-          isLoading: true,
-        ),
+        searchState: SearchState(query: event.text, isLoading: true),
       ),
     );
 
@@ -317,12 +300,11 @@ class DocumentWorkspaceBloc
       return;
     }
 
-    if (currentState.selectedTool == WorkspaceTool.dictionary) {
+    if (currentState.selectedPanel == WorkspacePanel.dictionary) {
       final previousId = currentState.dictionaryLookupRequest?.id ?? 0;
 
       emit(
         currentState.copyWith(
-          selectedPanel: WorkspacePanel.dictionary,
           dictionaryLookupRequest: DictionaryLookupRequest(
             id: previousId + 1,
             text: event.text,

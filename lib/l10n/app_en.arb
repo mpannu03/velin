@@ -282,16 +282,6 @@
     "description": "License line in the About dialog."
   },
 
-  "toolSelect": "Select",
-  "@toolSelect": {
-    "description": "Label for the Select action."
-  },
-
-  "toolDictionary": "Dictionary",
-  "@toolDictionary": {
-    "description": "Label for the Dictionary action."
-  },
-
   "panelComments": "Comments",
   "@panelComments": {
     "description": "Label for the Comments panel."
@@ -322,7 +312,7 @@
     "description": "Tooltip for the clear button in the Dictionary panel."
   },
 
-  "panelDictionaryEmpty": "Enter a word to look up its meaning",
+  "panelDictionaryEmpty": "Select any word on the page to look it up. Definitions come from Wiktionary and need a connection.",
   "@panelDictionaryEmpty": {
     "description": "Message shown in the Dictionary panel before any lookup."
   },
@@ -365,6 +355,17 @@
   "toolPageNumber": "Page number",
   "@toolPageNumber": {
     "description": "Accessibility label of the reader's page number field."
+  },
+
+  "panelToolsTitle": "Use on this document",
+  "@panelToolsTitle": {
+    "description": "Heading of the reader's side panel listing the PDF tools for the open document."
+  },
+
+  "toolPageTotal": "of {total}",
+  "@toolPageTotal": {
+    "description": "Follows the page number field in the reader toolbar, as in 'page 12 of 40'.",
+    "placeholders": {"total": {"type": "int"}}
   },
 
   "panelClose": "Close panel",

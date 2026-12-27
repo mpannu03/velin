@@ -11,7 +11,6 @@ void main() {
         currentPage: 3,
         pageCount: 10,
         currentZoom: 1.5,
-        selectedTool: WorkspaceTool.dictionary,
         selectedPanel: WorkspacePanel.search,
         searchState: SearchState(query: 'velin'),
       );
@@ -26,7 +25,6 @@ void main() {
           currentPage: 3,
           pageCount: 10,
           currentZoom: 1.5,
-          selectedTool: WorkspaceTool.dictionary,
           selectedPanel: WorkspacePanel.search,
           capabilities: capabilities,
           searchState: SearchState(query: 'velin'),

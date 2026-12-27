@@ -200,12 +200,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Licensed under the GNU Affero General Public License v3.0.';
 
   @override
-  String get toolSelect => 'Select';
-
-  @override
-  String get toolDictionary => 'Dictionary';
-
-  @override
   String get panelComments => 'Comments';
 
   @override
@@ -224,7 +218,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get panelDictionaryClear => 'Clear dictionary lookup';
 
   @override
-  String get panelDictionaryEmpty => 'Enter a word to look up its meaning';
+  String get panelDictionaryEmpty =>
+      'Select any word on the page to look it up. Definitions come from Wiktionary and need a connection.';
 
   @override
   String get panelDictionaryNotFound => 'No definition found';
@@ -249,6 +244,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolPageNumber => 'Page number';
+
+  @override
+  String get panelToolsTitle => 'Use on this document';
+
+  @override
+  String toolPageTotal(int total) {
+    return 'of $total';
+  }
 
   @override
   String get panelClose => 'Close panel';

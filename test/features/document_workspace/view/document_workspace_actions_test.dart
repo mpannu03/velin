@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
+import 'package:velin/features/tools/tools.dart';
 
 class MockDocumentWorkspaceBloc
     extends MockBloc<DocumentWorkspaceEvent, DocumentWorkspaceState>
@@ -17,11 +18,13 @@ void main() {
   late MockDocumentWorkspaceBloc bloc;
   late MockDictionaryCubit dictionary;
   late MockDocumentEngineActions engine;
+  late List<String> locations;
   late DocumentWorkspaceActions actions;
 
   setUpAll(() => registerFallbackValue(const DocumentWorkspaceStarted()));
 
   setUp(() {
+    locations = [];
     bloc = MockDocumentWorkspaceBloc();
     dictionary = MockDictionaryCubit();
     when(() => dictionary.lookup(any())).thenAnswer((_) async {});
@@ -34,7 +37,12 @@ void main() {
     when(engine.nextPage).thenAnswer((_) async {});
     when(() => engine.goToPage(any())).thenAnswer((_) async {});
 
-    actions = DocumentWorkspaceActions.of(bloc, dictionary, engine);
+    actions = DocumentWorkspaceActions.of(
+      bloc,
+      dictionary,
+      engine,
+      navigate: locations.add,
+    );
   });
 
   group('DocumentWorkspaceActions.of', () {
@@ -67,13 +75,19 @@ void main() {
       verifyNever(() => bloc.add(any()));
     });
 
+    test('opens a tool by its route', () {
+      actions.onToolSelected(ToolRegistry.mergePdf);
+
+      expect(locations, [ToolRegistry.mergePdf.route]);
+      verifyNever(() => bloc.add(any()));
+    });
+
     test('sends everything else to the bloc as events', () {
       const result = TextSearchResult(index: 0, pageNumber: 1, text: 'velin');
       const bookmark = Bookmark(id: 'b1', title: 'Intro', page: 1);
       const annotation = Annotation(id: 'a1', pageNumber: 1);
 
       actions
-        ..onToolSelected(WorkspaceTool.dictionary)
         ..onPanelSelected(WorkspacePanel.search)
         ..onPanelClosed()
         ..onTextSearch('velin', true)
@@ -84,7 +98,6 @@ void main() {
 
       final events = verify(() => bloc.add(captureAny())).captured;
       expect(events, [
-        isA<DocumentWorkspaceToolSelected>(),
         isA<DocumentWorkspacePanelSelected>(),
         isA<DocumentWorkspacePanelClosed>(),
         isA<DocumentWorkspaceSearch>(),

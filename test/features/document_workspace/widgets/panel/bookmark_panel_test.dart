@@ -6,6 +6,38 @@ import 'package:velin/features/document_workspace/document_workspace.dart';
 import '../../../../helpers/helpers.dart';
 
 void main() {
+  group('currentBookmark', () {
+    const section = Bookmark(id: '2.1', title: 'Section', page: 6);
+    const part = Bookmark(
+      id: '2',
+      title: 'Part',
+      page: 4,
+      children: [
+        Bookmark(id: '2.0', title: 'Opening', page: 4),
+        section,
+      ],
+    );
+    const bookmarks = [
+      Bookmark(id: '1', title: 'Introduction', page: 2),
+      part,
+      Bookmark(id: '3', title: 'Appendix', page: 9),
+    ];
+
+    test('is the last one starting on or before the page', () {
+      expect(currentBookmark(bookmarks, 8), section);
+      expect(currentBookmark(bookmarks, 9)?.id, '3');
+    });
+
+    test('is the first of several on the same page', () {
+      expect(currentBookmark(bookmarks, 5), part);
+    });
+
+    test('is none before the first bookmark or without a page', () {
+      expect(currentBookmark(bookmarks, 1), isNull);
+      expect(currentBookmark(bookmarks, null), isNull);
+    });
+  });
+
   group('BookmarkPanel', () {
     testWidgets('shows empty state when there are no bookmarks', (
       tester,

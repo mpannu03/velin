@@ -3,14 +3,13 @@ import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/features/document_workspace/bloc/bloc.dart';
 import 'package:velin/features/document_workspace/models/models.dart';
 
-/// What the workspace shows around the document: the page, zoom, tool,
+/// What the workspace shows around the document: the page, zoom,
 /// panel and the panels' contents.
 class DocumentWorkspaceViewModel extends Equatable {
   const DocumentWorkspaceViewModel({
     required this.currentPage,
     required this.pageCount,
     required this.currentZoom,
-    required this.selectedTool,
     required this.selectedPanel,
     required this.capabilities,
     required this.searchState,
@@ -30,7 +29,6 @@ class DocumentWorkspaceViewModel extends Equatable {
       currentPage: state.currentPage,
       pageCount: state.pageCount,
       currentZoom: state.currentZoom,
-      selectedTool: state.selectedTool,
       selectedPanel: state.selectedPanel,
       capabilities: capabilities,
       searchState: state.searchState,
@@ -44,7 +42,6 @@ class DocumentWorkspaceViewModel extends Equatable {
   final int pageCount;
   final double currentZoom;
 
-  final WorkspaceTool selectedTool;
   final WorkspacePanel? selectedPanel;
 
   final DocumentEngineCapabilities capabilities;
@@ -59,7 +56,6 @@ class DocumentWorkspaceViewModel extends Equatable {
     currentPage,
     pageCount,
     currentZoom,
-    selectedTool,
     selectedPanel,
     capabilities,
     searchState,

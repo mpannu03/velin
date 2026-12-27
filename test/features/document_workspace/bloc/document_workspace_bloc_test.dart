@@ -142,25 +142,6 @@ void main() {
   );
 
   blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
-    'selects a tool',
-    build: buildBloc,
-    seed: () => const DocumentWorkspaceLoaded(
-      pageCount: 1,
-      currentZoom: 1,
-      currentPage: 1,
-    ),
-    act: (bloc) =>
-        bloc.add(const DocumentWorkspaceToolSelected(WorkspaceTool.dictionary)),
-    expect: () => [
-      isA<DocumentWorkspaceLoaded>().having(
-        (state) => state.selectedTool,
-        'selectedTool',
-        WorkspaceTool.dictionary,
-      ),
-    ],
-  );
-
-  blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
     'selects a panel',
     build: buildBloc,
     seed: () => const DocumentWorkspaceLoaded(
@@ -297,14 +278,14 @@ void main() {
   );
 
   blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
-    'text selected with the dictionary tool opens the panel and asks for a '
-    'lookup, again for the same text',
+    'text selected while the dictionary panel is open asks for a lookup, '
+    'again for the same text',
     build: buildBloc,
     seed: () => const DocumentWorkspaceLoaded(
       pageCount: 1,
       currentZoom: 1,
       currentPage: 1,
-      selectedTool: WorkspaceTool.dictionary,
+      selectedPanel: WorkspacePanel.dictionary,
     ),
     act: (bloc) => bloc
       ..add(const DocumentWorkspaceTextSelected('ledger'))
@@ -326,7 +307,8 @@ void main() {
   );
 
   blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
-    'selecting text with another tool, or blank text, asks for no lookup',
+    'selecting text without the dictionary panel, or blank text, asks for '
+    'no lookup',
     build: buildBloc,
     seed: () => const DocumentWorkspaceLoaded(
       pageCount: 1,
@@ -335,14 +317,14 @@ void main() {
     ),
     act: (bloc) => bloc
       ..add(const DocumentWorkspaceTextSelected('ledger'))
-      ..add(const DocumentWorkspaceToolSelected(WorkspaceTool.dictionary))
+      ..add(const DocumentWorkspacePanelSelected(WorkspacePanel.dictionary))
       ..add(const DocumentWorkspaceTextSelected('  ')),
     expect: () => [
       isA<DocumentWorkspaceLoaded>()
           .having(
-            (state) => state.selectedTool,
-            'selectedTool',
-            WorkspaceTool.dictionary,
+            (state) => state.selectedPanel,
+            'selectedPanel',
+            WorkspacePanel.dictionary,
           )
           .having(
             (state) => state.dictionaryLookupRequest,

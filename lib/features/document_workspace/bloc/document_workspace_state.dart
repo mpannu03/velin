@@ -19,7 +19,6 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
     required this.currentPage,
     required this.pageCount,
     required this.currentZoom,
-    this.selectedTool = WorkspaceTool.select,
     this.selectedPanel,
     this.searchState = const SearchState(),
     this.bookmarks = const [],
@@ -30,21 +29,19 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
   final int currentPage;
   final int pageCount;
   final double currentZoom;
-  final WorkspaceTool selectedTool;
   final WorkspacePanel? selectedPanel;
   final SearchState searchState;
   final List<Bookmark> bookmarks;
   final List<Annotation> annotations;
 
-  /// The latest text selected with the dictionary tool; the page passes it
-  /// on to the `DictionaryCubit`.
+  /// The latest text selected while the dictionary panel is open; the page
+  /// passes it on to the `DictionaryCubit`.
   final DictionaryLookupRequest? dictionaryLookupRequest;
 
   DocumentWorkspaceLoaded copyWith({
     int? currentPage,
     int? pageCount,
     double? currentZoom,
-    WorkspaceTool? selectedTool,
     Object? selectedPanel = unset,
     SearchState? searchState,
     List<Bookmark>? bookmarks,
@@ -55,7 +52,6 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
       currentPage: currentPage ?? this.currentPage,
       pageCount: pageCount ?? this.pageCount,
       currentZoom: currentZoom ?? this.currentZoom,
-      selectedTool: selectedTool ?? this.selectedTool,
       selectedPanel: copyNullable(selectedPanel, this.selectedPanel),
       searchState: searchState ?? this.searchState,
       bookmarks: bookmarks ?? this.bookmarks,

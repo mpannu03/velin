@@ -17,7 +17,7 @@ void main() {
     fitPage: () => calls.add('fitPage'),
     previousPage: () => calls.add('previousPage'),
     nextPage: () => calls.add('nextPage'),
-    onToolSelected: (tool) => calls.add('tool:${tool.name}'),
+    onToolSelected: (tool) => calls.add('tool:${tool.id.name}'),
     onPanelSelected: (panel) => calls.add('panel:${panel.name}'),
     onGotoPage: (page) => calls.add('goto:$page'),
     onPanelClosed: () => calls.add('panelClosed'),
@@ -43,7 +43,6 @@ void main() {
       currentPage: currentPage,
       pageCount: pageCount,
       currentZoom: 1.25,
-      selectedTool: WorkspaceTool.select,
       selectedPanel: selectedPanel,
       capabilities: capabilities,
       searchState: const SearchState(),
@@ -82,7 +81,7 @@ void main() {
     expect(find.text('Document Viewer'), findsOneWidget);
     expect(find.byType(DocumentWorkspaceToolbar), findsOneWidget);
     expect(find.byType(DocumentWorkspacePanel), findsNothing);
-    expect(find.text('/ 10'), findsOneWidget);
+    expect(find.text('of 10'), findsOneWidget);
     expect(find.text('125%'), findsOneWidget);
   });
 
@@ -117,11 +116,12 @@ void main() {
       'Zoom in',
       'Fit width',
       'Fit page',
-      'Search',
-      'Bookmarks',
-      'Dictionary',
     ]) {
       await tapTooltip(tester, tooltip);
+    }
+    for (final label in ['Search', 'Bookmarks', 'Dictionary', 'Tools']) {
+      await tester.tap(find.text(label));
+      await tester.pump();
     }
 
     expect(calls, [
@@ -134,6 +134,7 @@ void main() {
       'panel:search',
       'panel:bookmarks',
       'panel:dictionary',
+      'panel:tools',
     ]);
   });
 
@@ -145,9 +146,20 @@ void main() {
       buildViewModel(capabilities: const DocumentEngineCapabilities()),
     );
 
-    expect(find.byTooltip('Search'), findsNothing);
-    expect(find.byTooltip('Bookmarks'), findsNothing);
-    expect(find.byTooltip('Comments'), findsNothing);
+    expect(find.text('Search'), findsNothing);
+    expect(find.text('Bookmarks'), findsNothing);
+    expect(find.text('Comments'), findsNothing);
+  });
+
+  testWidgets('the Tools panel opens a tool', (tester) async {
+    await pumpLayout(
+      tester,
+      buildViewModel(selectedPanel: WorkspacePanel.tools),
+    );
+
+    await tester.tap(find.text('Merge PDF'));
+
+    expect(calls, ['tool:mergePdf']);
   });
 
   testWidgets('disables previous on the first page and next on the last', (

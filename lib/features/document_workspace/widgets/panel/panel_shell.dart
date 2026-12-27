@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/shared/theme/theme.dart';
 
+/// The frame every side panel shares: a title, a close button and the
+/// panel's [child].
 class PanelShell extends StatelessWidget {
   const PanelShell({
     super.key,
@@ -15,74 +17,46 @@ class PanelShell extends StatelessWidget {
 
   final Widget? trailing;
 
-  static const width = 320.0;
+  static const width = 340.0;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     // Flat: the layout separates it from the page with a hairline. A
     // Material (not a ColoredBox) so list rows' hover and ink show.
     return Material(
-      color: colorScheme.surface,
+      color: theme.colorScheme.surface,
       child: SizedBox(
         width: width,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Header(title: title, trailing: trailing),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  0,
-                  AppSpacing.md,
-                  AppSpacing.md,
-                ),
-                child: child,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.title, this.trailing});
-
-  final String title;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.sm,
-        AppSpacing.xs,
-        AppSpacing.sm,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: colorScheme.onSurface,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg + AppSpacing.xs,
+            AppSpacing.lg,
+            AppSpacing.lg + AppSpacing.xs,
+            0,
           ),
-          trailing ?? const SizedBox.shrink(),
-        ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                  ),
+                  ?trailing,
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Expanded(child: child),
+            ],
+          ),
+        ),
       ),
     );
   }
