@@ -1,5 +1,7 @@
 export 'bookmark_panel.dart';
 export 'comment_panel.dart';
+export 'dictionary_definition_tile.dart';
+export 'dictionary_entry_details.dart';
 export 'dictionary_panel.dart';
 export 'document_workspace_panel.dart';
 export 'empty_state_shell.dart';

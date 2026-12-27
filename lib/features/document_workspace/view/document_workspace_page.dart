@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/features/document_workspace/bloc/bloc.dart';
+import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
@@ -28,10 +31,15 @@ class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) =>
-          getIt<DocumentWorkspaceBloc>(param1: _engine)
-            ..add(const DocumentWorkspaceStarted()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) =>
+              getIt<DocumentWorkspaceBloc>(param1: _engine)
+                ..add(const DocumentWorkspaceStarted()),
+        ),
+        BlocProvider(create: (_) => getIt<DictionaryCubit>()),
+      ],
       child: BlocBuilder<DocumentWorkspaceBloc, DocumentWorkspaceState>(
         builder: (context, state) {
           return switch (state) {
@@ -83,6 +91,7 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
 
   late final DocumentWorkspaceActions _actions = DocumentWorkspaceActions.of(
     context.read<DocumentWorkspaceBloc>(),
+    context.read<DictionaryCubit>(),
     widget.engine.actions,
   );
 
@@ -108,7 +117,14 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
   Widget build(BuildContext context) {
     final documentViewer = _documentViewer!;
 
-    return BlocBuilder<DocumentWorkspaceBloc, DocumentWorkspaceState>(
+    return BlocConsumer<DocumentWorkspaceBloc, DocumentWorkspaceState>(
+      listenWhen: (previous, current) =>
+          _lookupRequest(previous) != _lookupRequest(current),
+      listener: (context, state) {
+        if (_lookupRequest(state) case final request?) {
+          unawaited(context.read<DictionaryCubit>().lookup(request.text));
+        }
+      },
       builder: (context, state) {
         return switch (state) {
           DocumentWorkspaceOpening() => Stack(
@@ -119,18 +135,26 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
             ],
           ),
 
-          DocumentWorkspaceLoaded() => DocumentWorkspaceView(
-            viewModel: DocumentWorkspaceViewModel.fromState(
-              state,
-              capabilities: widget.engine.capabilities,
+          DocumentWorkspaceLoaded() =>
+            BlocBuilder<DictionaryCubit, DictionaryState>(
+              builder: (context, dictionaryState) => DocumentWorkspaceView(
+                viewModel: DocumentWorkspaceViewModel.fromState(
+                  state,
+                  capabilities: widget.engine.capabilities,
+                  dictionaryState: dictionaryState,
+                ),
+                actions: _actions,
+                documentViewer: documentViewer,
+              ),
             ),
-            actions: _actions,
-            documentViewer: documentViewer,
-          ),
 
           _ => const SizedBox.shrink(),
         };
       },
     );
   }
+
+  static DictionaryLookupRequest? _lookupRequest(
+    DocumentWorkspaceState state,
+  ) => state is DocumentWorkspaceLoaded ? state.dictionaryLookupRequest : null;
 }

@@ -19,6 +19,9 @@ class MockDocumentWorkspaceBloc
     extends MockBloc<DocumentWorkspaceEvent, DocumentWorkspaceState>
     implements DocumentWorkspaceBloc;
 
+class MockDictionaryCubit extends MockCubit<DictionaryState>
+    implements DictionaryCubit;
+
 class FakeDocument extends Fake implements Document;
 
 void main() {
@@ -26,6 +29,7 @@ void main() {
   late MockDocumentEngine engine;
   late MockDocumentEngineActions actions;
   late MockDocumentWorkspaceBloc bloc;
+  late MockDictionaryCubit dictionary;
   late Document document;
 
   setUpAll(() {
@@ -39,6 +43,9 @@ void main() {
     engine = MockDocumentEngine();
     actions = MockDocumentEngineActions();
     bloc = MockDocumentWorkspaceBloc();
+    dictionary = MockDictionaryCubit();
+    when(() => dictionary.state).thenReturn(const DictionaryState());
+    when(() => dictionary.lookup(any())).thenAnswer((_) async {});
     document = FakeDocument();
 
     await getIt.reset();
@@ -48,6 +55,8 @@ void main() {
     getIt.registerFactoryParam<DocumentWorkspaceBloc, DocumentEngine, void>(
       (engine, _) => bloc,
     );
+
+    getIt.registerFactory<DictionaryCubit>(() => dictionary);
 
     when(() => engineFactory.create(document)).thenReturn(engine);
     when(() => engine.capabilities)
@@ -143,6 +152,60 @@ void main() {
     expect(after.viewModel.currentPage, 2);
     expect(after.actions, same(before.actions));
     expect(after.documentViewer, same(before.documentViewer));
+  });
+
+  testWidgets('looks up each text selected with the dictionary tool once', (
+    tester,
+  ) async {
+    const loaded = DocumentWorkspaceLoaded(
+      currentPage: 1,
+      pageCount: 10,
+      currentZoom: 1,
+    );
+    final requested = loaded.copyWith(
+      dictionaryLookupRequest: const DictionaryLookupRequest(
+        id: 1,
+        text: 'ledger',
+      ),
+    );
+    whenListen(
+      bloc,
+      Stream.fromIterable([
+        requested,
+        // Another change must not repeat the lookup.
+        requested.copyWith(currentPage: 2),
+      ]),
+      initialState: loaded,
+    );
+
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+    await tester.pump();
+
+    verify(() => dictionary.lookup('ledger')).called(1);
+  });
+
+  testWidgets('shows the state of the dictionary cubit', (tester) async {
+    const found = DictionaryState(query: 'ledger');
+    when(() => bloc.state).thenReturn(
+      const DocumentWorkspaceLoaded(
+        currentPage: 1,
+        pageCount: 10,
+        currentZoom: 1,
+      ),
+    );
+    whenListen(
+      dictionary,
+      Stream.value(found),
+      initialState: const DictionaryState(),
+    );
+
+    await pumpApp(tester, DocumentWorkspacePage(document: document));
+    await tester.pump();
+
+    final view = tester.widget<DocumentWorkspaceView>(
+      find.byType(DocumentWorkspaceView),
+    );
+    expect(view.viewModel.dictionaryState, found);
   });
 
   testWidgets('creates its engine once across rebuilds', (tester) async {

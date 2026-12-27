@@ -20,10 +20,11 @@ class DocumentWorkspaceViewModel extends Equatable {
   });
 
   /// The view model of a loaded workspace [state] whose engine offers
-  /// [capabilities].
+  /// [capabilities], with [dictionaryState] in the dictionary panel.
   factory DocumentWorkspaceViewModel.fromState(
     DocumentWorkspaceLoaded state, {
     required DocumentEngineCapabilities capabilities,
+    required DictionaryState dictionaryState,
   }) {
     return DocumentWorkspaceViewModel(
       currentPage: state.currentPage,
@@ -35,7 +36,7 @@ class DocumentWorkspaceViewModel extends Equatable {
       searchState: state.searchState,
       bookmarks: state.bookmarks,
       annotations: state.annotations,
-      dictionaryState: state.dictionaryState,
+      dictionaryState: dictionaryState,
     );
   }
 

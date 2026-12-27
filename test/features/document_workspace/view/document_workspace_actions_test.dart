@@ -8,10 +8,14 @@ class MockDocumentWorkspaceBloc
     extends MockBloc<DocumentWorkspaceEvent, DocumentWorkspaceState>
     implements DocumentWorkspaceBloc;
 
+class MockDictionaryCubit extends MockCubit<DictionaryState>
+    implements DictionaryCubit;
+
 class MockDocumentEngineActions extends Mock implements DocumentEngineActions;
 
 void main() {
   late MockDocumentWorkspaceBloc bloc;
+  late MockDictionaryCubit dictionary;
   late MockDocumentEngineActions engine;
   late DocumentWorkspaceActions actions;
 
@@ -19,6 +23,8 @@ void main() {
 
   setUp(() {
     bloc = MockDocumentWorkspaceBloc();
+    dictionary = MockDictionaryCubit();
+    when(() => dictionary.lookup(any())).thenAnswer((_) async {});
     engine = MockDocumentEngineActions();
     when(engine.zoomIn).thenAnswer((_) async {});
     when(engine.zoomOut).thenAnswer((_) async {});
@@ -28,7 +34,7 @@ void main() {
     when(engine.nextPage).thenAnswer((_) async {});
     when(() => engine.goToPage(any())).thenAnswer((_) async {});
 
-    actions = DocumentWorkspaceActions.of(bloc, engine);
+    actions = DocumentWorkspaceActions.of(bloc, dictionary, engine);
   });
 
   group('DocumentWorkspaceActions.of', () {
@@ -51,6 +57,16 @@ void main() {
       verify(() => engine.goToPage(4)).called(1);
     });
 
+    test('looks words up with the dictionary cubit', () {
+      actions
+        ..onDictionaryLookup('word')
+        ..onClearDictionary();
+
+      verify(() => dictionary.lookup('word')).called(1);
+      verify(dictionary.clear).called(1);
+      verifyNever(() => bloc.add(any()));
+    });
+
     test('sends everything else to the bloc as events', () {
       const result = TextSearchResult(index: 0, pageNumber: 1, text: 'velin');
       const bookmark = Bookmark(id: 'b1', title: 'Intro', page: 1);
@@ -64,9 +80,7 @@ void main() {
         ..onClearSearch()
         ..onTextSearchResultSelected(result)
         ..onBookmarkSelected(bookmark)
-        ..onAnnotationSelected(annotation)
-        ..onDictionaryLookup('word')
-        ..onClearDictionary();
+        ..onAnnotationSelected(annotation);
 
       final events = verify(() => bloc.add(captureAny())).captured;
       expect(events, [
@@ -78,8 +92,6 @@ void main() {
         isA<DocumentWorkspaceSelectSearch>(),
         isA<DocumentWorkspaceSelectBookmark>(),
         isA<DocumentWorkspaceSelectAnnotation>(),
-        isA<DocumentWorkspaceDictionaryLookup>(),
-        isA<DocumentWorkspaceClearDictionary>(),
       ]);
     });
   });

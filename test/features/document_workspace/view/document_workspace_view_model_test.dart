@@ -14,11 +14,14 @@ void main() {
         selectedTool: WorkspaceTool.dictionary,
         selectedPanel: WorkspacePanel.search,
         searchState: SearchState(query: 'velin'),
-        dictionaryState: DictionaryState(query: 'word'),
       );
 
       expect(
-        DocumentWorkspaceViewModel.fromState(state, capabilities: capabilities),
+        DocumentWorkspaceViewModel.fromState(
+          state,
+          capabilities: capabilities,
+          dictionaryState: const DictionaryState(query: 'word'),
+        ),
         const DocumentWorkspaceViewModel(
           currentPage: 3,
           pageCount: 10,
@@ -43,6 +46,7 @@ void main() {
             currentZoom: 1,
           ),
           capabilities: capabilities,
+          dictionaryState: const DictionaryState(),
         );
       }
 

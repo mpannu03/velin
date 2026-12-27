@@ -25,10 +25,11 @@ class DocumentWorkspaceActions {
     required this.onClearDictionary,
   });
 
-  /// The actions that move the view with [engine] and send everything else
-  /// to [bloc] as events.
+  /// The actions that move the view with [engine], look words up with
+  /// [dictionary] and send everything else to [bloc] as events.
   factory DocumentWorkspaceActions.of(
     DocumentWorkspaceBloc bloc,
+    DictionaryCubit dictionary,
     DocumentEngineActions engine,
   ) {
     return DocumentWorkspaceActions(
@@ -57,12 +58,8 @@ class DocumentWorkspaceActions {
       onAnnotationSelected: (annotation) {
         bloc.add(DocumentWorkspaceSelectAnnotation(annotation));
       },
-      onDictionaryLookup: (word) {
-        bloc.add(DocumentWorkspaceDictionaryLookup(word));
-      },
-      onClearDictionary: () {
-        bloc.add(const DocumentWorkspaceClearDictionary());
-      },
+      onDictionaryLookup: dictionary.lookup,
+      onClearDictionary: dictionary.clear,
     );
   }
 
