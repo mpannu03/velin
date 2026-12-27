@@ -65,22 +65,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open a PDF or drop one on this window. Velin remembers your place on this device.';
 
   @override
-  String get homeOpenDocument => 'Open…';
+  String get homeOpenDocument => 'Open a file';
 
   @override
   String get homeOpening => 'Opening…';
 
   @override
-  String get homeBrowseTools => 'Browse tools';
-
-  @override
-  String get homeJumpBackIn => 'Jump back in';
-
-  @override
   String get homeColumnFolder => 'Folder';
-
-  @override
-  String get homeQuickTools => 'Quick tools';
 
   @override
   String get homeAllTools => 'All tools';
@@ -112,6 +103,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String homePageProgress(int current, int total) {
     return 'Page $current of $total';
   }
+
+  @override
+  String get homeKeepReading => 'Keep reading';
+
+  @override
+  String get homeOpenAgain => 'Open again';
+
+  @override
+  String homeStoppedAt(int current, int total) {
+    return 'You stopped on page $current of $total';
+  }
+
+  @override
+  String homeFinishedAll(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'You finished all $total pages',
+      one: 'You finished the only page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeFinished => 'Finished';
 
   @override
   String get timeJustNow => 'Just now';

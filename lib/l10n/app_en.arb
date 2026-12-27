@@ -89,7 +89,7 @@
     "description": "Home page subtitle when there are no recent documents."
   },
 
-  "homeOpenDocument": "Open…",
+  "homeOpenDocument": "Open a file",
   "@homeOpenDocument": {
     "description": "Home page button that lets the user pick a document."
   },
@@ -99,29 +99,14 @@
     "description": "Home page button label while a document is being opened."
   },
 
-  "homeBrowseTools": "Browse tools",
-  "@homeBrowseTools": {
-    "description": "Home page button that goes to the PDF tools."
-  },
-
-  "homeJumpBackIn": "Jump back in",
-  "@homeJumpBackIn": {
-    "description": "Heading above the covers of the most recently opened documents."
-  },
-
   "homeColumnFolder": "Folder",
   "@homeColumnFolder": {
     "description": "Column heading: the folder a recent document is in."
   },
 
-  "homeQuickTools": "Quick tools",
-  "@homeQuickTools": {
-    "description": "Heading of the row of common PDF tools on the home page."
-  },
-
   "homeAllTools": "All tools",
   "@homeAllTools": {
-    "description": "Link next to the quick tools heading that opens the full Tools page."
+    "description": "Link after the common tools on Home that opens the full Tools page."
   },
 
   "homeAllDocuments": "All documents",
@@ -164,6 +149,33 @@
   "@homePageProgress": {
     "description": "Reading position of a recent document.",
     "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}
+  },
+
+  "homeKeepReading": "Keep reading",
+  "@homeKeepReading": {
+    "description": "Button that opens the document read last, where the reader stopped."
+  },
+
+  "homeOpenAgain": "Open again",
+  "@homeOpenAgain": {
+    "description": "Button that opens the document read last when it was read to the end."
+  },
+
+  "homeStoppedAt": "You stopped on page {current} of {total}",
+  "@homeStoppedAt": {
+    "description": "Where the reader stopped in the document read last.",
+    "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}
+  },
+
+  "homeFinishedAll": "{total, plural, =1{You finished the only page} other{You finished all {total} pages}}",
+  "@homeFinishedAll": {
+    "description": "Shown for the document read last when it was read to the end.",
+    "placeholders": {"total": {"type": "int"}}
+  },
+
+  "homeFinished": "Finished",
+  "@homeFinished": {
+    "description": "Shown under a recent document that was read to the end."
   },
 
   "timeJustNow": "Just now",

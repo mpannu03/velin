@@ -5,6 +5,7 @@ import 'package:velin/app/navigation/app_navigation.dart';
 import 'package:velin/app/navigation/desktop_navigation.dart';
 import 'package:velin/app/shell/desktop_shell.dart';
 import 'package:velin/core/document/document.dart';
+import 'package:velin/core/recent/recent.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
 
@@ -17,6 +18,18 @@ final List<Document> _documents = [
   _document('Pride and Prejudice'),
   _document('Quarterly report for the board, third revision'),
   _document('Lease agreement'),
+];
+
+final List<RecentDocument> _recents = [
+  for (final (index, document) in _documents.indexed)
+    RecentDocument(
+      path: document.path,
+      pageCount: 40,
+      currentPage: 12 * (index + 1),
+      // Old enough to show as a fixed date, not "days ago".
+      lastOpenedAt: DateTime(2025, 3, 14 - index),
+      documentType: document.type,
+    ),
 ];
 
 final _homeActions = HomeActions(
@@ -46,7 +59,7 @@ Widget _shell({
     ),
     child: section == AppNavigationItem.home
         ? HomeView(
-            viewModel: const HomeViewModel(recentDocuments: []),
+            viewModel: HomeViewModel(recentDocuments: _recents),
             actions: _homeActions,
           )
         : const SizedBox.expand(),

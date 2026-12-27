@@ -48,8 +48,6 @@ const _allowList = {
   'lib/features/document_workspace/widgets/panel/comment_panel.dart: EdgeInsets.symmetric(horizontal: 16, vertical: 4)',
   'lib/features/document_workspace/widgets/panel/page_indicator.dart: TextStyle(',
   'lib/features/document_workspace/widgets/panel/page_indicator.dart: fontSize: 14',
-  'lib/features/home/widgets/recent_table.dart: SizedBox(width: 110',
-  'lib/features/home/widgets/recent_table.dart: SizedBox(width: 160',
   'lib/features/reader/widgets/reader_empty_state.dart: SizedBox(height: 20',
   'lib/features/reader/widgets/reader_empty_state.dart: SizedBox(height: 6',
   'lib/features/tools/sub_features/add_watermark/presentation/widgets/label_slider.dart: SizedBox(width: 110',

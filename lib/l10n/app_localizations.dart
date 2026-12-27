@@ -196,7 +196,7 @@ abstract class AppLocalizations {
   /// Home page button that lets the user pick a document.
   ///
   /// In en, this message translates to:
-  /// **'Open…'**
+  /// **'Open a file'**
   String get homeOpenDocument;
 
   /// Home page button label while a document is being opened.
@@ -205,31 +205,13 @@ abstract class AppLocalizations {
   /// **'Opening…'**
   String get homeOpening;
 
-  /// Home page button that goes to the PDF tools.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse tools'**
-  String get homeBrowseTools;
-
-  /// Heading above the covers of the most recently opened documents.
-  ///
-  /// In en, this message translates to:
-  /// **'Jump back in'**
-  String get homeJumpBackIn;
-
   /// Column heading: the folder a recent document is in.
   ///
   /// In en, this message translates to:
   /// **'Folder'**
   String get homeColumnFolder;
 
-  /// Heading of the row of common PDF tools on the home page.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick tools'**
-  String get homeQuickTools;
-
-  /// Link next to the quick tools heading that opens the full Tools page.
+  /// Link after the common tools on Home that opens the full Tools page.
   ///
   /// In en, this message translates to:
   /// **'All tools'**
@@ -282,6 +264,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page {current} of {total}'**
   String homePageProgress(int current, int total);
+
+  /// Button that opens the document read last, where the reader stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reading'**
+  String get homeKeepReading;
+
+  /// Button that opens the document read last when it was read to the end.
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get homeOpenAgain;
+
+  /// Where the reader stopped in the document read last.
+  ///
+  /// In en, this message translates to:
+  /// **'You stopped on page {current} of {total}'**
+  String homeStoppedAt(int current, int total);
+
+  /// Shown for the document read last when it was read to the end.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{You finished the only page} other{You finished all {total} pages}}'**
+  String homeFinishedAll(int total);
+
+  /// Shown under a recent document that was read to the end.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get homeFinished;
 
   /// Relative time: less than a minute ago.
   ///

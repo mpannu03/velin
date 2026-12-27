@@ -1,5 +1,7 @@
-export 'home_header.dart';
+export 'current_document.dart';
 export 'home_quick_tools.dart';
+export 'home_section_title.dart';
+export 'recent_cover.dart';
 export 'recent_empty_state.dart';
 export 'recent_helpers.dart';
 export 'recent_progress_bar.dart';

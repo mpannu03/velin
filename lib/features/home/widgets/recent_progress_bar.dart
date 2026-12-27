@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/shared/theme/theme.dart';
 
@@ -10,6 +12,9 @@ class RecentProgressBar extends StatelessWidget {
   final double height;
 
   static const _edgeWidth = 2.0;
+
+  /// Leaves room for the ink line on the first pages of a long book.
+  static const _minStroke = 0.03;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +30,7 @@ class RecentProgressBar extends StatelessWidget {
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
           child: FractionallySizedBox(
             alignment: AlignmentDirectional.centerStart,
-            widthFactor: fraction,
+            widthFactor: math.max(fraction, _minStroke),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: palette.marker,
