@@ -17,3 +17,4 @@ Propose a new record in a pull request; merging it accepts the decision.
 | [0002](0002-run-in-background-in-core.md) | `runInBackground` lives in `core` | Accepted |
 | [0003](0003-ci-platform-jobs.md) | CI tests Windows and macOS when a change can affect them, and every night | Accepted |
 | [0004](0004-settings-in-a-json-file.md) | Settings live in a versioned JSON file | Accepted |
+| [0005](0005-releases-with-release-please.md) | release-please prepares releases, a person publishes them | Accepted |

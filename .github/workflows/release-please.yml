@@ -1,0 +1,44 @@
+name: Release PR
+
+# Keeps one pull request open with the next version and its changelog,
+# worked out from the pull request titles merged since the last release.
+# Merging that pull request creates the version tag and a draft GitHub
+# release; the tag starts publish.yml, which adds the installers to the
+# draft (docs/decisions/0005-releases-with-release-please.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The job uses the release app's token, not the workflow's own.
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Update the release PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      # What the workflow's own token creates starts no other workflow: the
+      # release PR would get no checks and the tag no installers.
+      - name: Get the release app's token
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
+      - name: Run release-please
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ steps.token.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
