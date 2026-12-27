@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/widgets/helper_text.dart';
 import 'package:velin/features/tools/widgets/page_selection/page_selection_field.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 /// Which-pages selector shared by every tool that can operate on a subset of
 /// pages.
@@ -75,10 +76,13 @@ class PageScopeEditor<T> extends StatelessWidget {
           showSelectedIcon: false,
           expandedInsets: EdgeInsets.zero,
           segments: [
-            ButtonSegment(value: allPagesScope, label: Text(allPagesLabel)),
+            ButtonSegment(
+              value: allPagesScope,
+              label: SegmentLabel(allPagesLabel),
+            ),
             ButtonSegment(
               value: selectedPagesScope,
-              label: Text(selectedPagesLabel),
+              label: SegmentLabel(selectedPagesLabel),
             ),
           ],
           selected: {scope},

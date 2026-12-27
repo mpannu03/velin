@@ -11,7 +11,7 @@ class AppMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final palette = AppPalette.of(context);
     final l10n = context.l10n;
 
     return MenuAnchor(
@@ -32,17 +32,19 @@ class AppMenuButton extends StatelessWidget {
       builder: (context, controller, _) => Tooltip(
         message: l10n.menuApp,
         child: InkWell(
+          hoverColor: palette.onFrame.withValues(alpha: 0.12),
+          focusColor: palette.onFrame.withValues(alpha: 0.2),
           onTap: () =>
               controller.isOpen ? controller.close() : controller.open(),
           child: SizedBox(
-            width: AppDimensions.desktopRibbonHeight + AppSpacing.sm,
+            width: AppDimensions.desktopRailWidth,
             height: AppDimensions.desktopRibbonHeight,
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.sm),
               child: SvgPicture.asset(
                 'assets/icons/icon_mono.svg',
                 colorFilter: ColorFilter.mode(
-                  colorScheme.primary,
+                  palette.frameLogo,
                   BlendMode.modulate,
                 ),
               ),

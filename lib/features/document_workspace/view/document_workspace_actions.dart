@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/features/document_workspace/bloc/bloc.dart';
 import 'package:velin/features/document_workspace/models/models.dart';
+import 'package:velin/features/tools/tools.dart';
 
 /// What the user can do in the workspace.
 class DocumentWorkspaceActions {
@@ -26,12 +27,15 @@ class DocumentWorkspaceActions {
   });
 
   /// The actions that move the view with [engine], look words up with
-  /// [dictionary] and send everything else to [bloc] as events.
+  /// [dictionary], open tools on [filePath] with [navigate] and send
+  /// everything else to [bloc] as events.
   factory DocumentWorkspaceActions.of(
     DocumentWorkspaceBloc bloc,
     DictionaryCubit dictionary,
-    DocumentEngineActions engine,
-  ) {
+    DocumentEngineActions engine, {
+    required ValueChanged<String> navigate,
+    required String filePath,
+  }) {
     return DocumentWorkspaceActions(
       zoomIn: engine.zoomIn,
       zoomOut: engine.zoomOut,
@@ -40,7 +44,7 @@ class DocumentWorkspaceActions {
       previousPage: engine.previousPage,
       nextPage: engine.nextPage,
       onGotoPage: engine.goToPage,
-      onToolSelected: (tool) => bloc.add(DocumentWorkspaceToolSelected(tool)),
+      onToolSelected: (tool) => navigate(tool.routeFor(filePath)),
       onPanelSelected: (panel) {
         bloc.add(DocumentWorkspacePanelSelected(panel));
       },
@@ -71,7 +75,7 @@ class DocumentWorkspaceActions {
   final VoidCallback nextPage;
   final ValueChanged<int> onGotoPage;
 
-  final ValueChanged<WorkspaceTool> onToolSelected;
+  final ValueChanged<ToolDefinition> onToolSelected;
   final ValueChanged<WorkspacePanel> onPanelSelected;
   final VoidCallback onPanelClosed;
 

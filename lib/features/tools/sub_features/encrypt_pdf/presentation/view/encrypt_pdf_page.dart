@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class EncryptPdfPage extends StatelessWidget {
-  const EncryptPdfPage({super.key});
+  const EncryptPdfPage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class EncryptPdfPage extends StatelessWidget {
       EncryptPdfViewModel,
       EncryptPdfActions
     >(
+      initialFile: initialFile,
       create: getIt.call<EncryptPdfCubit>,
       viewModel: EncryptPdfViewModel.fromState,
       actions: (context, cubit) =>

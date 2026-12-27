@@ -41,6 +41,8 @@ void main() {
         ..onRemoveFile(1)
         ..onReorder(0, 2)
         ..onPageSelectionChanged(1, '3-4')
+        ..onPageToggled(1, 5)
+        ..onPagesCounted('/a.pdf', 9)
         ..onOutputFileNameChanged('out.pdf')
         ..onChooseOutputFolder()
         ..onMerge();
@@ -49,6 +51,8 @@ void main() {
       verify(() => cubit.removeFile(1)).called(1);
       verify(() => cubit.reorderFiles(0, 2)).called(1);
       verify(() => cubit.updatePageSelection(1, '3-4')).called(1);
+      verify(() => cubit.togglePage(1, 5)).called(1);
+      verify(() => cubit.setPageCount('/a.pdf', 9)).called(1);
       verify(() => cubit.updateOutputFileName('out.pdf')).called(1);
       verify(() => cubit.pickOutputDirectory()).called(1);
       verify(() => cubit.merge()).called(1);

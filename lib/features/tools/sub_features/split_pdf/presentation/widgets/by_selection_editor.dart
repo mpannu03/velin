@@ -29,7 +29,7 @@ class BySelectionEditor extends StatelessWidget {
           for (var index = 0; index < selections.length; index++)
             Padding(
               key: ValueKey('selection-$index'),
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
               child: Row(
                 children: [
                   Container(

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class FitSelector extends StatelessWidget {
   const FitSelector({super.key, required this.fit, required this.onFitChanged});
@@ -23,15 +24,15 @@ class FitSelector extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: ImageToPdfFit.contain,
-              label: Text(l10n.toolsImageToPdfFitContain),
+              label: SegmentLabel(l10n.toolsImageToPdfFitContain),
             ),
             ButtonSegment(
               value: ImageToPdfFit.cover,
-              label: Text(l10n.toolsImageToPdfFitCover),
+              label: SegmentLabel(l10n.toolsImageToPdfFitCover),
             ),
             ButtonSegment(
               value: ImageToPdfFit.stretch,
-              label: Text(l10n.toolsImageToPdfFitStretch),
+              label: SegmentLabel(l10n.toolsImageToPdfFitStretch),
             ),
           ],
           selected: {fit},

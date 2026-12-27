@@ -2,6 +2,7 @@ import 'package:velin/core/page_selection/page_selection_error.dart';
 import 'package:velin/core/page_selection/page_selection_item.dart';
 
 export 'page_selection_error.dart';
+export 'page_selection_formatter.dart';
 export 'page_selection_item.dart';
 export 'page_selection_parser.dart';
 

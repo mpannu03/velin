@@ -22,8 +22,19 @@ class MergePdfDesktopLayout extends StatelessWidget {
       title: l10n.toolsMergePdf,
       description: l10n.toolsMergeIntro,
       onBack: actions.onBack,
+      trailing: hasInputFiles
+          ? OutlinedButton.icon(
+              onPressed: actions.onAddFiles,
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(l10n.toolsAddFiles),
+            )
+          : null,
       settings: [
         if (hasInputFiles) ...[
+          MergeSummary(
+            inputs: viewModel.inputs,
+            totalPages: viewModel.totalPages,
+          ),
           OutputFilePicker(
             fileName: viewModel.outputFileName,
             directoryPath: viewModel.outputDirectory,
@@ -39,23 +50,22 @@ class MergePdfDesktopLayout extends StatelessWidget {
               submittingText: l10n.toolsMergeSubmitting,
               canAction: viewModel.canMerge,
               icon: Icons.merge_type,
-              label: l10n.toolsMergeButton,
+              label: switch (viewModel.totalPages) {
+                null || 0 => l10n.toolsMergeButton,
+                final total => l10n.toolsMergeButtonPages(total),
+              },
               hintText: l10n.toolsMergeButtonDisabledHint,
               onAction: actions.onMerge,
             )
           : null,
-      child: MultiFilePicker(
-        filePaths: [for (final input in viewModel.inputs) input.filePath],
-        pageSelections: [
-          for (final input in viewModel.inputs) input.pageSelection,
-        ],
-        showPageSelection: true,
-        emptyStateDescription: l10n.toolsMergeNoFilesDescription,
-        onAddFiles: actions.onAddFiles,
-        onRemoveFile: actions.onRemoveFile,
-        onReorderItem: actions.onReorder,
-        onPageSelectionChanged: actions.onPageSelectionChanged,
-      ),
+      child: hasInputFiles
+          ? MergeFileList(inputs: viewModel.inputs, actions: actions)
+          : FilePickerEmptyState(
+              title: l10n.toolsNoFilesTitle,
+              description: l10n.toolsMergeNoFilesDescription,
+              buttonLabel: l10n.toolsAddFiles,
+              onPressed: actions.onAddFiles,
+            ),
     );
   }
 }

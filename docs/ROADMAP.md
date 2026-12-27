@@ -4,19 +4,11 @@ The big picture of where Velin is going. The work itself lives in
 [GitHub issues](https://github.com/mpannu03/velin/issues) grouped into
 [milestones](https://github.com/mpannu03/velin/milestones); this page links
 them rather than repeating them. Pick up anything in **Now**, or ask on an
-issue before starting something from **Next** or **Later**.
+issue before starting something from **Later**.
 
 ## Now
 
-Give Velin its own look.
-
-- Redesign the desktop UI
-  ([#123](https://github.com/mpannu03/velin/issues/123))
-
-## Next
-
-- Golden test for the Tools hub, after its redesign
-  ([#104](https://github.com/mpannu03/velin/issues/104))
+Nothing in progress. The next step is one of the items under **Later**.
 
 ## Later
 
@@ -60,3 +52,7 @@ Give Velin its own look.
   ([#46](https://github.com/mpannu03/velin/issues/46))
 - Editor settings, dependency check and line endings
   ([#47](https://github.com/mpannu03/velin/issues/47))
+- Redesign of the desktop UI
+  ([#123](https://github.com/mpannu03/velin/issues/123))
+- Golden test for the Tools page
+  ([#104](https://github.com/mpannu03/velin/issues/104))

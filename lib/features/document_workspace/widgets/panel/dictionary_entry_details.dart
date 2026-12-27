@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/document_workspace/widgets/panel/dictionary_definition_tile.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
+import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
 /// A dictionary entry: its languages, parts of speech and definitions.
@@ -20,15 +21,18 @@ class DictionaryEntryDetails extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       children: [
-        Text(
-          entry.word,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
+        Text(entry.word, style: theme.textTheme.headlineMedium),
         for (final language in entry.languages)
           _LanguageSection(language: language, onLookup: onLookup),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+          child: Text(
+            context.l10n.panelDictionaryEmpty,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -53,13 +57,7 @@ class _LanguageSection extends StatelessWidget {
             0,
             AppSpacing.xs,
           ),
-          child: Text(
-            language.name,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          child: Text(language.name, style: theme.textTheme.titleSmall),
         ),
         for (final pos in language.partsOfSpeech)
           _PartOfSpeechSection(partOfSpeech: pos, onLookup: onLookup),
@@ -85,21 +83,10 @@ class _PartOfSpeechSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.xxs,
-            ),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            child: Text(
-              partOfSpeech.name.toUpperCase(),
-              style: theme.textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.4,
-              ),
+          Text(
+            partOfSpeech.name,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: AppSpacing.xs),

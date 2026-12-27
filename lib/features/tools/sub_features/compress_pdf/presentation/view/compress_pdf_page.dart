@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class CompressPdfPage extends StatelessWidget {
-  const CompressPdfPage({super.key});
+  const CompressPdfPage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class CompressPdfPage extends StatelessWidget {
       CompressPdfViewModel,
       CompressPdfActions
     >(
+      initialFile: initialFile,
       create: getIt.call<CompressPdfCubit>,
       viewModel: CompressPdfViewModel.fromState,
       actions: (context, cubit) =>

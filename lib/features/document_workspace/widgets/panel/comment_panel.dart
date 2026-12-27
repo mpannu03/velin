@@ -1,5 +1,7 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/features/document_workspace/widgets/panel/empty_state_shell.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
@@ -16,7 +18,10 @@ class CommentPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (annotations.isEmpty) {
-      return Center(child: Text(context.l10n.panelCommentsEmpty));
+      return EmptyStateShell(
+        icon: Symbols.comment,
+        message: context.l10n.panelCommentsEmpty,
+      );
     }
 
     // Group by page, preserving page order.
@@ -61,11 +66,14 @@ class _PageGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          padding: const EdgeInsets.only(
+            top: AppSpacing.md,
+            bottom: AppSpacing.xs,
+          ),
           child: Text(
             context.l10n.commonPageNumber(pageNumber),
             style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.primary,
+              color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -99,9 +107,17 @@ class _AnnotationTile extends StatelessWidget {
     final body = content?.trim().isNotEmpty == true ? content!.trim() : null;
 
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+      minLeadingWidth: AppDimensions.iconButtonSize,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
       onTap: onClick,
-      leading: _TypeBadge(subject: subject),
+      leading: Icon(
+        _iconFor(subject),
+        size: AppDimensions.iconButtonSize,
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
       title: body != null
           ? Text(body, maxLines: 3, overflow: TextOverflow.ellipsis)
           : Text(
@@ -149,41 +165,16 @@ class _Subtitle extends StatelessWidget {
   }
 }
 
-class _TypeBadge extends StatelessWidget {
-  const _TypeBadge({required this.subject});
-
-  final String? subject;
-
-  @override
-  Widget build(BuildContext context) {
-    final (icon, color) = _iconFor(subject);
-
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
-      child: Icon(icon, size: 20, color: color),
-    );
+IconData _iconFor(String? subject) {
+  final s = subject?.toLowerCase() ?? '';
+  if (s.contains('highlight')) return Icons.brush;
+  if (s.contains('strike')) return Icons.strikethrough_s;
+  if (s.contains('underline')) return Icons.format_underline;
+  if (s.contains('note') || s.contains('comment')) {
+    return Icons.sticky_note_2_outlined;
   }
-
-  (IconData, Color) _iconFor(String? subject) {
-    final s = subject?.toLowerCase() ?? '';
-    if (s.contains('highlight')) return (Icons.brush, Colors.amber);
-    if (s.contains('strike') || s.contains('strikethrough')) {
-      return (Icons.strikethrough_s, Colors.red);
-    }
-    if (s.contains('underline')) return (Icons.format_underline, Colors.blue);
-    if (s.contains('note') || s.contains('comment')) {
-      return (Icons.sticky_note_2_outlined, Colors.orange);
-    }
-    if (s.contains('ink') || s.contains('draw')) {
-      return (Icons.gesture, Colors.purple);
-    }
-    if (s.contains('stamp')) return (Icons.approval, Colors.teal);
-    if (s.contains('link')) return (Icons.link, Colors.blueGrey);
-    return (Icons.comment_outlined, Colors.grey);
-  }
+  if (s.contains('ink') || s.contains('draw')) return Icons.gesture;
+  if (s.contains('stamp')) return Icons.approval;
+  if (s.contains('link')) return Icons.link;
+  return Icons.comment_outlined;
 }

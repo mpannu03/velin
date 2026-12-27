@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class FormatSelector extends StatelessWidget {
   const FormatSelector({
@@ -25,7 +26,7 @@ class FormatSelector extends StatelessWidget {
             for (final format in PdfImageFormat.values)
               ButtonSegment(
                 value: format,
-                label: Text(_labelFor(context, format)),
+                label: SegmentLabel(_labelFor(context, format)),
               ),
           ],
           selected: {format},

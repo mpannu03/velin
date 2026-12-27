@@ -17,7 +17,8 @@ void main() {
       );
 
       expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Reader'), findsOneWidget);
+      // Open documents are the tabs in the title bar.
+      expect(find.text('Reader'), findsNothing);
       expect(find.text('Edit'), findsNothing);
       expect(find.text('Tools'), findsOneWidget);
     });
@@ -33,10 +34,10 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('Reader'));
+      await tester.tap(find.text('Tools'));
       await tester.pump();
 
-      expect(selectedItem, AppNavigationItem.reader);
+      expect(selectedItem, AppNavigationItem.tools);
     });
   });
 }

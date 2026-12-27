@@ -12,13 +12,8 @@ double recentProgress(RecentDocument doc) {
   return (current / doc.pageCount).clamp(0.0, 1.0);
 }
 
-int pagesLeft(RecentDocument doc) {
-  if (doc.pageCount <= 0) return 0;
-  return (doc.pageCount - doc.currentPage.clamp(1, doc.pageCount)).clamp(
-    0,
-    doc.pageCount,
-  );
-}
+bool isFinished(RecentDocument doc) =>
+    doc.pageCount > 0 && doc.currentPage >= doc.pageCount;
 
 String recentFileName(String path) => fileNameFromPath(path);
 
@@ -30,6 +25,21 @@ String recentDirectory(String path) {
     return dir.substring(0, dir.length - 1);
   }
   return dir;
+}
+
+/// The end of the folder path, e.g. "Documents › Contracts": enough to tell
+/// files apart, without the drive and the user's home folder.
+String shortFolder(String path) {
+  final parts = recentDirectory(path)
+      .split(RegExp(r'[/\\]'))
+      .where((part) => part.isNotEmpty)
+      .toList();
+
+  final homes = parts.indexWhere((p) => p == 'Users' || p == 'home');
+  final inHome = homes >= 0 && homes <= 1 && parts.length > homes + 2;
+  final shown = inHome ? parts.sublist(homes + 2) : parts;
+
+  return shown.skip(shown.length > 2 ? shown.length - 2 : 0).join(' › ');
 }
 
 /// Short, localized "how long ago", e.g. "5m ago" or "Yesterday"; a date

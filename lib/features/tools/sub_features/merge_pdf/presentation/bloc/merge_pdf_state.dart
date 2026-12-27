@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
-import 'package:velin/features/tools/sub_features/merge_pdf/presentation/bloc/merge_pdf_tool_input.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/models/merge_pdf_tool_input.dart';
 
 @immutable
 class MergePdfState extends Equatable {
@@ -24,8 +24,21 @@ class MergePdfState extends Equatable {
 
   bool get hasValidOutputFileName => outputFileName.trim().isNotEmpty;
 
+  /// Pages the merged file will have, or `null` while a file's pages are not
+  /// known.
+  int? get totalPages {
+    var total = 0;
+    for (final input in inputs) {
+      final pages = input.pages;
+      if (pages == null) return null;
+      total += pages.length;
+    }
+    return total;
+  }
+
   bool get canMerge =>
       hasInputFiles &&
+      totalPages != 0 &&
       hasValidOutputFileName &&
       hasValidOutputDirectory &&
       !isSubmitting;

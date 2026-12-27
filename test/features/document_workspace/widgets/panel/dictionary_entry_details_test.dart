@@ -34,7 +34,7 @@ void main() {
 
     expect(find.text('ledger'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
-    expect(find.text('NOUN'), findsOneWidget);
+    expect(find.text('Noun'), findsOneWidget);
     expect(
       tester
           .widgetList<DictionaryDefinitionTile>(

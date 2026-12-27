@@ -1,7 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
-/// Text the user selected with the dictionary tool, to be looked up.
+/// Text the user selected while the dictionary panel is open, to be looked
+/// up.
 @immutable
 class DictionaryLookupRequest extends Equatable {
   const DictionaryLookupRequest({required this.id, required this.text});

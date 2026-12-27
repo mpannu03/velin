@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 /// Encryption level and permission presets for the output document.
 class SecurityEditor extends StatelessWidget {
@@ -35,15 +36,15 @@ class SecurityEditor extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: EncryptPdfEncryptionLevel.aes256,
-              label: Text(l10n.toolsProtectEncryptionAes256),
+              label: SegmentLabel(l10n.toolsProtectEncryptionAes256),
             ),
             ButtonSegment(
               value: EncryptPdfEncryptionLevel.aes128,
-              label: Text(l10n.toolsProtectEncryptionAes128),
+              label: SegmentLabel(l10n.toolsProtectEncryptionAes128),
             ),
             ButtonSegment(
               value: EncryptPdfEncryptionLevel.rc4,
-              label: Text(l10n.toolsProtectEncryptionRc4),
+              label: SegmentLabel(l10n.toolsProtectEncryptionRc4),
             ),
           ],
           selected: {level},
@@ -61,15 +62,15 @@ class SecurityEditor extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: EncryptPdfPermissionPreset.all,
-              label: Text(l10n.toolsProtectPermissionsAll),
+              label: SegmentLabel(l10n.toolsProtectPermissionsAll),
             ),
             ButtonSegment(
               value: EncryptPdfPermissionPreset.readOnly,
-              label: Text(l10n.toolsProtectPermissionsReadOnly),
+              label: SegmentLabel(l10n.toolsProtectPermissionsReadOnly),
             ),
             ButtonSegment(
               value: EncryptPdfPermissionPreset.none,
-              label: Text(l10n.toolsProtectPermissionsNone),
+              label: SegmentLabel(l10n.toolsProtectPermissionsNone),
             ),
           ],
           selected: {permissions},

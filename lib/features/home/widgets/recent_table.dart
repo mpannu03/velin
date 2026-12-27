@@ -29,44 +29,34 @@ class RecentTable extends StatelessWidget {
 
     final colors = Theme.of(context).colorScheme;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.lg - 1),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ColoredBox(
-              color: colors.surfaceContainerLow,
-              child: _TableRow(
-                name: _HeaderCell(
-                  label: l10n.homeSortName,
-                  active: sort == RecentSortMode.name,
-                  onTap: () => onSortChanged(RecentSortMode.name),
-                ),
-                folder: _HeaderCell(label: l10n.homeColumnFolder),
-                progress: _HeaderCell(
-                  label: l10n.homeSortProgress,
-                  active: sort == RecentSortMode.progress,
-                  onTap: () => onSortChanged(RecentSortMode.progress),
-                ),
-                opened: _HeaderCell(
-                  label: l10n.homeSortLastOpened,
-                  active: sort == RecentSortMode.lastOpened,
-                  onTap: () => onSortChanged(RecentSortMode.lastOpened),
-                ),
-              ),
-            ),
-            for (final doc in documents) ...[
-              const Divider(),
-              _DocumentRow(document: doc, actions: actions),
-            ],
-          ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _TableRow(
+          name: _HeaderCell(
+            label: l10n.homeSortName,
+            active: sort == RecentSortMode.name,
+            onTap: () => onSortChanged(RecentSortMode.name),
+          ),
+          folder: _HeaderCell(label: l10n.homeColumnFolder),
+          progress: _HeaderCell(
+            label: l10n.homeSortProgress,
+            active: sort == RecentSortMode.progress,
+            onTap: () => onSortChanged(RecentSortMode.progress),
+          ),
+          opened: _HeaderCell(
+            label: l10n.homeSortLastOpened,
+            active: sort == RecentSortMode.lastOpened,
+            atEnd: true,
+            onTap: () => onSortChanged(RecentSortMode.lastOpened),
+          ),
         ),
-      ),
+        Divider(color: colors.outline),
+        for (final (index, doc) in documents.indexed) ...[
+          if (index > 0) const Divider(),
+          _DocumentRow(document: doc, actions: actions),
+        ],
+      ],
     );
   }
 }
@@ -85,6 +75,9 @@ class _TableRow extends StatelessWidget {
   final Widget progress;
   final Widget opened;
 
+  static const _progressWidth = 200.0;
+  static const _openedWidth = 110.0;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -95,9 +88,9 @@ class _TableRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.lg),
           Expanded(flex: 4, child: folder),
           const SizedBox(width: AppSpacing.lg),
-          SizedBox(width: 160, child: progress),
+          SizedBox(width: _progressWidth, child: progress),
           const SizedBox(width: AppSpacing.lg),
-          SizedBox(width: 110, child: opened),
+          SizedBox(width: _openedWidth, child: opened),
         ],
       ),
     );
@@ -105,10 +98,18 @@ class _TableRow extends StatelessWidget {
 }
 
 class _HeaderCell extends StatelessWidget {
-  const _HeaderCell({required this.label, this.active = false, this.onTap});
+  const _HeaderCell({
+    required this.label,
+    this.active = false,
+    this.atEnd = false,
+    this.onTap,
+  });
 
   final String label;
   final bool active;
+
+  /// Aligned with the end of the column.
+  final bool atEnd;
   final VoidCallback? onTap;
 
   @override
@@ -118,8 +119,11 @@ class _HeaderCell extends StatelessWidget {
     final color = active ? colors.onSurface : colors.onSurfaceVariant;
 
     final content = SizedBox(
-      height: 34,
+      height: 36,
       child: Row(
+        mainAxisAlignment: atEnd
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
         children: [
           Flexible(
             child: Text(
@@ -161,12 +165,14 @@ class _DocumentRow extends StatefulWidget {
 class _DocumentRowState extends State<_DocumentRow> {
   bool _hovered = false;
 
+  static const _height = 46.0;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final doc = widget.document;
-    final muted = theme.textTheme.bodySmall?.copyWith(
+    final muted = theme.textTheme.bodyMedium?.copyWith(
       color: colors.onSurfaceVariant,
     );
 
@@ -177,31 +183,19 @@ class _DocumentRowState extends State<_DocumentRow> {
       child: GestureDetector(
         onTap: () => widget.actions.onRecentDocumentSelected(doc),
         child: Container(
-          height: 40,
+          constraints: const BoxConstraints(minHeight: _height),
           color: _hovered ? colors.surfaceContainerLow : colors.surface,
           child: _TableRow(
-            name: Row(
-              children: [
-                Icon(
-                  Icons.description_outlined,
-                  size: 16,
-                  color: colors.onSurfaceVariant,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    recentFileName(doc.path),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ),
-              ],
+            name: Text(
+              recentFileName(doc.path),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleSmall,
             ),
             folder: Tooltip(
               message: recentDirectory(doc.path),
               child: Text(
-                recentDirectory(doc.path),
+                shortFolder(doc.path),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: muted,
@@ -210,12 +204,11 @@ class _DocumentRowState extends State<_DocumentRow> {
             progress: Row(
               children: [
                 Expanded(child: RecentProgressBar(value: recentProgress(doc))),
-                const SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: AppSpacing.md),
                 SizedBox(
-                  width: 56,
+                  width: 72,
                   child: Text(
                     '${doc.currentPage} / ${doc.pageCount}',
-                    textAlign: TextAlign.end,
                     style: muted?.copyWith(
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
@@ -225,6 +218,7 @@ class _DocumentRowState extends State<_DocumentRow> {
             ),
             opened: Text(
               relativeTime(doc.lastOpenedAt, context.l10n),
+              textAlign: TextAlign.end,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: muted,

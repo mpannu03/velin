@@ -13,6 +13,22 @@ class ToolDefinition {
   final ToolCategory category;
   final IconData icon;
   final String route;
+
+  /// The query parameter of [routeFor] with the file to start with.
+  static const fileParameter = 'file';
+
+  /// Whether the tool works on an existing PDF.
+  bool get takesPdf => id != ToolId.imageToPdf;
+
+  /// The tool's route, starting with the PDF at [filePath] when there is one
+  /// and the tool takes one.
+  String routeFor(String? filePath) {
+    if (filePath == null || !takesPdf) return route;
+    return Uri(
+      path: route,
+      queryParameters: {fileParameter: filePath},
+    ).toString();
+  }
 }
 
 enum ToolId {
@@ -28,7 +44,7 @@ enum ToolId {
   watermark,
 }
 
-enum ToolCategory { edit, convert, optimize, security }
+enum ToolCategory { arrange, change, security }
 
 extension ToolDefinitionX on ToolDefinition {
   String title(BuildContext context) {
@@ -65,9 +81,8 @@ extension ToolDefinitionX on ToolDefinition {
 extension ToolCategoryX on ToolCategory {
   String label(BuildContext context) {
     return switch (this) {
-      ToolCategory.edit => context.l10n.toolsCategoryEdit,
-      ToolCategory.convert => context.l10n.toolsCategoryConvert,
-      ToolCategory.optimize => context.l10n.toolsCategoryOptimize,
+      ToolCategory.arrange => context.l10n.toolsCategoryArrange,
+      ToolCategory.change => context.l10n.toolsCategoryChange,
       ToolCategory.security => context.l10n.toolsCategorySecurity,
     };
   }

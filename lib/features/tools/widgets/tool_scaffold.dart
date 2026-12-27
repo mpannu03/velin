@@ -6,14 +6,15 @@ import 'package:velin/shared/theme/theme.dart';
 ///
 /// The left side holds the title and what the tool works on ([child]:
 /// the file pickers), using the window's width. The right side is a
-/// settings pane: the [settings] sections stacked with hairlines between
-/// them, and the [action] pinned at the bottom so it is always in reach.
+/// settings pane: the [settings] sections stacked with space between them,
+/// and the [action] pinned at the bottom so it is always in reach.
 class ToolScaffold extends StatelessWidget {
   const ToolScaffold({
     required this.title,
     required this.child,
     this.description,
     this.onBack,
+    this.trailing,
     this.settings = const [],
     this.action,
     super.key,
@@ -22,6 +23,9 @@ class ToolScaffold extends StatelessWidget {
   final String title;
   final String? description;
   final VoidCallback? onBack;
+
+  /// Shown at the end of the title, e.g. an "Add files" button.
+  final Widget? trailing;
 
   /// The input of the tool, e.g. the file picker.
   final Widget child;
@@ -32,18 +36,32 @@ class ToolScaffold extends StatelessWidget {
   /// The tool's action bar, pinned to the bottom of the settings pane.
   final Widget? action;
 
-  static const settingsPaneWidth = 380.0;
+  static const settingsPaneWidth = 360.0;
+
+  /// Below this width the settings pane and the margins shrink, so the files
+  /// keep a usable share of a small window.
+  static const _compactWidth = 900.0;
+  static const _compactPaneWidth = 320.0;
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          _build(isCompact: constraints.maxWidth < _compactWidth),
+    );
+  }
+
+  Widget _build({required bool isCompact}) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xxl,
-              vertical: AppSpacing.xl,
+            padding: EdgeInsets.symmetric(
+              horizontal: isCompact
+                  ? AppSpacing.xl
+                  : AppSpacing.xxl + AppSpacing.md,
+              vertical: AppSpacing.xxl,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,6 +70,8 @@ class ToolScaffold extends StatelessWidget {
                   title: title,
                   description: description,
                   onBack: onBack,
+                  trailing: trailing,
+                  isCompact: isCompact,
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 child,
@@ -61,7 +81,7 @@ class ToolScaffold extends StatelessWidget {
         ),
         const VerticalDivider(width: 1),
         SizedBox(
-          width: settingsPaneWidth,
+          width: isCompact ? _compactPaneWidth : settingsPaneWidth,
           child: _SettingsPane(settings: settings, action: action),
         ),
       ],
@@ -70,18 +90,28 @@ class ToolScaffold extends StatelessWidget {
 }
 
 class _TitleBlock extends StatelessWidget {
-  const _TitleBlock({required this.title, this.description, this.onBack});
+  const _TitleBlock({
+    required this.title,
+    required this.isCompact,
+    this.description,
+    this.onBack,
+    this.trailing,
+  });
 
   final String title;
   final String? description;
   final VoidCallback? onBack;
+  final Widget? trailing;
+
+  /// Puts [trailing] under the title instead of at its end.
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Column(
+    final titles = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // A "← Tools" link above the title, at the normal button size.
@@ -99,12 +129,7 @@ class _TitleBlock extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(
-          title,
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text(title, style: theme.textTheme.headlineMedium),
         if (description != null) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(
@@ -113,6 +138,25 @@ class _TitleBlock extends StatelessWidget {
               color: colors.onSurfaceVariant,
             ),
           ),
+        ],
+      ],
+    );
+
+    if (isCompact) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [titles, ?trailing],
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(child: titles),
+        if (trailing != null) ...[
+          const SizedBox(width: AppSpacing.lg),
+          trailing!,
         ],
       ],
     );
@@ -131,7 +175,7 @@ class _SettingsPane extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return ColoredBox(
-      color: colors.surfaceContainerLowest,
+      color: colors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -141,19 +185,13 @@ class _SettingsPane extends StatelessWidget {
                 : SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.xl,
-                      vertical: AppSpacing.lg,
+                      vertical: AppSpacing.xxl,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         for (final (index, section) in settings.indexed) ...[
-                          if (index > 0)
-                            const Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: AppSpacing.lg,
-                              ),
-                              child: Divider(),
-                            ),
+                          if (index > 0) const SizedBox(height: AppSpacing.xl),
                           section,
                         ],
                       ],
@@ -161,9 +199,8 @@ class _SettingsPane extends StatelessWidget {
                   ),
           ),
           if (action != null) ...[
-            const Divider(),
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               child: action,
             ),
           ],

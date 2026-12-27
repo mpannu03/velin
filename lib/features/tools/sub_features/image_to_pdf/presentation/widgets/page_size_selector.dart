@@ -3,6 +3,7 @@ import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dar
 import 'package:velin/features/tools/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class PageSizeSelector extends StatelessWidget {
   const PageSizeSelector({
@@ -28,15 +29,15 @@ class PageSizeSelector extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: ImageToPdfPageSize.auto,
-              label: Text(l10n.toolsImageToPdfPageSizeAuto),
+              label: SegmentLabel(l10n.toolsImageToPdfPageSizeAuto),
             ),
             ButtonSegment(
               value: ImageToPdfPageSize.a4,
-              label: Text(l10n.toolsImageToPdfPageSizeA4),
+              label: SegmentLabel(l10n.toolsImageToPdfPageSizeA4),
             ),
             ButtonSegment(
               value: ImageToPdfPageSize.letter,
-              label: Text(l10n.toolsImageToPdfPageSizeLetter),
+              label: SegmentLabel(l10n.toolsImageToPdfPageSizeLetter),
             ),
           ],
           selected: {pageSize},

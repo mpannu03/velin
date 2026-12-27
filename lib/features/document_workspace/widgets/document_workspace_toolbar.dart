@@ -11,7 +11,7 @@ import 'package:velin/shared/widgets/widgets.dart';
 
 /// The reader's single toolbar:
 ///
-/// `[tools] ……… [‹ page / total ›] | [− zoom% +] | [fit width][fit page] ……… [panels]`
+/// `[‹ page of total ›] | [− zoom% +] | [fit width][fit page] ……… [panels]`
 class DocumentWorkspaceToolbar extends StatelessWidget {
   const DocumentWorkspaceToolbar({
     required this.viewModel,
@@ -22,7 +22,11 @@ class DocumentWorkspaceToolbar extends StatelessWidget {
   final DocumentWorkspaceViewModel viewModel;
   final DocumentWorkspaceActions actions;
 
-  static const height = 40.0;
+  static const _minHeight = 48.0;
+
+  /// Narrower than this (at normal text size), the panel buttons lose their
+  /// labels.
+  static const _labelBreakpoint = 960.0;
 
   @override
   Widget build(BuildContext context) {
@@ -32,62 +36,28 @@ class DocumentWorkspaceToolbar extends StatelessWidget {
       container: true,
       label: context.l10n.readerToolbar,
       child: Container(
-        height: height,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+        constraints: const BoxConstraints(minHeight: _minHeight),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         decoration: BoxDecoration(
           color: colorScheme.surface,
           border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
         ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: _Tools(viewModel: viewModel, actions: actions),
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _Navigation(viewModel: viewModel, actions: actions),
+              _Panels(
+                viewModel: viewModel,
+                actions: actions,
+                showLabels:
+                    constraints.maxWidth >=
+                    MediaQuery.textScalerOf(context).scale(_labelBreakpoint),
               ),
-            ),
-            _Navigation(viewModel: viewModel, actions: actions),
-            Expanded(
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: _Panels(viewModel: viewModel, actions: actions),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    );
-  }
-}
-
-class _Tools extends StatelessWidget {
-  const _Tools({required this.viewModel, required this.actions});
-
-  final DocumentWorkspaceViewModel viewModel;
-  final DocumentWorkspaceActions actions;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.xxs,
-      children: [
-        ToolbarIconButton(
-          icon: Symbols.arrow_selector_tool,
-          tooltip: l10n.toolSelect,
-          isSelected: viewModel.selectedTool == WorkspaceTool.select,
-          onPressed: () => actions.onToolSelected(WorkspaceTool.select),
-        ),
-        if (viewModel.capabilities.textSelection)
-          ToolbarIconButton(
-            icon: Symbols.dictionary,
-            tooltip: l10n.toolDictionary,
-            isSelected: viewModel.selectedTool == WorkspaceTool.dictionary,
-            onPressed: () => actions.onToolSelected(WorkspaceTool.dictionary),
-          ),
-      ],
     );
   }
 }
@@ -163,22 +133,39 @@ class _Navigation extends StatelessWidget {
 }
 
 class _Panels extends StatelessWidget {
-  const _Panels({required this.viewModel, required this.actions});
+  const _Panels({
+    required this.viewModel,
+    required this.actions,
+    required this.showLabels,
+  });
 
   final DocumentWorkspaceViewModel viewModel;
   final DocumentWorkspaceActions actions;
+  final bool showLabels;
 
   @override
   Widget build(BuildContext context) {
     final capabilities = viewModel.capabilities;
 
-    Widget toggle(WorkspacePanel panel, IconData icon) => ToolbarIconButton(
-      icon: icon,
-      tooltip: panel.label(context),
-      isSelected: viewModel.selectedPanel == panel,
+    Widget toggle(WorkspacePanel panel, IconData icon) {
+      final isSelected = viewModel.selectedPanel == panel;
       // Selecting the open panel again closes it (see the bloc).
-      onPressed: () => actions.onPanelSelected(panel),
-    );
+      void onPressed() => actions.onPanelSelected(panel);
+
+      return showLabels
+          ? _PanelButton(
+              icon: icon,
+              label: panel.label(context),
+              isSelected: isSelected,
+              onPressed: onPressed,
+            )
+          : ToolbarIconButton(
+              icon: icon,
+              tooltip: panel.label(context),
+              isSelected: isSelected,
+              onPressed: onPressed,
+            );
+    }
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -190,7 +177,42 @@ class _Panels extends StatelessWidget {
         if (capabilities.comments)
           toggle(WorkspacePanel.comments, Symbols.comment),
         toggle(WorkspacePanel.dictionary, Symbols.dictionary),
+        toggle(WorkspacePanel.tools, Icons.dashboard_customize_outlined),
       ],
+    );
+  }
+}
+
+class _PanelButton extends StatelessWidget {
+  const _PanelButton({
+    required this.icon,
+    required this.label,
+    required this.isSelected,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Semantics(
+      selected: isSelected,
+      child: TextButton.icon(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: isSelected
+              ? colors.onPrimaryContainer
+              : colors.onSurface,
+          backgroundColor: isSelected ? colors.primaryContainer : null,
+        ),
+        icon: Icon(icon, size: 18),
+        label: Text(label),
+      ),
     );
   }
 }

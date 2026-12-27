@@ -1,6 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/document/document.dart';
@@ -13,8 +13,6 @@ class MockReaderBloc extends MockBloc<ReaderEvent, ReaderState>
     implements ReaderBloc;
 
 void main() {
-  final getIt = GetIt.instance;
-
   setUpAll(() {
     registerFallbackValue(const ReaderStarted());
   });
@@ -30,13 +28,13 @@ void main() {
         path: r'C:\Documents\example.pdf',
         type: DocumentType.pdf,
       );
-
-      getIt.registerFactory<ReaderBloc>(() => bloc);
     });
 
-    tearDown(() async {
-      await getIt.reset();
-    });
+    /// The app provides the bloc above the shell; the tabs share it.
+    Future<void> pumpPage(WidgetTester tester) => pumpApp(
+      tester,
+      BlocProvider<ReaderBloc>.value(value: bloc, child: const ReaderPage()),
+    );
 
     testWidgets('shows loading indicator while loading', (tester) async {
       whenListen(
@@ -45,7 +43,7 @@ void main() {
         initialState: const ReaderLoading(),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(find.byType(ReaderView), findsNothing);
@@ -58,7 +56,7 @@ void main() {
         initialState: const ReaderLoaded(documents: []),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
 
       expect(find.byType(ReaderView), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
@@ -75,7 +73,7 @@ void main() {
         initialState: const ReaderLoaded(documents: []),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
       final before = tester.widget<ReaderView>(find.byType(ReaderView));
       await tester.pump();
       final after = tester.widget<ReaderView>(find.byType(ReaderView));
@@ -91,21 +89,9 @@ void main() {
         initialState: const ReaderError(UnexpectedFailure()),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
 
       expect(find.text(testL10n.errorUnexpected), findsOneWidget);
-    });
-
-    testWidgets('starts reader when page is created', (tester) async {
-      whenListen(
-        bloc,
-        const Stream<ReaderState>.empty(),
-        initialState: const ReaderLoaded(documents: []),
-      );
-
-      await pumpApp(tester, const ReaderPage());
-
-      verify(() => bloc.add(const ReaderStarted())).called(1);
     });
 
     testWidgets('adds document selected event from the view actions', (
@@ -120,7 +106,7 @@ void main() {
         ),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
 
       final view = tester.widget<ReaderView>(find.byType(ReaderView));
 
@@ -142,7 +128,7 @@ void main() {
         ),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
 
       final view = tester.widget<ReaderView>(find.byType(ReaderView));
 
@@ -163,7 +149,7 @@ void main() {
         ),
       );
 
-      await pumpApp(tester, const ReaderPage());
+      await pumpPage(tester);
 
       final view = tester.widget<ReaderView>(find.byType(ReaderView));
 

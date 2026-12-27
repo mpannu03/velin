@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class ExtractPdfPage extends StatelessWidget {
-  const ExtractPdfPage({super.key});
+  const ExtractPdfPage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class ExtractPdfPage extends StatelessWidget {
       ExtractPdfViewModel,
       ExtractPdfActions
     >(
+      initialFile: initialFile,
       create: getIt.call<ExtractPdfCubit>,
       viewModel: ExtractPdfViewModel.fromState,
       actions: (context, cubit) =>

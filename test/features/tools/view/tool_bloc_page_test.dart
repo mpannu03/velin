@@ -5,6 +5,7 @@ import 'package:velin/core/rendering/page_preview_renderer.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import 'counter_cubit.dart';
+import 'file_cubit.dart';
 
 void main() {
   late CounterCubit cubit;
@@ -75,6 +76,25 @@ void main() {
         PagePreviewScope.maybeRead(tester.element(find.byType(TextButton))),
         same(getIt<PagePreviewRenderer>()),
       );
+    });
+
+    testWidgets('starts a tool that takes files with the given one', (
+      tester,
+    ) async {
+      final fileCubit = FileCubit();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ToolBlocPage<FileCubit, String, String, void>(
+            initialFile: '/docs/a.pdf',
+            create: () => fileCubit,
+            viewModel: (state) => state,
+            actions: (_, _) {},
+            view: (file, _) => Text(file),
+          ),
+        ),
+      );
+
+      expect(find.text('/docs/a.pdf'), findsOneWidget);
     });
 
     testWidgets('closes the cubit it created when removed', (tester) async {

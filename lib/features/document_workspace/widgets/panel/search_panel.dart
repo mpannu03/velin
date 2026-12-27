@@ -1,7 +1,10 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/widgets/panel/empty_state_shell.dart';
+import 'package:velin/features/document_workspace/widgets/panel/panel_search_field.dart';
+import 'package:velin/features/document_workspace/widgets/panel/search_result_item.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
@@ -9,34 +12,29 @@ import 'package:velin/shared/widgets/widgets.dart';
 class SearchPanel extends StatefulWidget {
   const SearchPanel({
     super.key,
+    required this.searchState,
     required this.onTextSearch,
     required this.onClearSearch,
     required this.onTextSearchResultSelected,
-    required this.results,
-    required this.currentIndex,
-    required this.isLoading,
   });
 
+  final SearchState searchState;
   final void Function(String text, bool caseInsensitive) onTextSearch;
   final VoidCallback onClearSearch;
   final ValueChanged<TextSearchResult> onTextSearchResultSelected;
-
-  final List<TextSearchResult> results;
-
-  final int? currentIndex;
-
-  final bool isLoading;
 
   @override
   State<SearchPanel> createState() => _SearchPanelState();
 }
 
 class _SearchPanelState extends State<SearchPanel> {
-  final TextEditingController _controller = TextEditingController();
+  // Closing the panel keeps the search; opening it again shows it.
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.searchState.query,
+  );
   final FocusNode _focusNode = FocusNode();
 
-  String _submittedQuery = '';
-  bool caseInsensitive = true;
+  bool _caseInsensitive = true;
 
   @override
   void dispose() {
@@ -45,14 +43,8 @@ class _SearchPanelState extends State<SearchPanel> {
     super.dispose();
   }
 
-  void _handleChange() {
-    setState(() {});
-  }
-
   void _toggleCaseInsensitive() {
-    setState(() {
-      caseInsensitive = !caseInsensitive;
-    });
+    setState(() => _caseInsensitive = !_caseInsensitive);
   }
 
   void _handleSubmit() {
@@ -61,171 +53,86 @@ class _SearchPanelState extends State<SearchPanel> {
       _handleClear();
       return;
     }
-    setState(() {
-      _submittedQuery = query;
-    });
-    widget.onTextSearch(query, caseInsensitive);
+    widget.onTextSearch(query, _caseInsensitive);
   }
 
   void _handleClear() {
     _controller.clear();
-    _submittedQuery = '';
     widget.onClearSearch();
     _focusNode.requestFocus();
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final textTheme = theme.textTheme;
-    final hasText = _controller.text.isNotEmpty;
+    final l10n = context.l10n;
+    final state = widget.searchState;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        PanelSearchField(
+          controller: _controller,
+          focusNode: _focusNode,
+          hintText: l10n.panelSearchInDocument,
+          clearTooltip: l10n.panelSearchClear,
+          onSubmitted: _handleSubmit,
+          onCleared: _handleClear,
+        ),
+        const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
             Expanded(
-              child: TextField(
-                controller: _controller,
-                focusNode: _focusNode,
-                autofocus: true,
-                textInputAction: TextInputAction.search,
-                onChanged: (_) => _handleChange(),
-                onSubmitted: (_) => _handleSubmit(),
-                decoration: InputDecoration(
-                  hintText: context.l10n.panelSearchInDocument,
-                  suffixIcon: hasText
-                      ? IconButton(
-                          onPressed: _handleSubmit,
-                          icon: const Icon(Symbols.search),
-                        )
-                      : null,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                  ),
-                  isDense: true,
-                ),
-              ),
+              child: state.results.isEmpty
+                  ? const SizedBox.shrink()
+                  : Text(
+                      l10n.panelSearchResultCount(state.results.length),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
             ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Row(
-          children: [
-            if (widget.results.isNotEmpty)
-              Text(
-                context.l10n.panelSearchResultCount(widget.results.length),
-                style: textTheme.bodySmall,
-              ),
-            const Spacer(),
-            VelinToolButton(
+            ToolbarIconButton(
               icon: Symbols.match_case,
-              toolTip: context.l10n.panelSearchToggleCaseSensitivity,
+              tooltip: l10n.panelSearchToggleCaseSensitivity,
               onPressed: _toggleCaseInsensitive,
-              isSelected: !caseInsensitive,
-            ),
-            VelinToolButton(
-              icon: Symbols.clear_all,
-              toolTip: context.l10n.panelSearchClear,
-              onPressed: _handleClear,
+              isSelected: !_caseInsensitive,
             ),
           ],
         ),
-        if (widget.isLoading)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: LinearProgressIndicator(minHeight: AppSpacing.xxs),
-          ),
         const SizedBox(height: AppSpacing.xs),
-        Expanded(
-          child: widget.isLoading
-              ? const Center(child: CircularProgressIndicator())
-              : widget.results.isEmpty
-              ? _buildEmptyState(theme, context)
-              : ListView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                  itemCount: widget.results.length,
-                  itemBuilder: (context, i) {
-                    final result = widget.results[i];
-                    final isSelected = widget.currentIndex == result.index;
-                    return SearchResultItem(
-                      result: result,
-                      query: _submittedQuery,
-                      isSelected: isSelected,
-                      onTap: () => widget.onTextSearchResultSelected(result),
-                    );
-                  },
-                ),
-        ),
+        Expanded(child: _buildResults(context)),
       ],
     );
   }
 
-  Widget _buildEmptyState(ThemeData theme, BuildContext context) {
-    return EmptyStateShell(
-      icon: _submittedQuery.isEmpty ? Symbols.search : Symbols.search_off,
-      message: _submittedQuery.isEmpty
-          ? context.l10n.panelSearchEnterText
-          : context.l10n.panelSearchNoMatchFound,
-    );
-  }
-}
+  Widget _buildResults(BuildContext context) {
+    final state = widget.searchState;
+    final query = state.query ?? '';
 
-class SearchResultItem extends StatelessWidget {
-  const SearchResultItem({
-    super.key,
-    required this.result,
-    required this.query,
-    required this.onTap,
-    this.isSelected = false,
-  });
-
-  final TextSearchResult result;
-  final String query;
-  final VoidCallback onTap;
-  final bool isSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final bgColor = isSelected
-        ? theme.colorScheme.primaryContainer
-        : Colors.transparent;
-    final fgColor = isSelected
-        ? theme.colorScheme.onPrimaryContainer
-        : theme.colorScheme.onSurface;
-
-    final borderRadius = BorderRadius.circular(AppRadius.md);
-
-    return Material(
-      color: bgColor,
-      shape: RoundedRectangleBorder(borderRadius: borderRadius),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: borderRadius,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.commonPageNumber(result.pageNumber),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: fgColor.withValues(alpha: 0.7),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(result.text),
-            ],
-          ),
-        ),
-      ),
+    if (state.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (state.results.isEmpty) {
+      return EmptyStateShell(
+        icon: query.isEmpty ? Symbols.search : Symbols.search_off,
+        message: query.isEmpty
+            ? context.l10n.panelSearchEnterText
+            : context.l10n.panelSearchNoMatchFound,
+      );
+    }
+    return ListView.separated(
+      itemCount: state.results.length,
+      separatorBuilder: (_, _) => const Divider(),
+      itemBuilder: (context, index) {
+        final result = state.results[index];
+        return SearchResultItem(
+          result: result,
+          query: query,
+          isSelected: result.index == state.currentIndex,
+          onTap: () => widget.onTextSearchResultSelected(result),
+        );
+      },
     );
   }
 }

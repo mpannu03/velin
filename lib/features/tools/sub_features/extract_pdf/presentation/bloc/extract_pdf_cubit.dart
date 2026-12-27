@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
+import 'package:velin/features/tools/bloc/tool_file_input.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/domain/domain.dart';
 import 'package:velin/features/tools/sub_features/extract_pdf/presentation/bloc/extract_pdf_state.dart';
@@ -11,7 +12,8 @@ import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
 class ExtractPdfCubit extends Cubit<ExtractPdfState>
-    with ToolTaskRunner<ExtractPdfState> {
+    with ToolTaskRunner<ExtractPdfState>
+    implements ToolFileInput {
   ExtractPdfCubit({
     required this._filePicker,
     required this._extractPdfEngine,
@@ -37,10 +39,11 @@ class ExtractPdfCubit extends Cubit<ExtractPdfState>
   Future<void> pickFile() async {
     final filePath = await pickSingleFile(const ['pdf']);
 
-    if (filePath == null || isClosed) {
-      return;
-    }
+    if (filePath != null && !isClosed) openFile(filePath);
+  }
 
+  @override
+  void openFile(String filePath) {
     emit(
       state.copyWith(
         filePath: filePath,

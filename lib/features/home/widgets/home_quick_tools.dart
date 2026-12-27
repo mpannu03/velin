@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/features/home/widgets/home_header.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
 /// The most used tools, one click away from Home, with a link to the rest.
+/// One row of equal cells, or two on narrow windows.
 class HomeQuickTools extends StatelessWidget {
   const HomeQuickTools({
     required this.onToolSelected,
@@ -19,165 +19,117 @@ class HomeQuickTools extends StatelessWidget {
     ToolRegistry.mergePdf,
     ToolRegistry.splitPdf,
     ToolRegistry.compressPdf,
-    ToolRegistry.rotatePdf,
     ToolRegistry.extractPdf,
-    ToolRegistry.pdfToImage,
     ToolRegistry.protectPdf,
-    ToolRegistry.watermark,
   ];
 
-  static const _tileWidth = 240.0;
-  static const _tileHeight = 40.0;
+  static const _oneRowBreakpoint = 960.0;
+  static const double _gap = AppSpacing.md;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    // The tools and the "All tools" link.
+    final cells = tools.length + 1;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(child: HomeSectionTitle(l10n.homeQuickTools)),
-            TextButton(
-              onPressed: onBrowseTools,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l10n.homeAllTools),
-                  const SizedBox(width: AppSpacing.xs),
-                  const Icon(Icons.arrow_forward, size: 16),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        GridView(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: _tileWidth,
-            mainAxisExtent: _tileHeight,
-            crossAxisSpacing: AppSpacing.sm,
-          ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final columns = width >= _oneRowBreakpoint ? cells : cells ~/ 2;
+        final cellWidth = ((width - _gap * (columns - 1)) / columns)
+            .floorToDouble();
+
+        return Wrap(
+          spacing: _gap,
+          runSpacing: _gap,
           children: [
             for (final tool in tools)
-              _QuickToolTile(tool: tool, onTap: () => onToolSelected(tool)),
+              SizedBox(
+                width: cellWidth,
+                child: _Cell(
+                  icon: tool.icon,
+                  label: tool.title(context),
+                  tooltip: tool.description(context),
+                  onTap: () => onToolSelected(tool),
+                ),
+              ),
+            SizedBox(
+              width: cellWidth,
+              child: _Cell(
+                icon: Icons.arrow_forward,
+                label: context.l10n.homeAllTools,
+                isLink: true,
+                onTap: onBrowseTools,
+              ),
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
 
-/// The quick tools as a side pane next to the documents on wide windows:
-/// each tool with its description, and the link to all tools at the end.
-class HomeToolsPane extends StatelessWidget {
-  const HomeToolsPane({
-    required this.onToolSelected,
-    required this.onBrowseTools,
-    super.key,
+class _Cell extends StatelessWidget {
+  const _Cell({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.tooltip,
+    this.isLink = false,
   });
 
-  final ValueChanged<ToolDefinition> onToolSelected;
-  final VoidCallback onBrowseTools;
-
-  static const width = 320.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final l10n = context.l10n;
-
-    return ColoredBox(
-      color: colors.surfaceContainerLowest,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.xl,
-          AppSpacing.lg,
-          AppSpacing.lg,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              // Lines the heading up with the tool icons below it.
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-              child: SizedBox(
-                height: 36,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: HomeSectionTitle(l10n.homeQuickTools),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            for (final tool in HomeQuickTools.tools)
-              ToolCard(tool: tool, onTap: () => onToolSelected(tool)),
-            const SizedBox(height: AppSpacing.sm),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: onBrowseTools,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(l10n.homeAllTools),
-                    const SizedBox(width: AppSpacing.xs),
-                    const Icon(Icons.arrow_forward, size: 16),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _QuickToolTile extends StatelessWidget {
-  const _QuickToolTile({required this.tool, required this.onTap});
-
-  final ToolDefinition tool;
+  final IconData icon;
+  final String label;
+  final String? tooltip;
   final VoidCallback onTap;
+
+  /// Drawn as a link, without a fill and with the icon at the end.
+  final bool isLink;
+
+  static const _minHeight = 52.0;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final color = isLink ? colors.primary : colors.onSurface;
+    final iconWidget = Icon(icon, size: isLink ? 16 : 20, color: color);
 
-    return Tooltip(
-      message: tool.description(context),
-      waitDuration: const Duration(milliseconds: 600),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          hoverColor: colors.surfaceContainer,
-          focusColor: colors.surfaceContainer,
+    final cell = Material(
+      color: isLink ? Colors.transparent : colors.surfaceContainer,
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: _minHeight),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: Row(
               children: [
-                Icon(tool.icon, size: 20, color: colors.primary),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
+                if (!isLink) ...[
+                  iconWidget,
+                  const SizedBox(width: AppSpacing.sm),
+                ],
+                Flexible(
                   child: Text(
-                    tool.title(context),
+                    label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium,
+                    style: theme.textTheme.titleSmall?.copyWith(color: color),
                   ),
                 ),
+                if (isLink) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  iconWidget,
+                ],
               ],
             ),
           ),
         ),
       ),
     );
+
+    if (tooltip == null) return cell;
+    return Tooltip(message: tooltip, child: cell);
   }
 }

@@ -24,31 +24,18 @@ class ReaderDesktopLayout extends StatelessWidget {
       selectedDocument: selectedDocument,
       onDocumentSelected: actions.onDocumentSelected,
       onDocumentClosed: actions.onDocumentClosed,
-      child: Column(
-        children: [
-          ReaderDocumentTabs(
-            documents: viewModel.documents,
-            selectedDocument: selectedDocument,
-            onDocumentSelected: actions.onDocumentSelected,
-            onDocumentClosed: actions.onDocumentClosed,
-            onOpenDocument: actions.onOpenDocument,
-          ),
-          Expanded(
-            child: selectedDocument == null
-                ? ReaderEmptyState(onOpenDocument: actions.onOpenDocument)
-                : IndexedStack(
-                    index: viewModel.documents.indexOf(selectedDocument),
-                    children: [
-                      for (final document in viewModel.documents)
-                        DocumentWorkspacePage(
-                          key: ValueKey(document.path),
-                          document: document,
-                        ),
-                    ],
+      child: selectedDocument == null
+          ? ReaderEmptyState(onOpenDocument: actions.onOpenDocument)
+          : IndexedStack(
+              index: viewModel.documents.indexOf(selectedDocument),
+              children: [
+                for (final document in viewModel.documents)
+                  DocumentWorkspacePage(
+                    key: ValueKey(document.path),
+                    document: document,
                   ),
-          ),
-        ],
-      ),
+              ],
+            ),
     );
   }
 }

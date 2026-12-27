@@ -24,12 +24,6 @@ final class DocumentWorkspaceZoomChanged extends DocumentWorkspaceEvent {
   final double zoom;
 }
 
-final class DocumentWorkspaceToolSelected extends DocumentWorkspaceEvent {
-  const DocumentWorkspaceToolSelected(this.tool);
-
-  final WorkspaceTool tool;
-}
-
 final class DocumentWorkspacePanelSelected extends DocumentWorkspaceEvent {
   const DocumentWorkspacePanelSelected(this.panel);
 

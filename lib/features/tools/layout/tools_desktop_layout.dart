@@ -3,12 +3,16 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
-/// Every tool, grouped by category; the search box narrows the list by
-/// name or description.
+/// Every tool, grouped by what it is for; the search box narrows the list
+/// by name or description.
 class ToolsDesktopLayout extends StatefulWidget {
-  const ToolsDesktopLayout({required this.onToolTap, super.key});
+  const ToolsDesktopLayout({required this.onToolTap, this.openFile, super.key});
 
-  final ValueChanged<ToolDefinition> onToolTap;
+  /// Path of the document open in the reader, if any.
+  final String? openFile;
+
+  /// Opens a tool, starting with a file when one is given.
+  final void Function(ToolDefinition tool, String? filePath) onToolTap;
 
   @override
   State<ToolsDesktopLayout> createState() => _ToolsDesktopLayoutState();
@@ -16,6 +20,7 @@ class ToolsDesktopLayout extends StatefulWidget {
 
 class _ToolsDesktopLayoutState extends State<ToolsDesktopLayout> {
   String _query = '';
+  bool _useOpenFile = true;
 
   bool _matches(ToolDefinition tool, String query) {
     if (query.isEmpty) return true;
@@ -23,83 +28,53 @@ class _ToolsDesktopLayoutState extends State<ToolsDesktopLayout> {
         tool.description(context).toLowerCase().contains(query);
   }
 
+  void _openTool(ToolDefinition tool) =>
+      widget.onToolTap(tool, _useOpenFile ? widget.openFile : null);
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final query = _query.trim().toLowerCase();
     final tools = ToolRegistry.all.where((t) => _matches(t, query)).toList();
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xxl,
-        vertical: AppSpacing.xl,
+        horizontal: AppSpacing.xxl + AppSpacing.md,
+        vertical: AppSpacing.xxl + AppSpacing.sm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ToolsHeader(
             onQueryChanged: (value) => setState(() => _query = value),
+            openFile: widget.openFile,
+            useOpenFile: _useOpenFile,
+            onUseOpenFileChanged: (value) =>
+                setState(() => _useOpenFile = value),
           ),
-          const SizedBox(height: AppSpacing.xxl),
           if (tools.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
               child: Text(
                 context.l10n.toolsNoMatches(_query.trim()),
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
-            )
-          else
-            _CategoryColumns(tools: tools, onToolTap: widget.onToolTap),
+            ),
+          for (final category in ToolCategory.values)
+            if (tools.where((t) => t.category == category).toList()
+                case final group when group.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.xxl),
+              ToolCategorySection(
+                category: category,
+                tools: group,
+                onToolTap: _openTool,
+              ),
+            ],
         ],
       ),
-    );
-  }
-}
-
-/// The categories side by side; on a narrow window they wrap into two
-/// columns (or one).
-class _CategoryColumns extends StatelessWidget {
-  const _CategoryColumns({required this.tools, required this.onToolTap});
-
-  final List<ToolDefinition> tools;
-  final ValueChanged<ToolDefinition> onToolTap;
-
-  static const _minColumnWidth = 240.0;
-  static const double _gap = AppSpacing.xl;
-
-  @override
-  Widget build(BuildContext context) {
-    final categories = [
-      for (final category in ToolCategory.values)
-        if (tools.any((t) => t.category == category)) category,
-    ];
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final fit = ((width + _gap) / (_minColumnWidth + _gap)).floor();
-        final columns = fit.clamp(1, ToolCategory.values.length);
-        final columnWidth = (width - _gap * (columns - 1)) / columns;
-
-        return Wrap(
-          spacing: _gap,
-          runSpacing: AppSpacing.xxl,
-          children: [
-            for (final category in categories)
-              SizedBox(
-                width: columnWidth,
-                child: ToolCategorySection(
-                  category: category,
-                  tools: tools.where((t) => t.category == category).toList(),
-                  onToolTap: onToolTap,
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }

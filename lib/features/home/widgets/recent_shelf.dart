@@ -1,56 +1,45 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/features/home/view/home_actions.dart';
+import 'package:velin/features/home/widgets/recent_cover.dart';
 import 'package:velin/features/home/widgets/recent_helpers.dart';
-import 'package:velin/features/home/widgets/recent_progress_bar.dart';
-import 'package:velin/features/home/widgets/recent_thumbnail.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
-/// One row of page covers for the most recently opened documents; as many
-/// as fit the width ([itemsFor]), up to [maxItems].
+/// Small covers of the documents opened before the current one.
 class RecentShelf extends StatelessWidget {
   const RecentShelf({
     required this.documents,
     required this.actions,
-    this.maxItems = 10,
     super.key,
   });
 
-  /// Most recent first.
+  /// Most recent first, at most [maxItems].
   final List<RecentDocument> documents;
   final HomeActions actions;
-  final int maxItems;
 
-  static const _minItemWidth = 148.0;
+  static const maxItems = 3;
+
+  static const _itemWidth = 122.0;
   static const double _gap = AppSpacing.xl;
 
-  /// How many covers fit in [width]; the layout uses it to leave those
-  /// documents out of the table below.
-  static int itemsFor(double width, {int maxItems = 10}) =>
-      ((width + _gap) / (_minItemWidth + _gap)).floor().clamp(1, maxItems);
+  /// The width of a full shelf.
+  static const double width = _itemWidth * maxItems + _gap * (maxItems - 1);
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final columns = itemsFor(width, maxItems: maxItems);
-        final itemWidth = (width - _gap * (columns - 1)) / columns;
-
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final (index, doc) in documents.take(columns).indexed) ...[
-              if (index > 0) const SizedBox(width: _gap),
-              SizedBox(
-                width: itemWidth,
-                child: _ShelfItem(document: doc, actions: actions),
-              ),
-            ],
-          ],
-        );
-      },
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (index, doc) in documents.take(maxItems).indexed) ...[
+          if (index > 0) const SizedBox(width: _gap),
+          SizedBox(
+            width: _itemWidth,
+            child: _ShelfItem(document: doc, actions: actions),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -71,7 +60,7 @@ class _ShelfItemState extends State<_ShelfItem> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final l10n = context.l10n;
     final doc = widget.document;
 
     return MouseRegion(
@@ -83,70 +72,31 @@ class _ShelfItemState extends State<_ShelfItem> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // A page sitting on the surface: a hairline edge and a soft
-            // shadow that lifts a little on hover.
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
-              foregroundDecoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                border: Border.all(
-                  color: _hovered ? colors.outline : colors.outlineVariant,
-                ),
-              ),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                boxShadow: [
-                  BoxShadow(
-                    color: colors.shadow.withValues(
-                      alpha: _hovered ? 0.16 : 0.06,
-                    ),
-                    blurRadius: _hovered ? 12 : 4,
-                    offset: Offset(0, _hovered ? 4 : 1),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                child: AspectRatio(
-                  // Close to A4 / Letter portrait.
-                  aspectRatio: 1 / 1.3,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      RecentThumbnail(
-                        path: doc.path,
-                        loader: widget.actions.thumbnailLoader,
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: RecentProgressBar(
-                          value: recentProgress(doc),
-                          height: 3,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            RecentCover(
+              path: doc.path,
+              width: RecentShelf._itemWidth,
+              loader: widget.actions.thumbnailLoader,
+              isLifted: _hovered,
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              recentFileName(doc.path),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w500,
-                color: _hovered ? colors.primary : colors.onSurface,
+            const SizedBox(height: AppSpacing.md),
+            Tooltip(
+              message: doc.path,
+              child: Text(
+                recentFileName(doc.path),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall,
               ),
             ),
             const SizedBox(height: AppSpacing.xxs),
             Text(
-              '${context.l10n.homePageProgress(doc.currentPage, doc.pageCount)}'
-              ' · ${relativeTime(doc.lastOpenedAt, context.l10n)}',
+              isFinished(doc)
+                  ? l10n.homeFinished
+                  : l10n.homePageProgress(doc.currentPage, doc.pageCount),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ],

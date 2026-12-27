@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/shared/theme/app_dimensions.dart';
+import 'package:velin/shared/theme/theme.dart';
 import 'package:window_manager/window_manager.dart';
 
 class VelinWindowControls extends StatelessWidget {
@@ -156,7 +156,7 @@ class _WindowButtonShellState extends State<_WindowButtonShell> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final palette = AppPalette.of(context);
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
@@ -167,7 +167,7 @@ class _WindowButtonShellState extends State<_WindowButtonShell> {
           width: AppDimensions.desktopControlButtonWidth,
           height: AppDimensions.desktopRibbonHeight,
           color: _hovered
-              ? widget.hoverColor ?? scheme.onSurface.withValues(alpha: 0.08)
+              ? widget.hoverColor ?? palette.onFrame.withValues(alpha: 0.12)
               : Colors.transparent,
           alignment: Alignment.center,
           child: Icon(
@@ -175,7 +175,7 @@ class _WindowButtonShellState extends State<_WindowButtonShell> {
             size: widget.iconSize ?? 16,
             color: _hovered && widget.hoverIconColor != null
                 ? widget.hoverIconColor
-                : scheme.onSurface,
+                : palette.onFrame,
           ),
         ),
       ),

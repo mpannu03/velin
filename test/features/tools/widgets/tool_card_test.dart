@@ -11,11 +11,8 @@ void main() {
     testWidgets('renders tool icon, title and description', (tester) async {
       await pumpApp(tester, ToolCard(tool: _createTool(), onTap: _noop));
 
-      expect(find.text('Merge PDF'), findsOneWidget);
-      expect(
-        find.text('Combine multiple PDF files into one document.'),
-        findsOneWidget,
-      );
+      expect(find.text('Merge'), findsOneWidget);
+      expect(find.text('Join several PDFs into one'), findsOneWidget);
       expect(find.byIcon(Icons.merge_type), findsOneWidget);
     });
 
@@ -63,7 +60,7 @@ void main() {
 ToolDefinition _createTool() {
   return const ToolDefinition(
     id: ToolId.mergePdf,
-    category: ToolCategory.edit,
+    category: ToolCategory.arrange,
     icon: Icons.merge_type,
     route: '/tools/merge-pdf',
   );

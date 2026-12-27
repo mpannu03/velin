@@ -43,16 +43,16 @@ void main() {
     });
 
     test('registers expected categories', () {
-      expect(ToolRegistry.mergePdf.category, ToolCategory.edit);
-      expect(ToolRegistry.splitPdf.category, ToolCategory.edit);
-      expect(ToolRegistry.extractPdf.category, ToolCategory.edit);
-      expect(ToolRegistry.compressPdf.category, ToolCategory.optimize);
-      expect(ToolRegistry.pdfToImage.category, ToolCategory.convert);
-      expect(ToolRegistry.imageToPdf.category, ToolCategory.convert);
-      expect(ToolRegistry.rotatePdf.category, ToolCategory.edit);
+      expect(ToolRegistry.mergePdf.category, ToolCategory.arrange);
+      expect(ToolRegistry.splitPdf.category, ToolCategory.arrange);
+      expect(ToolRegistry.extractPdf.category, ToolCategory.arrange);
+      expect(ToolRegistry.compressPdf.category, ToolCategory.change);
+      expect(ToolRegistry.pdfToImage.category, ToolCategory.change);
+      expect(ToolRegistry.imageToPdf.category, ToolCategory.change);
+      expect(ToolRegistry.rotatePdf.category, ToolCategory.arrange);
       expect(ToolRegistry.protectPdf.category, ToolCategory.security);
       expect(ToolRegistry.unlockPdf.category, ToolCategory.security);
-      expect(ToolRegistry.watermark.category, ToolCategory.edit);
+      expect(ToolRegistry.watermark.category, ToolCategory.change);
     });
 
     test('registers expected routes', () {

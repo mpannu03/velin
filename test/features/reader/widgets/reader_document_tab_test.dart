@@ -27,7 +27,7 @@ void main() {
         ),
       );
 
-      expect(find.text('example.pdf'), findsOneWidget);
+      expect(find.text('example'), findsOneWidget);
       expect(find.text(r'C:\Documents\example.pdf'), findsNothing);
     });
 
@@ -46,7 +46,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('example.pdf'));
+      await tester.tap(find.text('example'));
 
       expect(selectedDocument, same(document));
     });

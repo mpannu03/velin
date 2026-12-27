@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:velin/shared/theme/app_colors.dart';
+import 'package:velin/shared/theme/app_palette.dart';
 import 'package:velin/shared/theme/app_radius.dart';
 import 'package:velin/shared/theme/app_spacing.dart';
+import 'package:velin/shared/theme/app_typography.dart';
 
 /// Velin's Material theme.
 ///
@@ -26,23 +28,31 @@ abstract final class AppTheme {
   static ThemeData _build(Brightness brightness) {
     final colorScheme = AppColors.scheme(brightness);
 
+    final palette = brightness == Brightness.light
+        ? AppPalette.light
+        : AppPalette.dark;
+
     if (!_isDesktop) {
-      return ThemeData(brightness: brightness, colorScheme: colorScheme);
+      return ThemeData(
+        brightness: brightness,
+        colorScheme: colorScheme,
+        extensions: [palette],
+      );
     }
 
     const controlShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(AppRadius.md)),
+      borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg)),
     );
     const surfaceShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg)),
+      borderRadius: BorderRadius.all(Radius.circular(AppRadius.xl)),
     );
     const buttonPadding = EdgeInsets.symmetric(
       horizontal: AppSpacing.lg,
       vertical: AppSpacing.sm,
     );
-    const buttonSize = Size(64, 36);
+    const buttonSize = Size(64, 42);
     // The app-wide compact density would take 8px off every button;
-    // buttons keep the declared 36px height so labels have room.
+    // buttons keep the declared height so labels have room.
     const buttonDensity = VisualDensity.standard;
 
     // Floating surfaces (menus, dialogs) sit above the page: white with a
@@ -54,6 +64,8 @@ abstract final class AppTheme {
     return ThemeData(
       brightness: brightness,
       colorScheme: colorScheme,
+      textTheme: AppTypography.desktop,
+      extensions: [palette],
       visualDensity: VisualDensity.compact,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       filledButtonTheme: FilledButtonThemeData(
@@ -99,7 +111,6 @@ abstract final class AppTheme {
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           shape: controlShape,
-          // 36px tall like the buttons it often sits next to.
           visualDensity: const VisualDensity(horizontal: -2, vertical: -1),
         ),
       ),

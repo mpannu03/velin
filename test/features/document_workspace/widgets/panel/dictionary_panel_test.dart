@@ -39,7 +39,6 @@ void main() {
         const DictionaryState(query: 'ledger', isLoading: true),
       );
 
-      expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
@@ -84,7 +83,7 @@ void main() {
     testWidgets('the clear button empties the field', (tester) async {
       await pumpPanel(tester, const DictionaryState(query: 'ledger'));
 
-      await tester.tap(find.byIcon(Symbols.clear_all));
+      await tester.tap(find.byIcon(Icons.close));
       await tester.pump();
 
       expect(clears, 1);

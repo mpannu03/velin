@@ -1,100 +1,60 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:velin/core/document/engine/engine.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 
 import '../../../../helpers/helpers.dart';
 
 void main() {
-  group('DocumentWorkspacePanel', () {
-    testWidgets('renders comments panel', (tester) async {
+  const viewModel = DocumentWorkspaceViewModel(
+    currentPage: 1,
+    pageCount: 1,
+    currentZoom: 1,
+    selectedPanel: null,
+    capabilities: DocumentEngineCapabilities(),
+    searchState: SearchState(),
+    bookmarks: [],
+    annotations: [],
+    dictionaryState: DictionaryState(),
+  );
+
+  final actions = DocumentWorkspaceActions(
+    zoomIn: () {},
+    zoomOut: () {},
+    fitWidth: () {},
+    fitPage: () {},
+    previousPage: () {},
+    nextPage: () {},
+    onGotoPage: (_) {},
+    onToolSelected: (_) {},
+    onPanelSelected: (_) {},
+    onPanelClosed: () {},
+    onTextSearch: (_, _) {},
+    onClearSearch: () {},
+    onTextSearchResultSelected: (_) {},
+    onBookmarkSelected: (_) {},
+    onAnnotationSelected: (_) {},
+    onDictionaryLookup: (_) {},
+    onClearDictionary: () {},
+  );
+
+  for (final (panel, type) in [
+    (WorkspacePanel.comments, CommentPanel),
+    (WorkspacePanel.bookmarks, BookmarkPanel),
+    (WorkspacePanel.search, SearchPanel),
+    (WorkspacePanel.dictionary, DictionaryPanel),
+    (WorkspacePanel.tools, ToolsPanel),
+  ]) {
+    testWidgets('shows the ${panel.name} panel', (tester) async {
       await pumpApp(
         tester,
         DocumentWorkspacePanel(
-          panel: WorkspacePanel.comments,
-          searchState: const SearchState(),
-          onTextSearch: (_, _) {},
-          onClearSearch: () {},
-          onTextSearchResultSelected: (_) {},
-          bookmarks: const [],
-          onBookmarkSelected: (_) {},
-          annotations: const [],
-          onAnnotationSelected: (_) {},
-          dictionaryState: const DictionaryState(),
-          onDictionaryLookup: (_) {},
-          onClearDictionary: () {},
-          onClose: () {},
+          panel: panel,
+          viewModel: viewModel,
+          actions: actions,
         ),
       );
 
-      expect(find.byType(CommentPanel), findsOneWidget);
+      expect(find.byType(type), findsOneWidget);
     });
-
-    testWidgets('renders bookmarks panel', (tester) async {
-      await pumpApp(
-        tester,
-        DocumentWorkspacePanel(
-          panel: WorkspacePanel.bookmarks,
-          searchState: const SearchState(),
-          onTextSearch: (_, _) {},
-          onClearSearch: () {},
-          onTextSearchResultSelected: (_) {},
-          bookmarks: const [],
-          onBookmarkSelected: (_) {},
-          annotations: const [],
-          onAnnotationSelected: (_) {},
-          dictionaryState: const DictionaryState(),
-          onDictionaryLookup: (_) {},
-          onClearDictionary: () {},
-          onClose: () {},
-        ),
-      );
-
-      expect(find.byType(BookmarkPanel), findsOneWidget);
-    });
-
-    testWidgets('renders search panel', (tester) async {
-      await pumpApp(
-        tester,
-        DocumentWorkspacePanel(
-          panel: WorkspacePanel.search,
-          searchState: const SearchState(),
-          onTextSearch: (_, _) {},
-          onClearSearch: () {},
-          onTextSearchResultSelected: (_) {},
-          bookmarks: const [],
-          onBookmarkSelected: (_) {},
-          annotations: const [],
-          onAnnotationSelected: (_) {},
-          dictionaryState: const DictionaryState(),
-          onDictionaryLookup: (_) {},
-          onClearDictionary: () {},
-          onClose: () {},
-        ),
-      );
-
-      expect(find.byType(SearchPanel), findsOneWidget);
-    });
-
-    testWidgets('renders dictionary panel', (tester) async {
-      await pumpApp(
-        tester,
-        DocumentWorkspacePanel(
-          panel: WorkspacePanel.dictionary,
-          searchState: const SearchState(),
-          onTextSearch: (_, _) {},
-          onClearSearch: () {},
-          onTextSearchResultSelected: (_) {},
-          bookmarks: const [],
-          onBookmarkSelected: (_) {},
-          annotations: const [],
-          onAnnotationSelected: (_) {},
-          dictionaryState: const DictionaryState(),
-          onDictionaryLookup: (_) {},
-          onClearDictionary: () {},
-          onClose: () {},
-        ),
-      );
-
-      expect(find.byType(DictionaryPanel), findsOneWidget);
-    });
-  });
+  }
 }

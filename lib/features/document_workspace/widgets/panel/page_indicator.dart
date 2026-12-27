@@ -34,9 +34,9 @@ class PageIndicator extends StatelessWidget {
             pageCount: pageCount,
             onGotoPage: onGotoPage,
           ),
-          const SizedBox(width: AppSpacing.xs),
+          const SizedBox(width: AppSpacing.sm),
           Text(
-            '/ $pageCount',
+            context.l10n.toolPageTotal(pageCount),
             style: Theme.of(context).textTheme.bodyMedium
                 ?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
@@ -118,12 +118,10 @@ class _PageInputFieldState extends State<_PageInputField> {
 
         return Container(
           width: 20.0 + digits * 9,
-          height: 28,
+          height: 30,
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest,
             border: Border.all(
-              color: isFocused ? colorScheme.primary : Colors.transparent,
-              width: 1.5,
+              color: isFocused ? colorScheme.primary : colorScheme.outline,
             ),
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),

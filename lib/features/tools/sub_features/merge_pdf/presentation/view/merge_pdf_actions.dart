@@ -11,6 +11,8 @@ class MergePdfActions extends ToolActions {
     required this.onRemoveFile,
     required this.onReorder,
     required this.onPageSelectionChanged,
+    required this.onPageToggled,
+    required this.onPagesCounted,
     required this.onOutputFileNameChanged,
     required this.onChooseOutputFolder,
     required this.onMerge,
@@ -28,6 +30,8 @@ class MergePdfActions extends ToolActions {
       onRemoveFile: cubit.removeFile,
       onReorder: cubit.reorderFiles,
       onPageSelectionChanged: cubit.updatePageSelection,
+      onPageToggled: cubit.togglePage,
+      onPagesCounted: cubit.setPageCount,
       onOutputFileNameChanged: cubit.updateOutputFileName,
       onChooseOutputFolder: cubit.pickOutputDirectory,
       onMerge: cubit.merge,
@@ -38,6 +42,10 @@ class MergePdfActions extends ToolActions {
   final ValueChanged<int> onRemoveFile;
   final void Function(int oldIndex, int newIndex) onReorder;
   final void Function(int index, String value) onPageSelectionChanged;
+  final void Function(int index, int page) onPageToggled;
+
+  /// The screen opened a file for its previews and knows its page count.
+  final void Function(String filePath, int pageCount) onPagesCounted;
   final ValueChanged<String> onOutputFileNameChanged;
   final VoidCallback onChooseOutputFolder;
   final VoidCallback onMerge;

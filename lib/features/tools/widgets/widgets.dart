@@ -7,6 +7,8 @@ export 'password_field.dart';
 export 'tool_action_bar.dart';
 export 'tool_card.dart';
 export 'tool_category_section.dart';
+export 'tool_diagram.dart';
 export 'tool_scaffold.dart';
 export 'tool_section_card.dart';
+export 'tool_tile.dart';
 export 'tools_header.dart';

@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class PdfToImagePage extends StatelessWidget {
-  const PdfToImagePage({super.key});
+  const PdfToImagePage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class PdfToImagePage extends StatelessWidget {
       PdfToImageViewModel,
       PdfToImageActions
     >(
+      initialFile: initialFile,
       create: getIt.call<PdfToImageCubit>,
       viewModel: PdfToImageViewModel.fromState,
       actions: (context, cubit) =>

@@ -4,16 +4,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path/path.dart' as p;
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
+import 'package:velin/features/tools/bloc/tool_file_input.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/domain/domain.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/models/merge_pdf_tool_input.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/presentation/bloc/merge_pdf_state.dart';
-import 'package:velin/features/tools/sub_features/merge_pdf/presentation/bloc/merge_pdf_tool_input.dart';
 import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
 class MergePdfCubit extends Cubit<MergePdfState>
-    with ToolTaskRunner<MergePdfState> {
+    with ToolTaskRunner<MergePdfState>
+    implements ToolFileInput {
   MergePdfCubit({
     required this._filePicker,
     required this._mergePdfEngine,
@@ -43,6 +45,13 @@ class MergePdfCubit extends Cubit<MergePdfState>
       return;
     }
 
+    _addFiles(filePaths);
+  }
+
+  @override
+  void openFile(String filePath) => _addFiles([filePath]);
+
+  void _addFiles(List<String> filePaths) {
     emit(
       state.copyWith(
         inputs: [
@@ -72,12 +81,42 @@ class MergePdfCubit extends Cubit<MergePdfState>
     emit(state.copyWith(inputs: inputs));
   }
 
+  /// The pages typed for a file.
   void updatePageSelection(int index, String value) {
-    final inputs = [...state.inputs];
+    _updateInput(index, (input) => input.withSelectionText(value));
+  }
 
-    inputs[index] = inputs[index].copyWith(pageSelection: value);
+  /// Leaves [page] of a file out, or takes it back in.
+  void togglePage(int index, int page) {
+    _updateInput(index, (input) => input.togglePage(page));
+  }
+
+  void _updateInput(
+    int index,
+    MergePdfToolInput Function(MergePdfToolInput input) update,
+  ) {
+    final inputs = [...state.inputs];
+    inputs[index] = update(inputs[index]);
 
     emit(state.copyWith(inputs: inputs));
+  }
+
+  /// Told by the screen once it has opened [filePath] for its previews, so
+  /// the file is not opened a second time just to count its pages.
+  void setPageCount(String filePath, int pageCount) {
+    if (isClosed) return;
+
+    emit(
+      state.copyWith(
+        inputs: [
+          for (final input in state.inputs)
+            if (input.filePath == filePath)
+              input.copyWith(pageCount: pageCount)
+            else
+              input,
+        ],
+      ),
+    );
   }
 
   void updateOutputFileName(String value) {
@@ -151,9 +190,16 @@ class MergePdfCubit extends Cubit<MergePdfState>
       return null;
     }
 
+    if (state.totalPages == 0) {
+      notifyWarning((l10n) => l10n.toolsMergeWarningNoPages);
+      return null;
+    }
+
     final engineInputs = <MergePdfInput>[];
 
     for (final input in state.inputs) {
+      if (input.isLeftOut) continue;
+
       try {
         engineInputs.add(input.toPdfInput());
       } on PageSelectionError {

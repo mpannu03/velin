@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
@@ -10,6 +11,7 @@ import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
+import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
 class DocumentWorkspacePage extends StatefulWidget {
@@ -50,11 +52,13 @@ class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
             DocumentWorkspaceOpening(:final initialPageNumber) =>
               _DocumentWorkspaceHost(
                 engine: _engine,
+                filePath: widget.document.path,
                 initialPageNumber: initialPageNumber,
               ),
 
             DocumentWorkspaceLoaded() => _DocumentWorkspaceHost(
               engine: _engine,
+              filePath: widget.document.path,
               initialPageNumber: null,
             ),
 
@@ -71,10 +75,12 @@ class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
 class _DocumentWorkspaceHost extends StatefulWidget {
   const _DocumentWorkspaceHost({
     required this.engine,
+    required this.filePath,
     required this.initialPageNumber,
   });
 
   final DocumentEngine engine;
+  final String filePath;
   final int? initialPageNumber;
 
   @override
@@ -93,6 +99,8 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
     context.read<DocumentWorkspaceBloc>(),
     context.read<DictionaryCubit>(),
     widget.engine.actions,
+    navigate: context.go,
+    filePath: widget.filePath,
   );
 
   @override
@@ -103,9 +111,7 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
       key: _viewerKey,
       child: widget.engine.buildViewer(
         config: DocumentEngineConfig(
-          backgroundColor: Theme.of(context)
-              .colorScheme
-              .surfaceContainerHighest,
+          backgroundColor: AppPalette.of(context).desk,
           passwordProvider: () => showPasswordDialog(context: context),
           initialPageNumber: widget.initialPageNumber,
         ),

@@ -34,7 +34,7 @@ class ToolbarIconButton extends StatelessWidget {
             minimumSize: const Size.square(size),
             padding: EdgeInsets.zero,
             foregroundColor: colorScheme.onSurfaceVariant,
-            backgroundColor: isSelected ? colorScheme.secondaryContainer : null,
+            backgroundColor: isSelected ? colorScheme.primaryContainer : null,
             disabledForegroundColor: colorScheme.onSurface.withValues(
               alpha: 0.3,
             ),
@@ -47,7 +47,7 @@ class ToolbarIconButton extends StatelessWidget {
                 return colorScheme.onSurface.withValues(alpha: 0.3);
               }
               return isSelected
-                  ? colorScheme.onSecondaryContainer
+                  ? colorScheme.onPrimaryContainer
                   : colorScheme.onSurfaceVariant;
             }),
           ),

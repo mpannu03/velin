@@ -1,32 +1,21 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/reader/bloc/bloc.dart';
 import 'package:velin/features/reader/view/reader_actions.dart';
 import 'package:velin/features/reader/view/reader_view.dart';
 import 'package:velin/features/reader/view/reader_view_model.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 
-class ReaderPage extends StatelessWidget {
+/// The open documents. Needs a [ReaderBloc] above it: the window's title bar
+/// shows the same documents as tabs.
+class ReaderPage extends StatefulWidget {
   const ReaderPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<ReaderBloc>()..add(const ReaderStarted()),
-      child: const _ReaderBody(),
-    );
-  }
+  State<ReaderPage> createState() => _ReaderPageState();
 }
 
-class _ReaderBody extends StatefulWidget {
-  const _ReaderBody();
-
-  @override
-  State<_ReaderBody> createState() => _ReaderBodyState();
-}
-
-class _ReaderBodyState extends State<_ReaderBody> {
+class _ReaderPageState extends State<ReaderPage> {
   late final ReaderActions _actions = ReaderActions.of(
     context.read<ReaderBloc>(),
   );

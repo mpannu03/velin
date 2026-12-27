@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class MergePdfPage extends StatelessWidget {
-  const MergePdfPage({super.key});
+  const MergePdfPage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class MergePdfPage extends StatelessWidget {
       MergePdfViewModel,
       MergePdfActions
     >(
+      initialFile: initialFile,
       create: getIt.call<MergePdfCubit>,
       viewModel: MergePdfViewModel.fromState,
       actions: (context, cubit) =>
