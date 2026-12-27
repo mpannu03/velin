@@ -16,6 +16,8 @@ Nothing in progress. The next step is one of the items under **Later**.
   ([#49](https://github.com/mpannu03/velin/issues/49))
 - Golden tests for the mobile layouts, after the adaptive widgets
   ([#103](https://github.com/mpannu03/velin/issues/103))
+- A website that presents Velin and links the downloads, built with Astro on
+  GitHub Pages ([ADR 0006](decisions/0006-no-web-app.md))
 
 ## Done
 

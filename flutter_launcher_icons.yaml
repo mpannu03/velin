@@ -18,11 +18,6 @@ flutter_launcher_icons:
   # desaturate_tinted_to_grayscale_ios: true
   # background_color_ios: "#ffffff"
 
-  web:
-    generate: true
-    image_path: "assets/icons/icon.png"
-    background_color: "#FFFFFFFF"
-    theme_color: "#FF4c6ef5"
 
   windows:
     generate: true
