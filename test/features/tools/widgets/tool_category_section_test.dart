@@ -11,20 +11,18 @@ void main() {
       await pumpApp(
         tester,
         const ToolCategorySection(
-          category: ToolCategory.edit,
+          category: ToolCategory.arrange,
           tools: [],
           onToolTap: _noop,
         ),
       );
 
       expect(find.byType(ToolCategorySection), findsOneWidget);
-      expect(find.byType(ToolCard), findsNothing);
+      expect(find.byType(ToolTile), findsNothing);
       expect(find.byType(Text), findsNothing);
     });
 
-    testWidgets('renders the category label as a small capitals heading', (
-      tester,
-    ) async {
+    testWidgets('renders the category label as a heading', (tester) async {
       final tools = [
         _createTool(ToolId.mergePdf),
         _createTool(ToolId.splitPdf),
@@ -34,7 +32,7 @@ void main() {
       await pumpApp(
         tester,
         ToolCategorySection(
-          category: ToolCategory.edit,
+          category: ToolCategory.arrange,
           tools: tools,
           onToolTap: _noop,
         ),
@@ -42,13 +40,10 @@ void main() {
 
       final context = tester.element(find.byType(ToolCategorySection));
 
-      expect(
-        find.text(ToolCategory.edit.label(context).toUpperCase()),
-        findsOneWidget,
-      );
+      expect(find.text(ToolCategory.arrange.label(context)), findsOneWidget);
     });
 
-    testWidgets('renders one ToolCard for each tool', (tester) async {
+    testWidgets('renders one ToolTile for each tool', (tester) async {
       final tools = [
         _createTool(ToolId.mergePdf),
         _createTool(ToolId.splitPdf),
@@ -58,13 +53,13 @@ void main() {
       await pumpApp(
         tester,
         ToolCategorySection(
-          category: ToolCategory.edit,
+          category: ToolCategory.arrange,
           tools: tools,
           onToolTap: _noop,
         ),
       );
 
-      expect(find.byType(ToolCard), findsNWidgets(tools.length));
+      expect(find.byType(ToolTile), findsNWidgets(tools.length));
     });
 
     testWidgets('renders each tool in the section', (tester) async {
@@ -76,7 +71,7 @@ void main() {
       await pumpApp(
         tester,
         ToolCategorySection(
-          category: ToolCategory.edit,
+          category: ToolCategory.arrange,
           tools: tools,
           onToolTap: _noop,
         ),
@@ -87,7 +82,7 @@ void main() {
       for (final tool in tools) {
         final title = tool.title(sectionContext);
 
-        expect(find.widgetWithText(ToolCard, title), findsOneWidget);
+        expect(find.widgetWithText(ToolTile, title), findsOneWidget);
       }
     });
 
@@ -100,13 +95,13 @@ void main() {
       await pumpApp(
         tester,
         ToolCategorySection(
-          category: ToolCategory.edit,
+          category: ToolCategory.arrange,
           tools: [firstTool, secondTool],
           onToolTap: (tool) => tappedTool = tool,
         ),
       );
 
-      final cards = find.byType(ToolCard);
+      final cards = find.byType(ToolTile);
 
       await tester.tap(cards.at(1));
       await tester.pump();
@@ -122,13 +117,13 @@ void main() {
       await pumpApp(
         tester,
         ToolCategorySection(
-          category: ToolCategory.edit,
+          category: ToolCategory.arrange,
           tools: [tool],
           onToolTap: _noop,
         ),
       );
 
-      expect(find.byType(ToolCard), findsOneWidget);
+      expect(find.byType(ToolTile), findsOneWidget);
     });
   });
 }
@@ -136,7 +131,7 @@ void main() {
 ToolDefinition _createTool(ToolId id) {
   return ToolDefinition(
     id: id,
-    category: ToolCategory.edit,
+    category: ToolCategory.arrange,
     icon: Icons.picture_as_pdf,
     route: '/tools/$id',
   );

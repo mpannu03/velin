@@ -42,6 +42,7 @@ void main() {
       dictionary,
       engine,
       navigate: locations.add,
+      filePath: '/docs/open.pdf',
     );
   });
 
@@ -75,10 +76,10 @@ void main() {
       verifyNever(() => bloc.add(any()));
     });
 
-    test('opens a tool by its route', () {
+    test('opens a tool with the document', () {
       actions.onToolSelected(ToolRegistry.mergePdf);
 
-      expect(locations, [ToolRegistry.mergePdf.route]);
+      expect(locations, [ToolRegistry.mergePdf.routeFor('/docs/open.pdf')]);
       verifyNever(() => bloc.add(any()));
     });
 

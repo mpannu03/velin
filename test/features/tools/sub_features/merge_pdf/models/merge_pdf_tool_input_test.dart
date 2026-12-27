@@ -190,4 +190,61 @@ void main() {
       expect(input.toPdfInput, throwsA(isA<PageSelectionError>()));
     });
   });
+
+  group('MergePdfToolInput pages', () {
+    const counted = MergePdfToolInput(filePath: '/a.pdf', pageCount: 5);
+
+    test('are unknown until the file has been opened', () {
+      const input = MergePdfToolInput(filePath: '/a.pdf');
+
+      expect(input.pages, isNull);
+      expect(input.selectionText, '');
+      expect(input.hasInvalidSelection, isFalse);
+      expect(input.isLeftOut, isFalse);
+      expect(input.togglePage(1), input);
+    });
+
+    test('are all kept and spelled out by default', () {
+      expect(counted.pages, [1, 2, 3, 4, 5]);
+      expect(counted.selectionText, '1-5');
+    });
+
+    test('follow the text', () {
+      expect(counted.withSelectionText('2, last').pages, [2, 5]);
+    });
+
+    test('that the file does not have are invalid', () {
+      final input = counted.withSelectionText('9');
+
+      expect(input.pages, isNull);
+      expect(input.hasInvalidSelection, isTrue);
+      expect(input.toPdfInput, throwsA(isA<PageSelectionError>()));
+    });
+
+    test('an empty text keeps none, or all while the count is unknown', () {
+      expect(counted.withSelectionText('').isLeftOut, isTrue);
+      expect(
+        const MergePdfToolInput(filePath: '/a.pdf')
+            .withSelectionText(' ')
+            .pageSelection,
+        isNull,
+      );
+    });
+
+    test('toggling leaves a page out and takes it back at its place', () {
+      final without = counted.togglePage(3);
+      expect(without.selectionText, '1-2, 4-5');
+      expect(without.togglePage(3).selectionText, '1-5');
+    });
+
+    test('toggling keeps an order the user typed', () {
+      final reversed = counted.withSelectionText('5-1');
+
+      expect(reversed.togglePage(3).selectionText, '5-4, 2-1');
+    });
+
+    test('toggling out the last kept page leaves the file out', () {
+      expect(counted.withSelectionText('2').togglePage(2).isLeftOut, isTrue);
+    });
+  });
 }

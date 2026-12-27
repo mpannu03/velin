@@ -13,11 +13,13 @@ class FakePagePreviews implements PagePreviewRenderer {
   final Map<String, int> pageCounts;
 
   @override
-  Future<Result<PagePreviewDocument>> openPreview(String path) async {
+  Future<Result<PagePreviewDocument>> openPreview(String path) {
     final pageCount = pageCounts[path];
-    return pageCount == null
-        ? Failure(FileNotFoundFailure(path: path))
-        : Success(_FakePages(pageCount));
+    return Future.value(
+      pageCount == null
+          ? Failure(FileNotFoundFailure(path: path))
+          : Success(_FakePages(pageCount)),
+    );
   }
 }
 

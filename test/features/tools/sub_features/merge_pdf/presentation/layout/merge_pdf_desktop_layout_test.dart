@@ -10,9 +10,6 @@ void main() {
     ToolTaskHandle? task,
     VoidCallback? onBack,
     VoidCallback? onAddFiles,
-    ValueChanged<int>? onRemoveFile,
-    void Function(int oldIndex, int newIndex)? onReorder,
-    void Function(int index, String value)? onPageSelectionChanged,
     ValueChanged<String>? onOutputFileNameChanged,
     VoidCallback? onChooseOutputFolder,
     VoidCallback? onMerge,
@@ -21,9 +18,11 @@ void main() {
       task: task ?? ToolTaskHandle(),
       onBack: onBack ?? () {},
       onAddFiles: onAddFiles ?? () {},
-      onRemoveFile: onRemoveFile ?? (_) {},
-      onReorder: onReorder ?? (_, _) {},
-      onPageSelectionChanged: onPageSelectionChanged ?? (_, _) {},
+      onRemoveFile: (_) {},
+      onReorder: (_, _) {},
+      onPageSelectionChanged: (_, _) {},
+      onPageToggled: (_, _) {},
+      onPagesCounted: (_, _) {},
       onOutputFileNameChanged: onOutputFileNameChanged ?? (_) {},
       onChooseOutputFolder: onChooseOutputFolder ?? () {},
       onMerge: onMerge ?? () {},
@@ -54,10 +53,37 @@ void main() {
   );
 
   group('MergePdfDesktopLayout', () {
-    testWidgets('renders the multi-file picker', (tester) async {
-      await pumpLayout(tester, const MergePdfViewModel());
+    testWidgets('asks for files when there are none', (tester) async {
+      var addFilesCalled = false;
+      await pumpLayout(
+        tester,
+        const MergePdfViewModel(),
+        actions: createActions(onAddFiles: () => addFilesCalled = true),
+      );
 
-      expect(find.byType(MultiFilePicker), findsOneWidget);
+      expect(find.byType(MergeFileList), findsNothing);
+      await tester.tap(find.text(testL10n.toolsAddFiles));
+      expect(addFilesCalled, isTrue);
+    });
+
+    testWidgets('names the number of pages on the button once known', (
+      tester,
+    ) async {
+      String label() =>
+          tester.widget<ToolActionBar>(find.byType(ToolActionBar)).label;
+
+      await pumpLayout(tester, withOneFile);
+      expect(label(), 'Merge');
+
+      await pumpLayout(
+        tester,
+        MergePdfViewModel(
+          inputs: [input('/documents/source.pdf')],
+          hasInputFiles: true,
+          totalPages: 47,
+        ),
+      );
+      expect(label(), 'Merge 47 pages');
     });
 
     testWidgets('hides output controls when there are no input files', (
@@ -85,32 +111,6 @@ void main() {
 
       expect(find.byType(OutputFilePicker), findsOneWidget);
       expect(find.byType(ToolActionBar), findsOneWidget);
-    });
-
-    testWidgets('passes file paths and page selections to the picker', (
-      tester,
-    ) async {
-      await pumpLayout(
-        tester,
-        MergePdfViewModel(
-          inputs: [
-            input('/documents/first.pdf', pageSelection: '1-5'),
-            input('/documents/second.pdf', pageSelection: 'odd'),
-          ],
-          hasInputFiles: true,
-        ),
-      );
-
-      final picker = tester.widget<MultiFilePicker>(
-        find.byType(MultiFilePicker),
-      );
-
-      expect(picker.filePaths, [
-        '/documents/first.pdf',
-        '/documents/second.pdf',
-      ]);
-      expect(picker.pageSelections, ['1-5', 'odd']);
-      expect(picker.showPageSelection, isTrue);
     });
 
     testWidgets('passes output values to the output picker', (tester) async {
@@ -175,52 +175,17 @@ void main() {
       expect(backCalled, isTrue);
     });
 
-    testWidgets('forwards file picker callbacks', (tester) async {
+    testWidgets('a file can be added next to the title', (tester) async {
       var addFilesCalled = false;
-      var removedIndex = -1;
-      var reorderedOldIndex = -1;
-      var reorderedNewIndex = -1;
-      var selectionIndex = -1;
-      var selectionValue = '';
-
       await pumpLayout(
         tester,
-        MergePdfViewModel(
-          inputs: [
-            input('/documents/first.pdf'),
-            input('/documents/second.pdf'),
-          ],
-          hasInputFiles: true,
-        ),
-        actions: createActions(
-          onAddFiles: () => addFilesCalled = true,
-          onRemoveFile: (index) => removedIndex = index,
-          onReorder: (oldIndex, newIndex) {
-            reorderedOldIndex = oldIndex;
-            reorderedNewIndex = newIndex;
-          },
-          onPageSelectionChanged: (index, value) {
-            selectionIndex = index;
-            selectionValue = value;
-          },
-        ),
+        withOneFile,
+        actions: createActions(onAddFiles: () => addFilesCalled = true),
       );
 
-      final picker = tester.widget<MultiFilePicker>(
-        find.byType(MultiFilePicker),
-      );
-
-      picker.onAddFiles();
-      picker.onRemoveFile(1);
-      picker.onReorderItem(0, 1);
-      picker.onPageSelectionChanged?.call(1, '2-4');
+      await tester.tap(find.text(testL10n.toolsAddFiles));
 
       expect(addFilesCalled, isTrue);
-      expect(removedIndex, 1);
-      expect(reorderedOldIndex, 0);
-      expect(reorderedNewIndex, 1);
-      expect(selectionIndex, 1);
-      expect(selectionValue, '2-4');
     });
 
     testWidgets('forwards output picker callbacks', (tester) async {

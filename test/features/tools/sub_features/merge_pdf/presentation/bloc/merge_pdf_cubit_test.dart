@@ -11,6 +11,7 @@ import 'package:velin/core/result/result.dart';
 import 'package:velin/core/task/task.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/domain/domain.dart';
+import 'package:velin/features/tools/sub_features/merge_pdf/models/models.dart';
 import 'package:velin/features/tools/sub_features/merge_pdf/presentation/bloc/bloc.dart';
 import 'package:velin/l10n/app_localizations.dart';
 import 'package:velin/services/task/task.dart';
@@ -833,6 +834,120 @@ void main() {
             type: any(named: 'type'),
           ),
         );
+      },
+    );
+  });
+
+  group('choosing pages', () {
+    const counted = MergePdfToolInput(filePath: '/docs/a.pdf', pageCount: 3);
+
+    blocTest<MergePdfCubit, MergePdfState>(
+      'openFile adds a file to the list, as if it was picked',
+      build: buildCubit,
+      act: (cubit) => cubit.openFile('/docs/a.pdf'),
+      expect: () => const [
+        MergePdfState(
+          inputs: [MergePdfToolInput(filePath: '/docs/a.pdf')],
+          outputDirectory: '/docs/',
+        ),
+      ],
+    );
+
+    blocTest<MergePdfCubit, MergePdfState>(
+      'counts the pages of a file wherever it is in the list',
+      build: buildCubit,
+      seed: () => const MergePdfState(
+        inputs: [
+          MergePdfToolInput(filePath: '/docs/a.pdf'),
+          MergePdfToolInput(filePath: '/docs/b.pdf'),
+          MergePdfToolInput(filePath: '/docs/a.pdf'),
+        ],
+      ),
+      act: (cubit) => cubit.setPageCount('/docs/a.pdf', 3),
+      expect: () => const [
+        MergePdfState(
+          inputs: [
+            counted,
+            MergePdfToolInput(filePath: '/docs/b.pdf'),
+            counted,
+          ],
+        ),
+      ],
+    );
+
+    blocTest<MergePdfCubit, MergePdfState>(
+      'togglePage changes only that file',
+      build: buildCubit,
+      seed: () => const MergePdfState(inputs: [counted, counted]),
+      act: (cubit) => cubit.togglePage(1, 2),
+      expect: () => [
+        MergePdfState(inputs: [counted, counted.togglePage(2)]),
+      ],
+      verify: (cubit) => expect(cubit.state.totalPages, 5),
+    );
+
+    blocTest<MergePdfCubit, MergePdfState>(
+      'asks for a page when every page is left out',
+      build: buildCubit,
+      seed: () => MergePdfState(
+        inputs: [counted.withSelectionText('')],
+        outputDirectory: '/output',
+      ),
+      act: (cubit) => cubit.merge(),
+      expect: () => const <Object>[],
+      verify: (_) => verify(
+        () => effectController.notifyUser(
+          message: any(
+            named: 'message',
+            that: localizes(l10n.toolsMergeWarningNoPages),
+          ),
+          type: NotificationType.warning,
+        ),
+      ).called(1),
+    );
+
+    blocTest<MergePdfCubit, MergePdfState>(
+      'merges without the files that are left out',
+      build: () {
+        registerFallbackValue(<MergePdfInput>[]);
+        when(
+          () => mergePdfEngine.merge(
+            inputs: any(named: 'inputs'),
+            outputFile: any(named: 'outputFile'),
+            context: any(named: 'context'),
+          ),
+        ).thenAnswer((_) async => File('/output/merged.pdf'));
+        when(
+          () => taskManager.submit(
+            id: any(named: 'id'),
+            title: any(named: 'title'),
+            operation: any(named: 'operation'),
+          ),
+        ).thenAnswer((invocation) async {
+          final run = invocation.namedArguments[#operation] as TaskOperation;
+          await run(TaskContext());
+        });
+        return buildCubit();
+      },
+      seed: () => MergePdfState(
+        inputs: [
+          counted.withSelectionText(''),
+          const MergePdfToolInput(filePath: '/docs/b.pdf'),
+        ],
+        outputDirectory: '/output',
+      ),
+      act: (cubit) => cubit.merge(),
+      verify: (_) {
+        final inputs =
+            verify(
+                  () => mergePdfEngine.merge(
+                    inputs: captureAny(named: 'inputs'),
+                    outputFile: any(named: 'outputFile'),
+                    context: any(named: 'context'),
+                  ),
+                ).captured.single
+                as List<MergePdfInput>;
+        expect(inputs.map((input) => input.file.path), ['/docs/b.pdf']);
       },
     );
   });

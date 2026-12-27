@@ -22,18 +22,16 @@ class MockDocumentWorkspaceBloc
 class MockDictionaryCubit extends MockCubit<DictionaryState>
     implements DictionaryCubit;
 
-class FakeDocument extends Fake implements Document;
-
 void main() {
   late MockDocumentEngineFactory engineFactory;
   late MockDocumentEngine engine;
   late MockDocumentEngineActions actions;
   late MockDocumentWorkspaceBloc bloc;
   late MockDictionaryCubit dictionary;
-  late Document document;
+  final document = Document(path: '/docs/a.pdf', type: DocumentType.pdf);
 
   setUpAll(() {
-    registerFallbackValue(FakeDocument());
+    registerFallbackValue(document);
     registerFallbackValue(const DocumentEngineConfig());
     registerFallbackValue(const DocumentWorkspaceStarted());
   });
@@ -46,7 +44,6 @@ void main() {
     dictionary = MockDictionaryCubit();
     when(() => dictionary.state).thenReturn(const DictionaryState());
     when(() => dictionary.lookup(any())).thenAnswer((_) async {});
-    document = FakeDocument();
 
     await getIt.reset();
 

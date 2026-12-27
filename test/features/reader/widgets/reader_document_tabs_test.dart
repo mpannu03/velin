@@ -34,8 +34,8 @@ void main() {
         ),
       );
 
-      expect(find.text('first.pdf'), findsOneWidget);
-      expect(find.text('second.pdf'), findsOneWidget);
+      expect(find.text('first'), findsOneWidget);
+      expect(find.text('second'), findsOneWidget);
       expect(find.byType(ReaderDocumentTab), findsNWidgets(2));
     });
 
@@ -55,7 +55,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('second.pdf'));
+      await tester.tap(find.text('second'));
 
       expect(selectedDocument, same(secondDocument));
     });
@@ -100,9 +100,7 @@ void main() {
       expect(find.byIcon(Icons.add), findsOneWidget);
     });
 
-    testWidgets('does not show add button when there are no documents', (
-      tester,
-    ) async {
+    testWidgets('can open a document when none is open yet', (tester) async {
       await pumpApp(
         tester,
         ReaderDocumentTabs(
@@ -114,7 +112,7 @@ void main() {
         ),
       );
 
-      expect(find.byIcon(Icons.add), findsNothing);
+      expect(find.byIcon(Icons.add), findsOneWidget);
     });
 
     testWidgets('calls onOpenDocument when add button is tapped', (

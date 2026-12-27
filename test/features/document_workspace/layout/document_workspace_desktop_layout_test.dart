@@ -157,7 +157,7 @@ void main() {
       buildViewModel(selectedPanel: WorkspacePanel.tools),
     );
 
-    await tester.tap(find.text('Merge PDF'));
+    await tester.tap(find.text('Merge'));
 
     expect(calls, ['tool:mergePdf']);
   });

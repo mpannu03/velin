@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -13,29 +12,29 @@ import 'package:velin/shared/theme/theme.dart';
 
 import '../../helpers/fake_page_previews.dart';
 
-class _MockFilePicker extends Mock implements DocumentFilePicker {}
+class _MockFilePicker extends Mock implements DocumentFilePicker;
 
-class _MockTaskManager extends Mock implements TaskManager {}
+class _MockTaskManager extends Mock implements TaskManager;
 
-class _MockEffects extends Mock implements AppEffectController {}
+class _MockEffects extends Mock implements AppEffectController;
 
-class _MockAddWatermarkEngine extends Mock implements AddWatermarkEngine {}
+class _MockAddWatermarkEngine extends Mock implements AddWatermarkEngine;
 
-class _MockCompressPdfEngine extends Mock implements CompressPdfEngine {}
+class _MockCompressPdfEngine extends Mock implements CompressPdfEngine;
 
-class _MockDecryptPdfEngine extends Mock implements DecryptPdfEngine {}
+class _MockDecryptPdfEngine extends Mock implements DecryptPdfEngine;
 
-class _MockEncryptPdfEngine extends Mock implements EncryptPdfEngine {}
+class _MockEncryptPdfEngine extends Mock implements EncryptPdfEngine;
 
-class _MockExtractPdfEngine extends Mock implements ExtractPdfEngine {}
+class _MockExtractPdfEngine extends Mock implements ExtractPdfEngine;
 
-class _MockMergePdfEngine extends Mock implements MergePdfEngine {}
+class _MockMergePdfEngine extends Mock implements MergePdfEngine;
 
-class _MockPdfToImageEngine extends Mock implements PdfToImageEngine {}
+class _MockPdfToImageEngine extends Mock implements PdfToImageEngine;
 
-class _MockRotatePdfEngine extends Mock implements RotatePdfEngine {}
+class _MockRotatePdfEngine extends Mock implements RotatePdfEngine;
 
-class _MockSplitPdfEngine extends Mock implements SplitPdfEngine {}
+class _MockSplitPdfEngine extends Mock implements SplitPdfEngine;
 
 const _file = '/docs/A quarterly report with a rather long name.pdf';
 

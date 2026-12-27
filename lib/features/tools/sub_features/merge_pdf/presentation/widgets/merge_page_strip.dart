@@ -41,7 +41,13 @@ class MergePageStrip extends StatelessWidget {
         }
 
         return SizedBox(
-          height: _pageHeight + labelHeight + AppSpacing.lg,
+          // Fonts round their line height up, so the label gets a whole
+          // pixel and a little spare room.
+          height:
+              _pageHeight +
+              labelHeight.ceilToDouble() +
+              AppSpacing.lg +
+              AppSpacing.xxs,
           child: document == null
               ? const Center(child: CircularProgressIndicator())
               : _Pages(

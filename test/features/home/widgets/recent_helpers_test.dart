@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:velin/core/document/document.dart';
+import 'package:velin/core/recent/recent.dart';
 import 'package:velin/features/home/widgets/recent_helpers.dart';
 
 import '../../../helpers/helpers.dart';
@@ -32,6 +34,37 @@ void main() {
 
     test('shows a localized date for older times', () {
       expect(ago(const Duration(days: 60)), 'Sep 9, 2026');
+    });
+  });
+
+  group('shortFolder', () {
+    for (final (path, folder) in [
+      (r'C:\Users\ada\Documents\Contracts\lease.pdf', 'Documents › Contracts'),
+      ('/home/ada/Books/Classics/Austen/emma.pdf', 'Classics › Austen'),
+      (r'D:\Scans\2026\May\bill.pdf', '2026 › May'),
+      ('/home/ada/emma.pdf', 'home › ada'),
+      ('emma.pdf', ''),
+    ]) {
+      test('of $path is "$folder"', () => expect(shortFolder(path), folder));
+    }
+  });
+
+  group('isFinished', () {
+    RecentDocument document(int page, int count) => RecentDocument(
+      path: '/a.pdf',
+      pageCount: count,
+      currentPage: page,
+      lastOpenedAt: DateTime(2026),
+      documentType: DocumentType.pdf,
+    );
+
+    test('is true on the last page only', () {
+      expect(isFinished(document(9, 10)), isFalse);
+      expect(isFinished(document(10, 10)), isTrue);
+    });
+
+    test('is false while the page count is not known', () {
+      expect(isFinished(document(1, 0)), isFalse);
     });
   });
 }

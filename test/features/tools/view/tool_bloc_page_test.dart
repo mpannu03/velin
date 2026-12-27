@@ -1,10 +1,19 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/rendering/page_preview_renderer.dart';
+import 'package:velin/features/tools/bloc/tool_file_input.dart';
 import 'package:velin/features/tools/tools.dart';
 
 import 'counter_cubit.dart';
+
+class _FileCubit extends Cubit<String> implements ToolFileInput {
+  _FileCubit() : super('');
+
+  @override
+  void openFile(String filePath) => emit(filePath);
+}
 
 void main() {
   late CounterCubit cubit;
@@ -75,6 +84,25 @@ void main() {
         PagePreviewScope.maybeRead(tester.element(find.byType(TextButton))),
         same(getIt<PagePreviewRenderer>()),
       );
+    });
+
+    testWidgets('starts a tool that takes files with the given one', (
+      tester,
+    ) async {
+      final fileCubit = _FileCubit();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ToolBlocPage<_FileCubit, String, String, void>(
+            initialFile: '/docs/a.pdf',
+            create: () => fileCubit,
+            viewModel: (state) => state,
+            actions: (_, _) {},
+            view: (file, _) => Text(file),
+          ),
+        ),
+      );
+
+      expect(find.text('/docs/a.pdf'), findsOneWidget);
     });
 
     testWidgets('closes the cubit it created when removed', (tester) async {

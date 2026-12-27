@@ -79,19 +79,20 @@ void main() {
 
     tearDown(getIt.reset);
 
-    testWidgets('shows document tabs and selected document workspace', (
-      tester,
-    ) async {
-      final viewModel = ReaderViewModel(
-        documents: [firstDocument, secondDocument],
-        selectedDocument: firstDocument,
-      );
+    testWidgets(
+      'shows the selected document, its tabs being in the window frame',
+      (tester) async {
+        final viewModel = ReaderViewModel(
+          documents: [firstDocument, secondDocument],
+          selectedDocument: firstDocument,
+        );
 
-      await pumpApp(tester, createLayout(viewModel));
+        await pumpApp(tester, createLayout(viewModel));
 
-      expect(find.byType(ReaderDocumentTabs), findsOneWidget);
-      expect(find.byType(DocumentWorkspacePage), findsOneWidget);
-    });
+        expect(find.byType(ReaderDocumentTabs), findsNothing);
+        expect(find.byType(DocumentWorkspacePage), findsOneWidget);
+      },
+    );
 
     testWidgets('shows empty state when no document is selected', (
       tester,
@@ -102,24 +103,6 @@ void main() {
 
       expect(find.byType(ReaderEmptyState), findsOneWidget);
       expect(find.byType(DocumentWorkspacePage), findsNothing);
-    });
-
-    testWidgets('passes documents and selected document to tabs', (
-      tester,
-    ) async {
-      final viewModel = ReaderViewModel(
-        documents: [firstDocument, secondDocument],
-        selectedDocument: secondDocument,
-      );
-
-      await pumpApp(tester, createLayout(viewModel));
-
-      final tabs = tester.widget<ReaderDocumentTabs>(
-        find.byType(ReaderDocumentTabs),
-      );
-
-      expect(tabs.documents, same(viewModel.documents));
-      expect(tabs.selectedDocument, same(secondDocument));
     });
   });
 }

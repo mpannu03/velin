@@ -65,11 +65,11 @@ void main() {
     await pumpLayout(tester, documents: const []);
 
     expect(find.text('Open your first document'), findsOneWidget);
-    expect(find.text('Open…'), findsOneWidget);
-    expect(find.text('Jump back in'), findsNothing);
+    expect(find.text(testL10n.homeOpenDocument), findsOneWidget);
+    expect(find.byType(CurrentDocument), findsNothing);
     expect(find.text('All documents'), findsNothing);
 
-    await tester.tap(find.text('Open…'));
+    await tester.tap(find.text(testL10n.homeOpenDocument));
     expect(openRequests, 1);
   });
 
@@ -78,8 +78,8 @@ void main() {
   ) async {
     await pumpLayout(tester, documents: recents);
 
-    expect(find.text('Jump back in'), findsOneWidget);
-    expect(find.text('Open…'), findsOneWidget);
+    expect(find.byType(CurrentDocument), findsOneWidget);
+    expect(find.text(testL10n.homeOpenDocument), findsOneWidget);
     expect(find.text('All documents'), findsOneWidget);
     // Each document appears on a cover and in the table.
     expect(find.text('latest'), findsNWidgets(2));
@@ -91,7 +91,7 @@ void main() {
   ) async {
     await pumpLayout(tester, documents: recents);
 
-    await tester.tap(find.text('latest').first);
+    await tester.tap(find.byType(RecentCover).first);
 
     expect(resumed, [recents.last]);
   });
@@ -127,36 +127,35 @@ void main() {
     expect(find.text('No matches for "nothing-like-this".'), findsOneWidget);
   });
 
-  testWidgets('wide windows show the quick tools in a side pane', (
-    tester,
-  ) async {
+  testWidgets('goes on with the most recent document', (tester) async {
     await pumpLayout(tester, documents: recents);
 
-    expect(find.byType(HomeToolsPane), findsOneWidget);
-    expect(find.byType(HomeQuickTools), findsNothing);
+    expect(find.text(testL10n.homeStoppedAt(10, 40)), findsOneWidget);
+    await tester.tap(find.text(testL10n.homeKeepReading));
 
-    await tester.tap(find.text('Merge PDF'));
-    expect(toolsSelected, [ToolRegistry.mergePdf]);
+    expect(resumed, [recents.last]);
   });
 
-  testWidgets('the tools pane is there before anything was opened', (
-    tester,
-  ) async {
-    await pumpLayout(tester, documents: const []);
+  testWidgets('a finished document can be opened again', (tester) async {
+    await pumpLayout(tester, documents: [recents.first]);
 
-    expect(find.text('Open your first document'), findsOneWidget);
-    expect(find.byType(HomeToolsPane), findsOneWidget);
+    expect(find.text(testL10n.homeFinishedAll(10)), findsOneWidget);
+    await tester.tap(find.text(testL10n.homeOpenAgain));
+
+    expect(resumed, [recents.first]);
   });
 
-  testWidgets('narrow windows show the quick tools under the covers', (
-    tester,
-  ) async {
-    await pumpLayout(tester, documents: recents, size: const Size(900, 1000));
+  for (final (name, documents, size) in [
+    ('with recents', recents, const Size(1400, 1000)),
+    ('before anything was opened', <RecentDocument>[], const Size(1400, 1000)),
+    ('in a narrow window', recents, const Size(700, 1600)),
+  ]) {
+    testWidgets('the common tools are there $name', (tester) async {
+      await pumpLayout(tester, documents: documents, size: size);
 
-    expect(find.byType(HomeToolsPane), findsNothing);
-    expect(find.byType(HomeQuickTools), findsOneWidget);
+      await tester.tap(find.text(testL10n.toolsCompressPdf));
 
-    await tester.tap(find.text('Compress PDF'));
-    expect(toolsSelected, [ToolRegistry.compressPdf]);
-  });
+      expect(toolsSelected, [ToolRegistry.compressPdf]);
+    });
+  }
 }

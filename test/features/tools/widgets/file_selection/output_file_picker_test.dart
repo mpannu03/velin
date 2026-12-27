@@ -7,13 +7,14 @@ import '../../../../helpers/helpers.dart';
 
 void main() {
   group('OutputFilePicker', () {
-    testWidgets('shows output section', (tester) async {
+    testWidgets('labels the file name and the folder', (tester) async {
       await pumpApp(
         tester,
         OutputFilePicker(directoryPath: null, onChooseFolder: () {}),
       );
 
-      expect(find.text('Output'), findsOneWidget);
+      expect(find.text(testL10n.toolsOutputFileNameLabel), findsOneWidget);
+      expect(find.text(testL10n.toolsSaveInLabel), findsOneWidget);
     });
 
     testWidgets('shows empty filename when fileName is null', (tester) async {
