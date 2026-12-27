@@ -49,7 +49,10 @@ class ResolutionEditor extends StatelessWidget {
               },
               items: [
                 for (final dpi in PdfToImageInput.supportedDpi)
-                  DropdownMenuItem(value: dpi, child: Text('$dpi DPI')),
+                  DropdownMenuItem(
+                    value: dpi,
+                    child: Text(context.l10n.toolsPdfToImageDpiValue(dpi)),
+                  ),
               ],
             ),
           ],

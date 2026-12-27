@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
 
 class CommentPanel extends StatelessWidget {
@@ -15,7 +16,7 @@ class CommentPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (annotations.isEmpty) {
-      return const Center(child: Text('No comments'));
+      return Center(child: Text(context.l10n.panelCommentsEmpty));
     }
 
     // Group by page, preserving page order.
@@ -62,7 +63,7 @@ class _PageGroup extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
-            'Page $pageNumber',
+            context.l10n.commonPageNumber(pageNumber),
             style: theme.textTheme.labelMedium?.copyWith(
               color: theme.colorScheme.primary,
               fontWeight: FontWeight.w600,
@@ -104,7 +105,7 @@ class _AnnotationTile extends StatelessWidget {
       title: body != null
           ? Text(body, maxLines: 3, overflow: TextOverflow.ellipsis)
           : Text(
-              subject ?? 'Annotation',
+              subject ?? context.l10n.panelCommentUntitled,
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontStyle: FontStyle.italic,
                 color: theme.colorScheme.onSurfaceVariant,

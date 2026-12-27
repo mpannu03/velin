@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/reader/view/view.dart';
 import 'package:velin/features/reader/widgets/mobile_document_switcher.dart';
+import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
 class ReaderMobileLayout extends StatelessWidget {
@@ -30,14 +31,14 @@ class ReaderMobileLayout extends StatelessWidget {
             VelinIconButton(
               onPressed: actions.onOpenDocument,
               icon: Icons.add,
-              tooltip: 'Open document',
+              tooltip: context.l10n.commonOpenDocument,
             ),
           ],
         ),
         Expanded(
           child: viewModel.selectedDocument == null
-              ? const Center(child: Text('No document selected'))
-              : Text('Selected document: ${viewModel.selectedDocument!.path}'),
+              ? Center(child: Text(context.l10n.readerNoDocumentOpen))
+              : const MobileLayoutPlaceholder(),
         ),
       ],
     );

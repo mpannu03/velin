@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class ToolsMobileLayout extends StatelessWidget {
   const ToolsMobileLayout({required this.onToolTap, super.key});
@@ -8,6 +9,6 @@ class ToolsMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text('Mobile Tools Layout');
+    return const MobileLayoutPlaceholder();
   }
 }

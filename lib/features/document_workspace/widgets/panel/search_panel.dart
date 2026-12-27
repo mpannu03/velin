@@ -214,7 +214,7 @@ class SearchResultItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Page ${result.pageNumber}',
+                context.l10n.commonPageNumber(result.pageNumber),
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: fgColor.withValues(alpha: 0.7),
                   fontWeight: FontWeight.w600,

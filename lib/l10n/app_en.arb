@@ -51,6 +51,19 @@
     "description": "Label for the password field."
   },
 
+  "commonPageNumber": "Page {page}",
+  "@commonPageNumber": {
+    "description": "Names one page of a document, such as above a search match, a comment or a page preview.",
+    "placeholders": {
+      "page": { "type": "int" }
+    }
+  },
+
+  "mobileLayoutUnavailable": "This screen isn't available on mobile yet.",
+  "@mobileLayoutUnavailable": {
+    "description": "Shown on phones in place of a screen that only has a desktop layout so far."
+  },
+
   "dialogEnterPassword": "Enter Password",
   "@dialogEnterPassword": {
     "description": "Label for the password entry field in the password dialog."
@@ -400,6 +413,16 @@
     }
   },
 
+  "panelCommentsEmpty": "No comments",
+  "@panelCommentsEmpty": {
+    "description": "Message shown in the Comments panel when the document has none."
+  },
+
+  "panelCommentUntitled": "Annotation",
+  "@panelCommentUntitled": {
+    "description": "Name of an annotation in the Comments panel that has neither text nor a type."
+  },
+
   "panelBookmarkEmpty": "No bookmarks",
   "@panelBookmarkEmpty": {
     "description": "Message displayed when the bookmarks panel is empty."
@@ -694,16 +717,6 @@
   "toolsPreviewUnavailable": "No preview for this file. It may be password protected.",
   "@toolsPreviewUnavailable": {
     "description": "Shown instead of the page preview when the selected file could not be opened for previewing."
-  },
-
-  "toolsPreviewPageLabel": "Page {page}",
-  "@toolsPreviewPageLabel": {
-    "description": "Accessibility label of one page in the page preview.",
-    "placeholders": {
-      "page": {
-        "type": "int"
-      }
-    }
   },
 
   "toolsChooseFile": "Choose file",
@@ -1066,6 +1079,13 @@
     "description": "Heading for the resolution and quality settings on the PDF to Image page."
   },
 
+  "toolsPdfToImageDpiValue": "{dpi} DPI",
+  "@toolsPdfToImageDpiValue": {
+    "description": "One choice in the resolution menu of PDF to Image.",
+    "placeholders": {
+      "dpi": { "type": "int" }
+    }
+  },
   "toolsPdfToImageDpiLabel": "Resolution (DPI)",
   "@toolsPdfToImageDpiLabel": {
     "description": "Label for the resolution selector on the PDF to Image page."

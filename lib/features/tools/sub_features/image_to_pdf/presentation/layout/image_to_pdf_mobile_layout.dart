@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:velin/features/tools/tools.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class ImageToPdfMobileLayout extends StatelessWidget {
   const ImageToPdfMobileLayout({
@@ -14,6 +15,6 @@ class ImageToPdfMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text('Mobile Layout');
+    return const MobileLayoutPlaceholder();
   }
 }

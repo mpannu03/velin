@@ -40,6 +40,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonPassword => 'Password';
 
   @override
+  String commonPageNumber(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get mobileLayoutUnavailable =>
+      'This screen isn\'t available on mobile yet.';
+
+  @override
   String get dialogEnterPassword => 'Enter Password';
 
   @override
@@ -257,6 +266,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get panelCommentsEmpty => 'No comments';
+
+  @override
+  String get panelCommentUntitled => 'Annotation';
+
+  @override
   String get panelBookmarkEmpty => 'No bookmarks';
 
   @override
@@ -457,11 +472,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get toolsPreviewUnavailable =>
       'No preview for this file. It may be password protected.';
-
-  @override
-  String toolsPreviewPageLabel(int page) {
-    return 'Page $page';
-  }
 
   @override
   String get toolsChooseFile => 'Choose file';
@@ -691,6 +701,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolsPdfToImageResolutionSectionTitle => 'Resolution';
+
+  @override
+  String toolsPdfToImageDpiValue(int dpi) {
+    return '$dpi DPI';
+  }
 
   @override
   String get toolsPdfToImageDpiLabel => 'Resolution (DPI)';
