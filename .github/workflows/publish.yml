@@ -1,8 +1,9 @@
 name: Publish
 
 # Builds the installers for every platform from a version tag (v1.2.3) and
-# attaches them to a draft GitHub release. Run it from a tag: the tag must
-# match the version in pubspec.yaml.
+# attaches them to the draft GitHub release that release-please made with the
+# tag (release-please.yml). The tag must match the version in pubspec.yaml;
+# to try a failed run again, run it by hand from the tag.
 on:
   workflow_dispatch:
   push:
@@ -235,7 +236,7 @@ jobs:
             dist/*.deb
 
   release:
-    name: Create GitHub release
+    name: Add installers to the draft release
     needs: [windows, macos, linux]
     runs-on: ubuntu-latest
     permissions:
@@ -248,14 +249,14 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: Create draft release
+      # Finds the draft by its tag and keeps its notes.
+      - name: Upload to the draft release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: Velin ${{ github.ref_name }}
           draft: true
           prerelease: false
-          generate_release_notes: true
           files: |
             dist/*.exe
             dist/*.dmg

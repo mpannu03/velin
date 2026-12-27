@@ -1,0 +1,30 @@
+name: PR title
+
+# A squash merge makes the pull request title the commit on main, and
+# release-please works out the next version and the changelog from it.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check for a conventional commit title
+        env:
+          # Through the environment, never pasted into the script: anyone
+          # can put shell code in a title.
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|perf|refactor|test|docs|chore|ci|build|revert'
+
+          if ! grep -qE "^(${types})(\([a-z0-9_/-]+\))?!?: [^ ]" <<< "$TITLE"; then
+            echo "::error::The title must look like 'feat(reader): add bookmarks'. Types: ${types//|/, }. See Commit Messages in CONTRIBUTING.md."
+            exit 1
+          fi

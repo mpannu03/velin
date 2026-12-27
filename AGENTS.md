@@ -90,7 +90,9 @@ night and before a release it runs everything. Run the end-to-end tests in
 - Never commit to `main`; branch and open a pull request. `main` is protected
   and accepts squash merges only, so the PR title becomes the commit:
   use conventional commits (`feat(reader): ...`, `fix`, `refactor`, `test`,
-  `docs`, `chore`, `ci`).
+  `docs`, `chore`, `ci`). The title decides the next version and is a line in
+  the release notes. Never edit the version in `pubspec.yaml` or
+  `CHANGELOG.md` by hand; release-please does (ADR 0005).
 - Small logical commits inside a PR; one cohesive change per PR.
 - Never bypass hooks (`--no-verify`). Enable them once per clone with
   `git config core.hooksPath .githooks`: pre-commit refuses commits on main

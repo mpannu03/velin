@@ -16,8 +16,6 @@ Nothing in progress. The next step is one of the items under **Later**.
   ([#49](https://github.com/mpannu03/velin/issues/49))
 - Golden tests for the mobile layouts, after the adaptive widgets
   ([#103](https://github.com/mpannu03/velin/issues/103))
-- Automated versioning and changelog with release-please
-  ([#30](https://github.com/mpannu03/velin/issues/30))
 
 ## Done
 
@@ -58,3 +56,5 @@ Nothing in progress. The next step is one of the items under **Later**.
   ([#104](https://github.com/mpannu03/velin/issues/104))
 - Settings page: theme, opening zoom and recent documents
   ([#126](https://github.com/mpannu03/velin/issues/126))
+- Automated versioning and changelog with release-please
+  ([#30](https://github.com/mpannu03/velin/issues/30))

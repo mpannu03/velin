@@ -460,18 +460,32 @@ Please avoid combining unrelated refactoring, formatting changes, or feature wor
 
 ## Commit Messages
 
-Keep commit messages concise and descriptive.
-
-For example:
+Pull requests are squash merged, so **the pull request title becomes the commit on `main`**. It must be a [conventional commit](https://www.conventionalcommits.org), and the `PR title` check enforces it: the next version and the changelog are made from these titles.
 
 ```
-Add merge PDF tool
-Fix page selection for odd pages
-Improve reader tab layout
-Add dictionary lookup
+feat(reader): add bookmarks
+fix(merge): keep the page order of rotated files
+feat(settings)!: drop the old settings file
 ```
 
-There is no requirement to follow a particular commit-message framework, but messages should clearly describe the change.
+| Title starts with | Next version, from 0.5.0 | In the changelog |
+| --- | --- | --- |
+| `fix`, `perf` | 0.5.1 | yes |
+| `feat` | 0.6.0 | yes |
+| any type with `!` (breaking) | 0.6.0 (1.0.0 is chosen by hand) | yes |
+| `refactor`, `test`, `docs`, `chore`, `ci`, `build` | no release by themselves | no |
+
+Write `feat` and `fix` titles for the people who use Velin: they read them in the release notes. Commits inside a pull request can be worded freely.
+
+## Releases
+
+Never edit the version in `pubspec.yaml` by hand. [release-please](https://github.com/googleapis/release-please) does it ([ADR 0005](docs/decisions/0005-releases-with-release-please.md)):
+
+1. After each merge it updates one pull request, `chore(main): release x.y.z`, with the next version and its changelog. Leave it open until you want to release.
+2. Merging it creates the tag and a draft GitHub release. `publish.yml` then runs every check and adds the installers to the draft.
+3. Download an installer from the draft, try it, add highlights to the notes if you like, and publish the draft.
+
+If the installers fail to build for a passing reason (such as no free macOS runner), rerun the failed jobs of the `Publish` run. If the release itself is broken, leave the draft unpublished and merge a `fix`; the next version replaces it.
 
 ## Reporting Bugs
 
