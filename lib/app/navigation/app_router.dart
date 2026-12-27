@@ -8,6 +8,7 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/platform/platform.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
+import 'package:velin/features/settings/settings.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class AppRouter {
@@ -98,6 +99,14 @@ class AppRouter {
                     (file) => AddWatermarkPage(initialFile: file),
                   ),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, state) => const SettingsPage(),
               ),
             ],
           ),

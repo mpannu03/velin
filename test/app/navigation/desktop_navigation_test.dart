@@ -21,6 +21,7 @@ void main() {
       expect(find.text('Reader'), findsNothing);
       expect(find.text('Edit'), findsNothing);
       expect(find.text('Tools'), findsOneWidget);
+      expect(find.text('Settings'), findsOneWidget);
     });
 
     testWidgets('calls onItemSelected when an item is tapped', (tester) async {
@@ -38,6 +39,11 @@ void main() {
       await tester.pump();
 
       expect(selectedItem, AppNavigationItem.tools);
+
+      await tester.tap(find.text('Settings'));
+      await tester.pump();
+
+      expect(selectedItem, AppNavigationItem.settings);
     });
   });
 }

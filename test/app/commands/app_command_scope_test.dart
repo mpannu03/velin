@@ -62,6 +62,14 @@ void main() {
       verify(() => handler.openDocument()).called(1);
     });
 
+    testWidgets('Ctrl+, opens the settings', (tester) async {
+      await pumpScope(tester);
+
+      await pressWithControl(tester, LogicalKeyboardKey.comma);
+
+      verify(() => handler.openSettings()).called(1);
+    });
+
     testWidgets('F11 toggles full screen', (tester) async {
       await pumpScope(tester);
 
@@ -91,6 +99,7 @@ void main() {
 
       expect(find.text('Open…'), findsOneWidget);
       expect(find.text('Full screen'), findsOneWidget);
+      expect(find.text('Settings…'), findsOneWidget);
       expect(find.text('Open logs folder'), findsOneWidget);
       expect(find.text('About Velin'), findsOneWidget);
       expect(find.text('Quit'), findsOneWidget);

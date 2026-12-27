@@ -21,6 +21,126 @@
     "description": "Label for the Tools section in the main application navigation."
   },
 
+  "navigationSettings": "Settings",
+  "@navigationSettings": {
+    "description": "Label for the Settings section in the main application navigation, and the title of that page."
+  },
+
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings section about how the app looks."
+  },
+
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Setting that picks light or dark colours."
+  },
+
+  "settingsThemeDescription": "System follows the light or dark mode of your computer.",
+  "@settingsThemeDescription": {
+    "description": "Explains the Theme setting."
+  },
+
+  "settingsThemeSystem": "System",
+  "@settingsThemeSystem": {
+    "description": "Theme option: follow the operating system."
+  },
+
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Theme option: always light colours."
+  },
+
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Theme option: always dark colours."
+  },
+
+  "settingsReading": "Reading",
+  "@settingsReading": {
+    "description": "Settings section about reading documents."
+  },
+
+  "settingsOpeningZoom": "Open documents at",
+  "@settingsOpeningZoom": {
+    "description": "Setting that picks how large pages are when a document opens; the options complete the phrase."
+  },
+
+  "settingsZoomComfortable": "Comfortable",
+  "@settingsZoomComfortable": {
+    "description": "Zoom option: as wide as the window, up to a limit."
+  },
+
+  "settingsZoomFitWidth": "Fit width",
+  "@settingsZoomFitWidth": {
+    "description": "Zoom option: as wide as the window."
+  },
+
+  "settingsZoomWholePage": "Whole page",
+  "@settingsZoomWholePage": {
+    "description": "Zoom option: the whole page is visible."
+  },
+
+  "settingsZoomComfortableDescription": "Pages fill the window, but never get too wide to read easily.",
+  "@settingsZoomComfortableDescription": {
+    "description": "Explains the Comfortable option."
+  },
+
+  "settingsZoomFitWidthDescription": "Pages always fill the width of the window.",
+  "@settingsZoomFitWidthDescription": {
+    "description": "Explains the Fit width option."
+  },
+
+  "settingsZoomWholePageDescription": "You see one full page without scrolling.",
+  "@settingsZoomWholePageDescription": {
+    "description": "Explains the Whole page option."
+  },
+
+  "settingsPrivacy": "Privacy",
+  "@settingsPrivacy": {
+    "description": "Settings section about what the app remembers."
+  },
+
+  "settingsRememberRecents": "Remember recent documents",
+  "@settingsRememberRecents": {
+    "description": "Setting that turns the list of recent documents on or off."
+  },
+
+  "settingsRememberRecentsDescription": "Lists them on Home and reopens each one where you stopped reading.",
+  "@settingsRememberRecentsDescription": {
+    "description": "Explains the Remember recent documents setting."
+  },
+
+  "settingsClearRecents": "Clear recent documents",
+  "@settingsClearRecents": {
+    "description": "Setting row with a button that empties the list of recent documents."
+  },
+
+  "settingsClearRecentsDescription": "Forgets the list, the covers and your place in each document.",
+  "@settingsClearRecentsDescription": {
+    "description": "Explains what clearing the recent documents removes."
+  },
+
+  "settingsClearRecentsButton": "Clear…",
+  "@settingsClearRecentsButton": {
+    "description": "Button that asks to confirm clearing the recent documents."
+  },
+
+  "settingsClearRecentsTitle": "Clear recent documents?",
+  "@settingsClearRecentsTitle": {
+    "description": "Title of the dialog that confirms clearing the recent documents."
+  },
+
+  "settingsClearRecentsMessage": "Velin forgets which documents you opened and where you stopped reading. The files themselves are not touched.",
+  "@settingsClearRecentsMessage": {
+    "description": "Text of the dialog that confirms clearing the recent documents."
+  },
+
+  "settingsClearRecentsAction": "Clear",
+  "@settingsClearRecentsAction": {
+    "description": "Button that confirms clearing the recent documents."
+  },
+
   "commonOpenDocument": "Open Document",
   "@commonOpenDocument": {
     "description": "Generic action to open a document or file."
@@ -235,6 +355,11 @@
   "commandOpenDocument": "Open…",
   "@commandOpenDocument": {
     "description": "Menu item that lets the user pick a document to open."
+  },
+
+  "commandSettings": "Settings…",
+  "@commandSettings": {
+    "description": "Menu item that opens the settings page."
   },
 
   "commandToggleFullScreen": "Full screen",

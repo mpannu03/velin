@@ -81,6 +81,8 @@ class AppCommandHandler {
     if (openedAny) _navigate('/reader');
   }
 
+  void openSettings() => _navigate('/settings');
+
   Future<void> toggleFullScreen() async {
     final isFullScreen = await _windowManager.isFullScreen();
     await _windowManager.setFullScreen(!isFullScreen);

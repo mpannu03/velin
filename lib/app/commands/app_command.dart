@@ -10,6 +10,7 @@ import 'package:velin/l10n/app_localizations.dart';
 /// command shows the same label and shortcut everywhere.
 enum AppCommand {
   openDocument,
+  settings,
   toggleFullScreen,
   openLogsFolder,
   about,
@@ -17,6 +18,7 @@ enum AppCommand {
 
   String label(AppLocalizations l10n) => switch (this) {
     openDocument => l10n.commandOpenDocument,
+    settings => l10n.commandSettings,
     toggleFullScreen => l10n.commandToggleFullScreen,
     openLogsFolder => l10n.commandOpenLogsFolder,
     about => l10n.commandAbout,
@@ -25,6 +27,7 @@ enum AppCommand {
 
   IconData get icon => switch (this) {
     openDocument => Icons.file_open_outlined,
+    settings => Icons.settings_outlined,
     toggleFullScreen => Icons.fullscreen,
     openLogsFolder => Icons.folder_open_outlined,
     about => Icons.info_outline,
@@ -38,6 +41,11 @@ enum AppCommand {
     return switch (this) {
       openDocument => SingleActivator(
         LogicalKeyboardKey.keyO,
+        control: !isMac,
+        meta: isMac,
+      ),
+      settings => SingleActivator(
+        LogicalKeyboardKey.comma,
         control: !isMac,
         meta: isMac,
       ),
@@ -62,7 +70,7 @@ enum AppCommand {
 /// How the commands are grouped in menus; groups are separated by dividers.
 const appMenuGroups = <List<AppCommand>>[
   [AppCommand.openDocument],
-  [AppCommand.toggleFullScreen],
+  [AppCommand.toggleFullScreen, AppCommand.settings],
   [AppCommand.openLogsFolder, AppCommand.about],
   [AppCommand.quit],
 ];

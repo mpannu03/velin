@@ -71,6 +71,7 @@ void main() {
             branch('/', 'Home content'),
             branch('/reader', 'Reader content'),
             branch('/tools', 'Tools content'),
+            branch('/settings', 'Settings content'),
           ],
         ),
       ],
