@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:velin/core/document/document.dart';
+import 'package:velin/shared/extensions/extensions.dart';
 
 class MobileDocumentSwitcher extends StatelessWidget {
   const MobileDocumentSwitcher({
@@ -19,7 +20,7 @@ class MobileDocumentSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fileName = selectedDocument == null
-        ? 'No document'
+        ? context.l10n.readerNoDocumentOpen
         : selectedDocument!.path.split('/').last;
 
     return DropdownButton<Document>(
@@ -39,7 +40,7 @@ class MobileDocumentSwitcher extends StatelessWidget {
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
-                  tooltip: 'Close document',
+                  tooltip: context.l10n.commonClose,
                   onPressed: () => onDocumentClosed(document),
                 ),
               ],

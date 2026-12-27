@@ -181,7 +181,7 @@ class _PageThumbnailState extends State<_PageThumbnail> {
     final image = _image;
 
     return Semantics(
-      label: context.l10n.toolsPreviewPageLabel(widget.page),
+      label: context.l10n.commonPageNumber(widget.page),
       child: SizedBox(
         width: PdfPagesPreview.pageWidth,
         child: Column(

@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get commonPassword;
 
+  /// Names one page of a document, such as above a search match, a comment or a page preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String commonPageNumber(int page);
+
+  /// Shown on phones in place of a screen that only has a desktop layout so far.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen isn\'t available on mobile yet.'**
+  String get mobileLayoutUnavailable;
+
   /// Label for the password entry field in the password dialog.
   ///
   /// In en, this message translates to:
@@ -547,6 +559,18 @@ abstract class AppLocalizations {
   /// **'{count} results found'**
   String panelSearchResultCount(int count);
 
+  /// Message shown in the Comments panel when the document has none.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments'**
+  String get panelCommentsEmpty;
+
+  /// Name of an annotation in the Comments panel that has neither text nor a type.
+  ///
+  /// In en, this message translates to:
+  /// **'Annotation'**
+  String get panelCommentUntitled;
+
   /// Message displayed when the bookmarks panel is empty.
   ///
   /// In en, this message translates to:
@@ -876,12 +900,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No preview for this file. It may be password protected.'**
   String get toolsPreviewUnavailable;
-
-  /// Accessibility label of one page in the page preview.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {page}'**
-  String toolsPreviewPageLabel(int page);
 
   /// Label for the button to select a source file.
   ///
@@ -1308,6 +1326,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resolution'**
   String get toolsPdfToImageResolutionSectionTitle;
+
+  /// One choice in the resolution menu of PDF to Image.
+  ///
+  /// In en, this message translates to:
+  /// **'{dpi} DPI'**
+  String toolsPdfToImageDpiValue(int dpi);
 
   /// Label for the resolution selector on the PDF to Image page.
   ///

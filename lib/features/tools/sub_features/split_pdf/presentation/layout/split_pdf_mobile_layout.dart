@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class SplitPdfMobileLayout extends StatelessWidget {
   const SplitPdfMobileLayout({
@@ -13,6 +14,6 @@ class SplitPdfMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text('Mobile Layout');
+    return const MobileLayoutPlaceholder();
   }
 }
