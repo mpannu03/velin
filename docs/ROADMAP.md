@@ -17,8 +17,6 @@ Give Velin its own look.
 
 - Golden test for the Tools hub, after its redesign
   ([#104](https://github.com/mpannu03/velin/issues/104))
-- Editor settings, dependency check and line endings
-  ([#47](https://github.com/mpannu03/velin/issues/47))
 
 ## Later
 
@@ -60,3 +58,5 @@ Give Velin its own look.
   ([#45](https://github.com/mpannu03/velin/issues/45))
 - Hard-coded UI text moved to `app_en.arb`
   ([#46](https://github.com/mpannu03/velin/issues/46))
+- Editor settings, dependency check and line endings
+  ([#47](https://github.com/mpannu03/velin/issues/47))

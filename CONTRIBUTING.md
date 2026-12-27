@@ -257,7 +257,9 @@ Avoid placing feature-specific code in `shared`.
 * **Feature shape.** Each feature (and each tools sub-feature) has its barrel and only the folders `bloc`, `layout`, `models`, `registry`, `sub_features`, `view`, `widgets`, plus `domain`, `data` and `presentation`. A feature with `domain/` or `data/` keeps `bloc`, `layout`, `view` and `widgets` under `presentation/` and nowhere else; a feature without them has no `presentation/`.
 * **Feature layers.** Inside a feature, `domain` imports no Flutter (`package:flutter*`, `material_ui`), `data` or `presentation`, and `presentation` never imports `data`.
 
-`test/architecture/hard_coded_text_test.dart` fails on string literals with words in `Text(...)`, `SelectableText(...)` and text arguments such as `hintText`, `labelText`, `tooltip`, `message` and `semanticLabel`. Put the text in `lib/l10n/app_en.arb` instead.
+`test/architecture/hard_coded_text_test.dart` fails on string literals with words in `Text(...)`, `SelectableText(...)` and text arguments such as `hintText`, `labelText`, `tooltip`, `message` and `semanticLabel`, also when they are the fallback of a `??` or a branch of a `? :`. Put the text in `lib/l10n/app_en.arb` instead.
+
+`test/architecture/dependencies_test.dart` fails when a package in `pubspec.yaml` is not imported anywhere, or is listed under `dependencies` but only used by tests or tools. Packages needed without an import, such as command-line tools, are listed there with a reason.
 
 `test/architecture/theme_tokens_test.dart` also fails on hard-coded styling outside `lib/shared/theme`: colour literals (`Color(0x…)`, `Colors.*` except `transparent`), numbers in `EdgeInsets`, `SizedBox` gaps and `BorderRadius.circular`, `fontSize:` numbers and raw `TextStyle(`. Use `AppSpacing`, `AppRadius`, `AppColors` and the theme instead. Deliberate exceptions (such as the Windows close-button red) are listed with a reason.
 
