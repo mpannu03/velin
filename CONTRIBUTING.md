@@ -400,8 +400,9 @@ mocks.
   widths differently, leaving 1px slivers. Anything visible changes far
   more and still fails. Don't raise it to make a test pass.
   A view that measurably needs more passes `ciDiffThreshold` to
-  `viewGoldenTest`, with the measured reason next to it (today only the
-  document workspace: its centred toolbar shifts 1px between systems).
+  `viewGoldenTest`, with the measured reason next to it (today the
+  document workspace, whose centred toolbar shifts 1px between systems, and
+  Merge PDF, whose many centred page numbers each leave a sliver).
 * After an intended visual change, update them deliberately with
   `flutter test --tags golden --update-goldens` and commit the new images;
   reviewers check the image diff in the pull request.

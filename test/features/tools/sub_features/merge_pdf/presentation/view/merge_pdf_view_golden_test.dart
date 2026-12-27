@@ -5,6 +5,12 @@ import 'package:velin/features/tools/tools.dart';
 import '../../../../../../helpers/fake_page_previews.dart';
 import '../../../../../../helpers/golden.dart';
 
+/// Every page number under a preview is centred text with a fractional width:
+/// Linux rounds its edge 1px differently from Windows, one sliver per number,
+/// and so does the label of each pages field (393 pixels, 0.038%, measured on
+/// CI). 0.05% absorbs those slivers; anything larger still fails.
+const _ciDiffThreshold = 0.0005;
+
 const _inputs = [
   MergePdfToolInput(
     filePath: '/home/ada/Documents/Cover letter.pdf',
@@ -55,6 +61,7 @@ void main() {
   viewGoldenTest(
     'merge pdf with files picked',
     fileName: 'merge_pdf_files',
+    ciDiffThreshold: _ciDiffThreshold,
     builder: () => _withPreviews(
       MergePdfView(
         viewModel: const MergePdfViewModel(
@@ -73,6 +80,7 @@ void main() {
   viewGoldenTest(
     'merge pdf with files in a small window',
     fileName: 'merge_pdf_small_window',
+    ciDiffThreshold: _ciDiffThreshold,
     size: const Size(736, 560),
     builder: () => _withPreviews(
       MergePdfView(
@@ -92,6 +100,7 @@ void main() {
   viewGoldenTest(
     'merge pdf while merging',
     fileName: 'merge_pdf_merging',
+    ciDiffThreshold: _ciDiffThreshold,
     builder: () => _withPreviews(
       MergePdfView(
         viewModel: const MergePdfViewModel(
