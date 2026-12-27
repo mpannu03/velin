@@ -3,6 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/settings/settings.dart';
 import 'package:velin/engine/engine.dart';
 
 class MockPdfViewerController extends Mock implements PdfViewerController;
@@ -101,20 +102,39 @@ void main() {
     });
   });
   group('initialZoom', () {
-    test('fits the page to the viewer width when it is narrow', () {
+    double zoom(
+      OpeningZoom openingZoom, {
+      double pageWidth = 500,
+      double coverZoom = 3,
+    }) => PdfDocumentEngine.initialZoom(
+      openingZoom,
+      pageWidth: pageWidth,
+      fitZoom: 0.6,
+      coverZoom: coverZoom,
+    );
+
+    test('comfortable fits the page to a narrow viewer', () {
       // A4 width is 595pt; a 0.8 cover zoom renders it at 476px.
       expect(
-        PdfDocumentEngine.initialZoom(pageWidth: 595, coverZoom: 0.8),
+        zoom(OpeningZoom.comfortable, pageWidth: 595, coverZoom: 0.8),
         0.8,
       );
     });
 
-    test('caps the page at 1000px wide on wide viewers', () {
-      expect(PdfDocumentEngine.initialZoom(pageWidth: 500, coverZoom: 3), 2);
+    test('comfortable caps the page at 1000px wide on wide viewers', () {
+      expect(zoom(OpeningZoom.comfortable), 2);
     });
 
-    test('falls back to the cover zoom for a zero-width page', () {
-      expect(PdfDocumentEngine.initialZoom(pageWidth: 0, coverZoom: 1.5), 1.5);
+    test('comfortable uses the cover zoom for a zero-width page', () {
+      expect(zoom(OpeningZoom.comfortable, pageWidth: 0), 3);
+    });
+
+    test('fit width has no cap', () {
+      expect(zoom(OpeningZoom.fitWidth), 3);
+    });
+
+    test('whole page shows all of the page', () {
+      expect(zoom(OpeningZoom.wholePage), 0.6);
     });
   });
 
