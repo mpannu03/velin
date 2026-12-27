@@ -4,7 +4,7 @@ import 'package:velin/shared/extensions/i10n_ext.dart';
 enum AppNavigationItem {
   home(icon: Icons.home_outlined, route: '/'),
   reader(icon: Icons.menu_book_outlined, route: '/reader'),
-  tools(icon: Icons.build_outlined, route: '/tools');
+  tools(icon: Icons.dashboard_customize_outlined, route: '/tools');
 
   AppNavigationItem({required this.icon, required this.route});
 

@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/app/navigation/app_navigation.dart';
 import 'package:velin/shared/theme/theme.dart';
 
+/// The side rail of the window frame. The reader has no entry: its open
+/// documents are the tabs in the title bar.
 class DesktopNavigation extends StatelessWidget {
   const DesktopNavigation({
     required this.selectedItem,
@@ -12,142 +14,89 @@ class DesktopNavigation extends StatelessWidget {
   final AppNavigationItem selectedItem;
   final ValueChanged<AppNavigationItem> onItemSelected;
 
-  static const _height = 30.0;
-  static const _containerPadding = 3.0;
-  static const _iconSize = 16.0;
-  static const _horizontalItemPadding = 12.0;
-  static const double _radius = AppRadius.lg;
-  static const double _segmentRadius = AppRadius.md;
-
-  /// Measures the widest segment so the pill has a uniform width.
-  double _measureSegmentWidth(TextStyle? textStyle, BuildContext context) {
-    var widest = 0.0;
-    for (final item in AppNavigationItem.values) {
-      final tp = TextPainter(
-        text: TextSpan(text: item.label(context), style: textStyle),
-        textDirection: TextDirection.ltr,
-        maxLines: 1,
-      )..layout();
-      // icon + gap + text + horizontal padding
-      final w =
-          _iconSize + AppSpacing.xs + tp.width + _horizontalItemPadding * 2;
-      if (w > widest) widest = w;
-    }
-    return widest;
-  }
+  static const List<AppNavigationItem> _items = [
+    AppNavigationItem.home,
+    AppNavigationItem.tools,
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    // Measured with the selected (bolder) style so labels never clip.
-    final textStyle = Theme.of(context).textTheme.bodySmall
-        ?.copyWith(fontWeight: FontWeight.w600);
-
-    final segmentWidth = _measureSegmentWidth(textStyle, context);
-    final containerWidth =
-        segmentWidth * AppNavigationItem.values.length + 2 * _containerPadding;
-
     return SizedBox(
-      width: containerWidth,
-      height: _height,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(_radius),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(_containerPadding),
-          child: Stack(
-            children: [
-              AnimatedPositioned(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                left: selectedItem.index * segmentWidth,
-                top: 0,
-                bottom: 0,
-                width: segmentWidth,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    borderRadius: BorderRadius.circular(_segmentRadius),
-                    boxShadow: [
-                      BoxShadow(
-                        color: colorScheme.shadow.withValues(alpha: 0.12),
-                        blurRadius: 2,
-                        offset: const Offset(0, 1),
-                      ),
-                    ],
-                  ),
+      width: AppDimensions.desktopRailWidth,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        child: Column(
+          children: [
+            for (final item in _items)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: _RailItem(
+                  item: item,
+                  selected: item == selectedItem,
+                  onPressed: () => onItemSelected(item),
                 ),
               ),
-              Row(
-                children: [
-                  for (final item in AppNavigationItem.values)
-                    _NavigationItem(
-                      item: item,
-                      width: segmentWidth,
-                      selected: item == selectedItem,
-                      onPressed: () => onItemSelected(item),
-                    ),
-                ],
-              ),
-            ],
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _NavigationItem extends StatelessWidget {
-  const _NavigationItem({
+class _RailItem extends StatelessWidget {
+  const _RailItem({
     required this.item,
-    required this.width,
     required this.selected,
     required this.onPressed,
   });
 
   final AppNavigationItem item;
-  final double width;
   final bool selected;
   final VoidCallback onPressed;
 
+  static const _size = 52.0;
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final palette = AppPalette.of(context);
+    final foreground = selected ? palette.onFrameSelected : palette.onFrame;
 
-    final fg = selected ? colorScheme.onSurface : colorScheme.onSurfaceVariant;
-
-    return SizedBox(
-      width: width,
-      height:
-          DesktopNavigation._height - 2 * DesktopNavigation._containerPadding,
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(DesktopNavigation._segmentRadius),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: DesktopNavigation._horizontalItemPadding,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(item.icon, size: DesktopNavigation._iconSize, color: fg),
-              const SizedBox(width: AppSpacing.xs),
-              Flexible(
-                child: Text(
-                  item.label(context),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: fg,
-                    fontWeight: selected ? FontWeight.w600 : null,
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected ? palette.frameSelected : Colors.transparent,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          hoverColor: palette.onFrame.withValues(alpha: 0.12),
+          focusColor: palette.onFrame.withValues(alpha: 0.2),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: _size),
+            child: SizedBox(
+              width: _size,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    item.icon,
+                    size: AppDimensions.iconButtonSize,
+                    color: foreground,
                   ),
-                ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(
+                    item.label(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: foreground,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

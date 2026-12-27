@@ -5,4 +5,7 @@ abstract final class AppRadius {
   static const md = 6.0;
   static const lg = 8.0;
   static const xl = 10.0;
+
+  /// The content sheet's corner inside the window frame.
+  static const sheet = 14.0;
 }

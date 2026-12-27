@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/app/navigation/navigation.dart';
 import 'package:velin/app/shell/app_shell.dart';
+import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/platform/platform.dart';
 import 'package:velin/features/home/home.dart';
 import 'package:velin/features/reader/reader.dart';
@@ -26,7 +28,10 @@ class AppRouter {
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(
-            child: AppNavigationShell(navigationShell: navigationShell),
+            child: BlocProvider(
+              create: (_) => getIt<ReaderBloc>()..add(const ReaderStarted()),
+              child: AppNavigationShell(navigationShell: navigationShell),
+            ),
           );
         },
         branches: [
