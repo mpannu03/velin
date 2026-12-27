@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 /// Opacity, rotation, position, offsets and layer. Everything here applies to
 /// both text and image watermarks.
@@ -115,11 +116,11 @@ class StyleEditor extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: WatermarkLayer.foreground,
-              label: Text(l10n.toolsWatermarkLayerForeground),
+              label: SegmentLabel(l10n.toolsWatermarkLayerForeground),
             ),
             ButtonSegment(
               value: WatermarkLayer.background,
-              label: Text(l10n.toolsWatermarkLayerBackground),
+              label: SegmentLabel(l10n.toolsWatermarkLayerBackground),
             ),
           ],
           selected: {layer},

@@ -3,6 +3,7 @@ import 'package:velin/features/tools/sub_features/split_pdf/domain/domain.dart';
 import 'package:velin/features/tools/sub_features/split_pdf/presentation/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class SplitModeEditor extends StatelessWidget {
   const SplitModeEditor({
@@ -42,15 +43,15 @@ class SplitModeEditor extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: SplitPdfMode.byPageCount,
-              label: Text(l10n.toolsSplitModeByPageCount),
+              label: SegmentLabel(l10n.toolsSplitModeByPageCount),
             ),
             ButtonSegment(
               value: SplitPdfMode.bySelection,
-              label: Text(l10n.toolsSplitModeBySelection),
+              label: SegmentLabel(l10n.toolsSplitModeBySelection),
             ),
             ButtonSegment(
               value: SplitPdfMode.extractAllPages,
-              label: Text(l10n.toolsSplitModeExtractAll),
+              label: SegmentLabel(l10n.toolsSplitModeExtractAll),
             ),
           ],
           selected: {mode},

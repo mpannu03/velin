@@ -441,27 +441,27 @@
     "description": "Message displayed when the bookmarks panel is empty."
   },
 
-  "toolsMergePdf": "Merge PDF",
+  "toolsMergePdf": "Merge",
   "@toolsMergePdf": {
     "description": "Label for the Merge PDF tool."
   },
 
-  "toolsSplitPdf": "Split PDF",
+  "toolsSplitPdf": "Split",
   "@toolsSplitPdf": {
     "description": "Label for the Split PDF tool."
   },
 
-  "toolsExtractPdf": "Extract Pages",
+  "toolsExtractPdf": "Extract pages",
   "@toolsExtractPdf": {
     "description": "Label for the Extract Pages tool."
   },
 
-  "toolsCompressPdf": "Compress PDF",
+  "toolsCompressPdf": "Compress",
   "@toolsCompressPdf": {
     "description": "Label for the Compress PDF tool."
   },
 
-  "toolsPdfToImage": "PDF to Image",
+  "toolsPdfToImage": "PDF to image",
   "@toolsPdfToImage": {
     "description": "Label for the PDF to Image tool."
   },
@@ -471,17 +471,17 @@
     "description": "Label for the Image to PDF tool."
   },
 
-  "toolsRotatePdf": "Rotate PDF",
+  "toolsRotatePdf": "Rotate",
   "@toolsRotatePdf": {
     "description": "Label for the Rotate PDF tool."
   },
 
-  "toolsProtectPdf": "Protect PDF",
+  "toolsProtectPdf": "Protect",
   "@toolsProtectPdf": {
     "description": "Label for the Protect PDF tool."
   },
 
-  "toolsUnlockPdf": "Unlock PDF",
+  "toolsUnlockPdf": "Unlock",
   "@toolsUnlockPdf": {
     "description": "Label for the Unlock PDF tool."
   },
@@ -491,24 +491,20 @@
     "description": "Label for the Watermark tool."
   },
 
-  "toolsCategoryEdit": "Edit",
-  "@toolsCategoryEdit": {
-    "description": "Label for the Edit category."
+  "toolsCategoryArrange": "Arrange pages",
+  "@toolsCategoryArrange": {
+    "description": "Tools page heading over the tools that merge, split, extract and rotate."
   },
 
-  "toolsCategoryConvert": "Convert",
-  "@toolsCategoryConvert": {
-    "description": "Label for the Convert category."
+  "toolsCategoryChange": "Change the file",
+  "@toolsCategoryChange": {
+    "description": "Tools page heading over the tools that compress, watermark and convert."
   },
 
-  "toolsCategoryOptimize": "Optimize",
-  "@toolsCategoryOptimize": {
-    "description": "Label for the Optimize category."
-  },
 
-  "toolsCategorySecurity": "Security",
+  "toolsCategorySecurity": "Lock and unlock",
   "@toolsCategorySecurity": {
-    "description": "Label for the Security category."
+    "description": "Tools page heading over the tools that protect and unlock."
   },
 
   "toolsSettingsEmptyTitle": "No options yet",
@@ -532,62 +528,152 @@
     "placeholders": {"query": {"type": "String"}}
   },
 
-  "toolsIntro": "Combine, split, convert, optimize and secure your PDFs \u2014 all processed locally on your device.",
+  "toolsIntro": "You pick the file after you pick the tool. Everything stays on this device.",
   "@toolsIntro": {
     "description": "Introductory description shown on the Tools screen."
   },
 
-  "toolsMergePdfDescription": "Combine multiple PDF files into one document.",
+  "toolsIntroWithDocument": "Tools start with the document you have open. Everything stays on this device.",
+  "@toolsIntroWithDocument": {
+    "description": "Tools page introduction while a document is open."
+  },
+  "toolsSourceOther": "Choose another file",
+  "@toolsSourceOther": {
+    "description": "Switch on the Tools page: tools start empty instead of with the open document."
+  },
+  "toolsChangeFolder": "Change",
+  "@toolsChangeFolder": {
+    "description": "Button that picks another output folder."
+  },
+  "toolsSaveInLabel": "Save in",
+  "@toolsSaveInLabel": {
+    "description": "Label above the output folder."
+  },
+  "toolsMergeButtonPages": "{count, plural, =1{Merge 1 page} other{Merge {count} pages}}",
+  "@toolsMergeButtonPages": {
+    "description": "Merge button with the number of pages the result will have.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsMergeFromFiles": "{pages, plural, =1{page} other{pages}} from {files, plural, =1{1 file} other{{files} files}}",
+  "@toolsMergeFromFiles": {
+    "description": "Under the large number of pages the merged file will have.",
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsMergeFiles": "{files, plural, =1{file} other{files}}",
+  "@toolsMergeFiles": {
+    "description": "Under the large number of files, when their pages are not known.",
+    "placeholders": {
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsMergePagesOf": "{selected} of {total} pages",
+  "@toolsMergePagesOf": {
+    "description": "How many pages of a file are kept.",
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsMergeCheckPages": "Check the page numbers",
+  "@toolsMergeCheckPages": {
+    "description": "Shown when the typed page numbers do not fit the file."
+  },
+  "toolsMergePagesField": "Pages",
+  "@toolsMergePagesField": {
+    "description": "Short label of the page numbers field of a file."
+  },
+  "toolsMergePagesNone": "None",
+  "@toolsMergePagesNone": {
+    "description": "Shown in the empty page numbers field: no page of the file is kept."
+  },
+  "toolsMergePagesAll": "All",
+  "@toolsMergePagesAll": {
+    "description": "Shown in the empty page numbers field: every page of the file is kept."
+  },
+  "toolsMergeWarningNoPages": "Choose at least one page to merge.",
+  "@toolsMergeWarningNoPages": {
+    "description": "Warning when every page of every file is left out."
+  },
+  "toolsMoveFileUp": "Move file up",
+  "@toolsMoveFileUp": {
+    "description": "Button that moves a file one place up the list."
+  },
+  "toolsMoveFileDown": "Move file down",
+  "@toolsMoveFileDown": {
+    "description": "Button that moves a file one place down the list."
+  },
+  "toolsReorderFile": "Drag to reorder",
+  "@toolsReorderFile": {
+    "description": "Tooltip of the handle that drags a file to another place."
+  },
+  "toolsMergePdfDescription": "Join several PDFs into one",
   "@toolsMergePdfDescription": {
     "description": "Short description for the Merge PDF tool."
   },
 
-  "toolsSplitPdfDescription": "Divide a PDF into multiple separate documents.",
+  "toolsSplitPdfDescription": "Cut one PDF into several",
   "@toolsSplitPdfDescription": {
     "description": "Short description for the Split PDF tool."
   },
 
-  "toolsExtractPdfDescription": "Pull selected pages out into a new PDF.",
+  "toolsExtractPdfDescription": "Save some pages as a new PDF",
   "@toolsExtractPdfDescription": {
     "description": "Short description for the Extract Pages tool."
   },
 
-  "toolsCompressPdfDescription": "Reduce file size while keeping quality.",
+  "toolsCompressPdfDescription": "Make the file smaller",
   "@toolsCompressPdfDescription": {
     "description": "Short description for the Compress PDF tool."
   },
 
-  "toolsPdfToImageDescription": "Convert each PDF page into an image file.",
+  "toolsPdfToImageDescription": "Save each page as a picture",
   "@toolsPdfToImageDescription": {
     "description": "Short description for the PDF to Image tool."
   },
 
-  "toolsImageToPdfDescription": "Turn one or more images into a PDF.",
+  "toolsImageToPdfDescription": "Turn pictures into a PDF",
   "@toolsImageToPdfDescription": {
     "description": "Short description for the Image to PDF tool."
   },
 
-  "toolsRotatePdfDescription": "Rotate individual pages or a whole document.",
+  "toolsRotatePdfDescription": "Turn one page or all of them",
   "@toolsRotatePdfDescription": {
     "description": "Short description for the Rotate PDF tool."
   },
 
-  "toolsProtectPdfDescription": "Add a password so only intended viewers can open it.",
+  "toolsProtectPdfDescription": "Ask for a password to open it",
   "@toolsProtectPdfDescription": {
     "description": "Short description for the Protect PDF tool."
   },
 
-  "toolsUnlockPdfDescription": "Remove a password from a protected PDF.",
+  "toolsUnlockPdfDescription": "Remove a password you know",
   "@toolsUnlockPdfDescription": {
     "description": "Short description for the Unlock PDF tool."
   },
 
-  "toolsWatermarkDescription": "Stamp your pages with text or an image mark.",
+  "toolsWatermarkDescription": "Stamp text or an image on pages",
   "@toolsWatermarkDescription": {
     "description": "Short description for the Watermark tool."
   },
 
-  "toolsMergeIntro": "Combine multiple PDF files into one document.",
+  "toolsMergeIntro": "Click a page to leave it out. Files join from top to bottom.",
   "@toolsMergeIntro": {
     "description": "Introductory description for the Merge PDF tool page."
   },
@@ -632,7 +718,7 @@
     "description": "Hint shown when no output folder has been selected yet."
   },
 
-  "toolsMergeButton": "Merge PDF",
+  "toolsMergeButton": "Merge",
   "@toolsMergeButton": {
     "description": "Label for the primary merge action button."
   },
@@ -752,7 +838,7 @@
     "description": "Helper text shown under an empty source file picker."
   },
 
-  "toolsSplitIntro": "Divide a PDF into multiple separate documents.",
+  "toolsSplitIntro": "Cut one PDF into several.",
   "@toolsSplitIntro": {
     "description": "Introductory description for the Split PDF tool page."
   },
@@ -762,22 +848,22 @@
     "description": "Heading for the source file section on the Split PDF page."
   },
 
-  "toolsSplitModeSectionTitle": "Split mode",
+  "toolsSplitModeSectionTitle": "Split by",
   "@toolsSplitModeSectionTitle": {
     "description": "Heading for the split mode selector section."
   },
 
-  "toolsSplitModeByPageCount": "By page count",
+  "toolsSplitModeByPageCount": "Page count",
   "@toolsSplitModeByPageCount": {
     "description": "Label for the mode that splits a PDF every N pages."
   },
 
-  "toolsSplitModeBySelection": "By selection",
+  "toolsSplitModeBySelection": "Ranges",
   "@toolsSplitModeBySelection": {
     "description": "Label for the mode that splits a PDF into the given page groups."
   },
 
-  "toolsSplitModeExtractAll": "Extract all pages",
+  "toolsSplitModeExtractAll": "Every page",
   "@toolsSplitModeExtractAll": {
     "description": "Label for the mode that saves every page as its own PDF."
   },
@@ -947,7 +1033,7 @@
     "description": "Heading for the rotation direction selector on the Rotate PDF page."
   },
 
-  "toolsRotateDirection90": "90\u00b0 clockwise",
+  "toolsRotateDirection90": "Right 90°",
   "@toolsRotateDirection90": {
     "description": "Label for the 90 degree clockwise rotation option."
   },
@@ -957,7 +1043,7 @@
     "description": "Label for the 180 degree (upside down) rotation option."
   },
 
-  "toolsRotateDirection270": "90\u00b0 counter-clockwise",
+  "toolsRotateDirection270": "Left 90°",
   "@toolsRotateDirection270": {
     "description": "Label for the 90 degree counter-clockwise rotation option."
   },
@@ -1391,22 +1477,22 @@
     "description": "Helper text explaining the differences between the encryption levels."
   },
 
-  "toolsProtectPermissionsLabel": "Permissions",
+  "toolsProtectPermissionsLabel": "Allow",
   "@toolsProtectPermissionsLabel": {
     "description": "Label for the permissions preset selector."
   },
 
-  "toolsProtectPermissionsAll": "Allow everything",
+  "toolsProtectPermissionsAll": "Everything",
   "@toolsProtectPermissionsAll": {
     "description": "Permission preset that grants every capability."
   },
 
-  "toolsProtectPermissionsReadOnly": "Allow printing",
+  "toolsProtectPermissionsReadOnly": "Printing",
   "@toolsProtectPermissionsReadOnly": {
     "description": "Permission preset that allows printing but no editing."
   },
 
-  "toolsProtectPermissionsNone": "Allow nothing",
+  "toolsProtectPermissionsNone": "Nothing",
   "@toolsProtectPermissionsNone": {
     "description": "Permission preset that allows viewing only."
   },

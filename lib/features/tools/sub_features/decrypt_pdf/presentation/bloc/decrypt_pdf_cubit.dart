@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/file/file_picker.dart';
+import 'package:velin/features/tools/bloc/tool_file_input.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/decrypt_pdf/domain/domain.dart';
 import 'package:velin/features/tools/sub_features/decrypt_pdf/presentation/bloc/decrypt_pdf_state.dart';
@@ -10,7 +11,8 @@ import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
 class DecryptPdfCubit extends Cubit<DecryptPdfState>
-    with ToolTaskRunner<DecryptPdfState> {
+    with ToolTaskRunner<DecryptPdfState>
+    implements ToolFileInput {
   DecryptPdfCubit({
     required this._filePicker,
     required this._decryptPdfEngine,
@@ -36,10 +38,11 @@ class DecryptPdfCubit extends Cubit<DecryptPdfState>
   Future<void> pickFile() async {
     final filePath = await pickSingleFile(const ['pdf']);
 
-    if (filePath == null || isClosed) {
-      return;
-    }
+    if (filePath != null && !isClosed) openFile(filePath);
+  }
 
+  @override
+  void openFile(String filePath) {
     emit(
       state.copyWith(
         inputFilePath: filePath,

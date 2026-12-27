@@ -5,7 +5,7 @@ import 'package:velin/shared/widgets/widgets.dart';
 class ToolsMobileLayout extends StatelessWidget {
   const ToolsMobileLayout({required this.onToolTap, super.key});
 
-  final ValueChanged<ToolDefinition> onToolTap;
+  final void Function(ToolDefinition tool, String? filePath) onToolTap;
 
   @override
   Widget build(BuildContext context) {

@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class RotatePdfPage extends StatelessWidget {
-  const RotatePdfPage({super.key});
+  const RotatePdfPage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class RotatePdfPage extends StatelessWidget {
       RotatePdfViewModel,
       RotatePdfActions
     >(
+      initialFile: initialFile,
       create: getIt.call<RotatePdfCubit>,
       viewModel: RotatePdfViewModel.fromState,
       actions: (context, cubit) =>

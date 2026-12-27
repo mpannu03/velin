@@ -52,77 +52,50 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: '/tools',
-                builder: (context, state) => const ToolsPage(),
+                builder: (context, state) =>
+                    BlocSelector<ReaderBloc, ReaderState, String?>(
+                      selector: (state) => state is ReaderLoaded
+                          ? state.selectedDocument?.path
+                          : null,
+                      builder: (context, path) => ToolsPage(openFile: path),
+                    ),
                 routes: [
-                  GoRoute(
-                    path: 'merge-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const MergePdfPage(),
-                    ),
+                  _toolRoute(
+                    'merge-pdf',
+                    (file) => MergePdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'split-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const SplitPdfPage(),
-                    ),
+                  _toolRoute(
+                    'split-pdf',
+                    (file) => SplitPdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'extract-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const ExtractPdfPage(),
-                    ),
+                  _toolRoute(
+                    'extract-pdf',
+                    (file) => ExtractPdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'rotate-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const RotatePdfPage(),
-                    ),
+                  _toolRoute(
+                    'rotate-pdf',
+                    (file) => RotatePdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'pdf-to-image',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const PdfToImagePage(),
-                    ),
+                  _toolRoute(
+                    'pdf-to-image',
+                    (file) => PdfToImagePage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'image-to-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const ImageToPdfPage(),
-                    ),
+                  _toolRoute('image-to-pdf', (file) => const ImageToPdfPage()),
+                  _toolRoute(
+                    'protect-pdf',
+                    (file) => EncryptPdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'protect-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const EncryptPdfPage(),
-                    ),
+                  _toolRoute(
+                    'unlock-pdf',
+                    (file) => DecryptPdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'unlock-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const DecryptPdfPage(),
-                    ),
+                  _toolRoute(
+                    'compress-pdf',
+                    (file) => CompressPdfPage(initialFile: file),
                   ),
-                  GoRoute(
-                    path: 'compress-pdf',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const CompressPdfPage(),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'watermark',
-                    pageBuilder: (context, state) => _toolPage(
-                      key: state.pageKey,
-                      child: const AddWatermarkPage(),
-                    ),
+                  _toolRoute(
+                    'watermark',
+                    (file) => AddWatermarkPage(initialFile: file),
                   ),
                 ],
               ),
@@ -131,6 +104,22 @@ class AppRouter {
         ],
       ),
     ],
+  );
+}
+
+/// A tool's route. The file to start with comes from the query (see
+/// [ToolDefinition.routeFor]); another file starts the tool afresh, the same
+/// one keeps what the user already did there.
+GoRoute _toolRoute(String path, Widget Function(String? file) buildPage) {
+  return GoRoute(
+    path: path,
+    pageBuilder: (context, state) {
+      final file = state.uri.queryParameters[ToolDefinition.fileParameter];
+      return _toolPage(
+        key: state.pageKey,
+        child: KeyedSubtree(key: ValueKey(file), child: buildPage(file)),
+      );
+    },
   );
 }
 

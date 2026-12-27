@@ -27,13 +27,14 @@ class DocumentWorkspaceActions {
   });
 
   /// The actions that move the view with [engine], look words up with
-  /// [dictionary], open tools with [navigate] and send everything else to
-  /// [bloc] as events.
+  /// [dictionary], open tools on [filePath] with [navigate] and send
+  /// everything else to [bloc] as events.
   factory DocumentWorkspaceActions.of(
     DocumentWorkspaceBloc bloc,
     DictionaryCubit dictionary,
     DocumentEngineActions engine, {
     required ValueChanged<String> navigate,
+    required String filePath,
   }) {
     return DocumentWorkspaceActions(
       zoomIn: engine.zoomIn,
@@ -43,7 +44,7 @@ class DocumentWorkspaceActions {
       previousPage: engine.previousPage,
       nextPage: engine.nextPage,
       onGotoPage: engine.goToPage,
-      onToolSelected: (tool) => navigate(tool.route),
+      onToolSelected: (tool) => navigate(tool.routeFor(filePath)),
       onPanelSelected: (panel) {
         bloc.add(DocumentWorkspacePanelSelected(panel));
       },

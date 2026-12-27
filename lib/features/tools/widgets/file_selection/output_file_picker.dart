@@ -60,27 +60,29 @@ class _OutputFilePickerState extends State<OutputFilePicker> {
     final colors = theme.colorScheme;
     final l10n = context.l10n;
 
-    return ToolSectionCard(
-      title: l10n.toolsOutputSectionTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.showFileName) ...[
-            TextField(
-              key: const ValueKey('output-file-name'),
-              controller: _fileNameController,
-              onSubmitted: (value) => widget.onFileNameChanged?.call(value),
-              onTapOutside: (_) =>
-                  widget.onFileNameChanged?.call(_fileNameController.text),
-              decoration: InputDecoration(
-                labelText: l10n.toolsOutputFileNameLabel,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.xl,
+      children: [
+        if (widget.showFileName)
+          // One node for assistive tech: the label names the field.
+          MergeSemantics(
+            child: ToolSectionCard(
+              title: l10n.toolsOutputFileNameLabel,
+              child: TextField(
+                key: const ValueKey('output-file-name'),
+                controller: _fileNameController,
+                onSubmitted: (value) => widget.onFileNameChanged?.call(value),
+                onTapOutside: (_) =>
+                    widget.onFileNameChanged?.call(_fileNameController.text),
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
+          ),
+        ToolSectionCard(
+          title: l10n.toolsSaveInLabel,
           // The folder, with a button to change it; the whole row opens
           // the folder picker.
-          Material(
+          child: Material(
             color: colors.surfaceContainer,
             borderRadius: BorderRadius.circular(AppRadius.md),
             clipBehavior: Clip.antiAlias,
@@ -128,7 +130,9 @@ class _OutputFilePickerState extends State<OutputFilePicker> {
                         child: TextButton(
                           onPressed: widget.onChooseFolder,
                           child: Text(
-                            l10n.toolsChooseFolder,
+                            _hasDirectory
+                                ? l10n.toolsChangeFolder
+                                : l10n.toolsChooseFolder,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -140,8 +144,8 @@ class _OutputFilePickerState extends State<OutputFilePicker> {
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/rendering/page_preview_renderer.dart';
+import 'package:velin/features/tools/bloc/tool_file_input.dart';
 import 'package:velin/features/tools/widgets/file_selection/page_preview_scope.dart';
 
 /// Connects a tool screen to its cubit.
@@ -16,8 +17,12 @@ class ToolBlocPage<C extends BlocBase<S>, S, VM, A> extends StatelessWidget {
     required this.viewModel,
     required this.actions,
     required this.view,
+    this.initialFile,
     super.key,
   });
+
+  /// The PDF the tool starts with, if its cubit is a [ToolFileInput].
+  final String? initialFile;
 
   final C Function() create;
   final VM Function(S state) viewModel;
@@ -29,10 +34,18 @@ class ToolBlocPage<C extends BlocBase<S>, S, VM, A> extends StatelessWidget {
     return PagePreviewScope(
       renderer: getIt<PagePreviewRenderer>(),
       child: BlocProvider<C>(
-        create: (_) => create(),
+        create: (_) => _createCubit(),
         child: _ToolBlocBody<C, S, VM, A>(page: this),
       ),
     );
+  }
+
+  C _createCubit() {
+    final cubit = create();
+    if ((cubit, initialFile) case (final ToolFileInput input, final file?)) {
+      input.openFile(file);
+    }
+    return cubit;
   }
 }
 

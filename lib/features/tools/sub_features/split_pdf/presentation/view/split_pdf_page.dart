@@ -4,7 +4,10 @@ import 'package:velin/core/di/injection.dart';
 import 'package:velin/features/tools/tools.dart';
 
 class SplitPdfPage extends StatelessWidget {
-  const SplitPdfPage({super.key});
+  const SplitPdfPage({this.initialFile, super.key});
+
+  /// The PDF to start with, if any.
+  final String? initialFile;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class SplitPdfPage extends StatelessWidget {
       SplitPdfViewModel,
       SplitPdfActions
     >(
+      initialFile: initialFile,
       create: getIt.call<SplitPdfCubit>,
       viewModel: SplitPdfViewModel.fromState,
       actions: (context, cubit) =>

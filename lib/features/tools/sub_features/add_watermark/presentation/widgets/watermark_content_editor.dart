@@ -3,6 +3,7 @@ import 'package:velin/features/tools/sub_features/add_watermark/domain/domain.da
 import 'package:velin/features/tools/sub_features/add_watermark/presentation/widgets/widgets.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class WatermarkContentEditor extends StatelessWidget {
   const WatermarkContentEditor({
@@ -64,11 +65,11 @@ class WatermarkContentEditor extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: WatermarkType.text,
-              label: Text(l10n.toolsWatermarkTypeText),
+              label: SegmentLabel(l10n.toolsWatermarkTypeText),
             ),
             ButtonSegment(
               value: WatermarkType.image,
-              label: Text(l10n.toolsWatermarkTypeImage),
+              label: SegmentLabel(l10n.toolsWatermarkTypeImage),
             ),
           ],
           selected: {type},

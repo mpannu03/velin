@@ -4,14 +4,18 @@ import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
 class ToolsPage extends StatelessWidget {
-  const ToolsPage({super.key});
+  const ToolsPage({this.openFile, super.key});
+
+  /// Path of the document open in the reader; tools can start with it.
+  final String? openFile;
 
   @override
   Widget build(BuildContext context) {
-    void onToolTap(ToolDefinition tool) => context.push(tool.route);
+    void onToolTap(ToolDefinition tool, String? filePath) =>
+        context.push(tool.routeFor(filePath));
 
     return ResponsiveLayout(
-      desktop: ToolsDesktopLayout(onToolTap: onToolTap),
+      desktop: ToolsDesktopLayout(openFile: openFile, onToolTap: onToolTap),
       mobilePortrait: ToolsMobileLayout(onToolTap: onToolTap),
     );
   }

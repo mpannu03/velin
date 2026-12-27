@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class DirectionSelector extends StatelessWidget {
   const DirectionSelector({
@@ -21,7 +22,7 @@ class DirectionSelector extends StatelessWidget {
         for (final direction in RotatePdfDirection.values)
           ButtonSegment(
             value: direction,
-            label: Text(_labelFor(context, direction)),
+            label: SegmentLabel(_labelFor(context, direction)),
           ),
       ],
       selected: {direction},

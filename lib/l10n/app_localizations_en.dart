@@ -294,46 +294,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get panelBookmarkEmpty => 'No bookmarks';
 
   @override
-  String get toolsMergePdf => 'Merge PDF';
+  String get toolsMergePdf => 'Merge';
 
   @override
-  String get toolsSplitPdf => 'Split PDF';
+  String get toolsSplitPdf => 'Split';
 
   @override
-  String get toolsExtractPdf => 'Extract Pages';
+  String get toolsExtractPdf => 'Extract pages';
 
   @override
-  String get toolsCompressPdf => 'Compress PDF';
+  String get toolsCompressPdf => 'Compress';
 
   @override
-  String get toolsPdfToImage => 'PDF to Image';
+  String get toolsPdfToImage => 'PDF to image';
 
   @override
   String get toolsImageToPdf => 'Image to PDF';
 
   @override
-  String get toolsRotatePdf => 'Rotate PDF';
+  String get toolsRotatePdf => 'Rotate';
 
   @override
-  String get toolsProtectPdf => 'Protect PDF';
+  String get toolsProtectPdf => 'Protect';
 
   @override
-  String get toolsUnlockPdf => 'Unlock PDF';
+  String get toolsUnlockPdf => 'Unlock';
 
   @override
   String get toolsWatermark => 'Watermark';
 
   @override
-  String get toolsCategoryEdit => 'Edit';
+  String get toolsCategoryArrange => 'Arrange pages';
 
   @override
-  String get toolsCategoryConvert => 'Convert';
+  String get toolsCategoryChange => 'Change the file';
 
   @override
-  String get toolsCategoryOptimize => 'Optimize';
-
-  @override
-  String get toolsCategorySecurity => 'Security';
+  String get toolsCategorySecurity => 'Lock and unlock';
 
   @override
   String get toolsSettingsEmptyTitle => 'No options yet';
@@ -352,50 +349,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolsIntro =>
-      'Combine, split, convert, optimize and secure your PDFs — all processed locally on your device.';
+      'You pick the file after you pick the tool. Everything stays on this device.';
 
   @override
-  String get toolsMergePdfDescription =>
-      'Combine multiple PDF files into one document.';
+  String get toolsIntroWithDocument =>
+      'Tools start with the document you have open. Everything stays on this device.';
 
   @override
-  String get toolsSplitPdfDescription =>
-      'Divide a PDF into multiple separate documents.';
+  String get toolsSourceOther => 'Choose another file';
 
   @override
-  String get toolsExtractPdfDescription =>
-      'Pull selected pages out into a new PDF.';
+  String get toolsChangeFolder => 'Change';
 
   @override
-  String get toolsCompressPdfDescription =>
-      'Reduce file size while keeping quality.';
+  String get toolsSaveInLabel => 'Save in';
 
   @override
-  String get toolsPdfToImageDescription =>
-      'Convert each PDF page into an image file.';
+  String toolsMergeButtonPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Merge $count pages',
+      one: 'Merge 1 page',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get toolsImageToPdfDescription =>
-      'Turn one or more images into a PDF.';
+  String toolsMergeFromFiles(int pages, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: 'pages',
+      one: 'page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 from $_temp1';
+  }
 
   @override
-  String get toolsRotatePdfDescription =>
-      'Rotate individual pages or a whole document.';
+  String toolsMergeFiles(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'files',
+      one: 'file',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get toolsProtectPdfDescription =>
-      'Add a password so only intended viewers can open it.';
+  String toolsMergePagesOf(int selected, int total) {
+    return '$selected of $total pages';
+  }
 
   @override
-  String get toolsUnlockPdfDescription =>
-      'Remove a password from a protected PDF.';
+  String get toolsMergeCheckPages => 'Check the page numbers';
 
   @override
-  String get toolsWatermarkDescription =>
-      'Stamp your pages with text or an image mark.';
+  String get toolsMergePagesField => 'Pages';
 
   @override
-  String get toolsMergeIntro => 'Combine multiple PDF files into one document.';
+  String get toolsMergePagesNone => 'None';
+
+  @override
+  String get toolsMergePagesAll => 'All';
+
+  @override
+  String get toolsMergeWarningNoPages => 'Choose at least one page to merge.';
+
+  @override
+  String get toolsMoveFileUp => 'Move file up';
+
+  @override
+  String get toolsMoveFileDown => 'Move file down';
+
+  @override
+  String get toolsReorderFile => 'Drag to reorder';
+
+  @override
+  String get toolsMergePdfDescription => 'Join several PDFs into one';
+
+  @override
+  String get toolsSplitPdfDescription => 'Cut one PDF into several';
+
+  @override
+  String get toolsExtractPdfDescription => 'Save some pages as a new PDF';
+
+  @override
+  String get toolsCompressPdfDescription => 'Make the file smaller';
+
+  @override
+  String get toolsPdfToImageDescription => 'Save each page as a picture';
+
+  @override
+  String get toolsImageToPdfDescription => 'Turn pictures into a PDF';
+
+  @override
+  String get toolsRotatePdfDescription => 'Turn one page or all of them';
+
+  @override
+  String get toolsProtectPdfDescription => 'Ask for a password to open it';
+
+  @override
+  String get toolsUnlockPdfDescription => 'Remove a password you know';
+
+  @override
+  String get toolsWatermarkDescription => 'Stamp text or an image on pages';
+
+  @override
+  String get toolsMergeIntro =>
+      'Click a page to leave it out. Files join from top to bottom.';
 
   @override
   String get toolsInputSectionTitle => 'Input PDFs';
@@ -423,7 +492,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolsChooseOutputFolder => 'Choose an output folder';
 
   @override
-  String get toolsMergeButton => 'Merge PDF';
+  String get toolsMergeButton => 'Merge';
 
   @override
   String get toolsMergeSubmitting => 'Merging…';
@@ -505,23 +574,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolsChooseFileHint => 'Choose a file to get started';
 
   @override
-  String get toolsSplitIntro =>
-      'Divide a PDF into multiple separate documents.';
+  String get toolsSplitIntro => 'Cut one PDF into several.';
 
   @override
   String get toolsSplitSourceSectionTitle => 'Source PDF';
 
   @override
-  String get toolsSplitModeSectionTitle => 'Split mode';
+  String get toolsSplitModeSectionTitle => 'Split by';
 
   @override
-  String get toolsSplitModeByPageCount => 'By page count';
+  String get toolsSplitModeByPageCount => 'Page count';
 
   @override
-  String get toolsSplitModeBySelection => 'By selection';
+  String get toolsSplitModeBySelection => 'Ranges';
 
   @override
-  String get toolsSplitModeExtractAll => 'Extract all pages';
+  String get toolsSplitModeExtractAll => 'Every page';
 
   @override
   String get toolsSplitPagesPerFileLabel => 'Pages per file';
@@ -629,13 +697,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolsRotateDirectionSectionTitle => 'Rotation';
 
   @override
-  String get toolsRotateDirection90 => '90° clockwise';
+  String get toolsRotateDirection90 => 'Right 90°';
 
   @override
   String get toolsRotateDirection180 => '180°';
 
   @override
-  String get toolsRotateDirection270 => '90° counter-clockwise';
+  String get toolsRotateDirection270 => 'Left 90°';
 
   @override
   String get toolsRotatePagesSectionTitle => 'Pages to rotate';
@@ -935,16 +1003,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'AES-256 is what every current reader supports. Choose an older level only for software that cannot manage it.';
 
   @override
-  String get toolsProtectPermissionsLabel => 'Permissions';
+  String get toolsProtectPermissionsLabel => 'Allow';
 
   @override
-  String get toolsProtectPermissionsAll => 'Allow everything';
+  String get toolsProtectPermissionsAll => 'Everything';
 
   @override
-  String get toolsProtectPermissionsReadOnly => 'Allow printing';
+  String get toolsProtectPermissionsReadOnly => 'Printing';
 
   @override
-  String get toolsProtectPermissionsNone => 'Allow nothing';
+  String get toolsProtectPermissionsNone => 'Nothing';
 
   @override
   String get toolsProtectPermissionsHelper =>

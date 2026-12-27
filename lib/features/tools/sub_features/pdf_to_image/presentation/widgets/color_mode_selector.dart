@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/sub_features/pdf_to_image/domain/domain.dart';
 import 'package:velin/shared/extensions/extensions.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class ColorModeSelector extends StatelessWidget {
   const ColorModeSelector({
@@ -22,11 +23,11 @@ class ColorModeSelector extends StatelessWidget {
       segments: [
         ButtonSegment(
           value: PdfImageColorMode.color,
-          label: Text(l10n.toolsPdfToImageColorModeColor),
+          label: SegmentLabel(l10n.toolsPdfToImageColorModeColor),
         ),
         ButtonSegment(
           value: PdfImageColorMode.grayscale,
-          label: Text(l10n.toolsPdfToImageColorModeGreyscale),
+          label: SegmentLabel(l10n.toolsPdfToImageColorModeGreyscale),
         ),
       ],
       selected: {colorMode},

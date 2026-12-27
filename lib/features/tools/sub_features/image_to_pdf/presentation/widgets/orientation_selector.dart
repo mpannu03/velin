@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:velin/features/tools/tools.dart';
 import 'package:velin/shared/extensions/extensions.dart';
 import 'package:velin/shared/theme/theme.dart';
+import 'package:velin/shared/widgets/widgets.dart';
 
 class OrientationSelector extends StatelessWidget {
   const OrientationSelector({
@@ -27,15 +28,15 @@ class OrientationSelector extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: ImageToPdfOrientation.auto,
-              label: Text(l10n.toolsImageToPdfOrientationAuto),
+              label: SegmentLabel(l10n.toolsImageToPdfOrientationAuto),
             ),
             ButtonSegment(
               value: ImageToPdfOrientation.portrait,
-              label: Text(l10n.toolsImageToPdfOrientationPortrait),
+              label: SegmentLabel(l10n.toolsImageToPdfOrientationPortrait),
             ),
             ButtonSegment(
               value: ImageToPdfOrientation.landscape,
-              label: Text(l10n.toolsImageToPdfOrientationLandscape),
+              label: SegmentLabel(l10n.toolsImageToPdfOrientationLandscape),
             ),
           ],
           selected: {orientation},

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velin/core/file/file_picker.dart';
 import 'package:velin/core/page_selection/page_selection.dart';
+import 'package:velin/features/tools/bloc/tool_file_input.dart';
 import 'package:velin/features/tools/bloc/tool_task_runner.dart';
 import 'package:velin/features/tools/sub_features/pdf_to_image/domain/domain.dart';
 import 'package:velin/features/tools/sub_features/pdf_to_image/presentation/bloc/pdf_to_image_state.dart';
@@ -12,7 +13,8 @@ import 'package:velin/shared/effects/effects.dart';
 import 'package:velin/shared/utils/utils.dart';
 
 class PdfToImageCubit extends Cubit<PdfToImageState>
-    with ToolTaskRunner<PdfToImageState> {
+    with ToolTaskRunner<PdfToImageState>
+    implements ToolFileInput {
   PdfToImageCubit({
     required this._filePicker,
     required this._pdfToImageEngine,
@@ -38,10 +40,11 @@ class PdfToImageCubit extends Cubit<PdfToImageState>
   Future<void> pickFile() async {
     final filePath = await pickSingleFile(const ['pdf']);
 
-    if (filePath == null || isClosed) {
-      return;
-    }
+    if (filePath != null && !isClosed) openFile(filePath);
+  }
 
+  @override
+  void openFile(String filePath) {
     final directory = directoryWithTrailingSeparator(filePath);
     final fileName = fileNameFromPath(filePath);
 

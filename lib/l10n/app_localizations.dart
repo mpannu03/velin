@@ -592,31 +592,31 @@ abstract class AppLocalizations {
   /// Label for the Merge PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Merge PDF'**
+  /// **'Merge'**
   String get toolsMergePdf;
 
   /// Label for the Split PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Split PDF'**
+  /// **'Split'**
   String get toolsSplitPdf;
 
   /// Label for the Extract Pages tool.
   ///
   /// In en, this message translates to:
-  /// **'Extract Pages'**
+  /// **'Extract pages'**
   String get toolsExtractPdf;
 
   /// Label for the Compress PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Compress PDF'**
+  /// **'Compress'**
   String get toolsCompressPdf;
 
   /// Label for the PDF to Image tool.
   ///
   /// In en, this message translates to:
-  /// **'PDF to Image'**
+  /// **'PDF to image'**
   String get toolsPdfToImage;
 
   /// Label for the Image to PDF tool.
@@ -628,19 +628,19 @@ abstract class AppLocalizations {
   /// Label for the Rotate PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Rotate PDF'**
+  /// **'Rotate'**
   String get toolsRotatePdf;
 
   /// Label for the Protect PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Protect PDF'**
+  /// **'Protect'**
   String get toolsProtectPdf;
 
   /// Label for the Unlock PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Unlock PDF'**
+  /// **'Unlock'**
   String get toolsUnlockPdf;
 
   /// Label for the Watermark tool.
@@ -649,28 +649,22 @@ abstract class AppLocalizations {
   /// **'Watermark'**
   String get toolsWatermark;
 
-  /// Label for the Edit category.
+  /// Tools page heading over the tools that merge, split, extract and rotate.
   ///
   /// In en, this message translates to:
-  /// **'Edit'**
-  String get toolsCategoryEdit;
+  /// **'Arrange pages'**
+  String get toolsCategoryArrange;
 
-  /// Label for the Convert category.
+  /// Tools page heading over the tools that compress, watermark and convert.
   ///
   /// In en, this message translates to:
-  /// **'Convert'**
-  String get toolsCategoryConvert;
+  /// **'Change the file'**
+  String get toolsCategoryChange;
 
-  /// Label for the Optimize category.
+  /// Tools page heading over the tools that protect and unlock.
   ///
   /// In en, this message translates to:
-  /// **'Optimize'**
-  String get toolsCategoryOptimize;
-
-  /// Label for the Security category.
-  ///
-  /// In en, this message translates to:
-  /// **'Security'**
+  /// **'Lock and unlock'**
   String get toolsCategorySecurity;
 
   /// Heading shown in a tool's settings pane before a file is chosen.
@@ -700,73 +694,169 @@ abstract class AppLocalizations {
   /// Introductory description shown on the Tools screen.
   ///
   /// In en, this message translates to:
-  /// **'Combine, split, convert, optimize and secure your PDFs — all processed locally on your device.'**
+  /// **'You pick the file after you pick the tool. Everything stays on this device.'**
   String get toolsIntro;
+
+  /// Tools page introduction while a document is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools start with the document you have open. Everything stays on this device.'**
+  String get toolsIntroWithDocument;
+
+  /// Switch on the Tools page: tools start empty instead of with the open document.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get toolsSourceOther;
+
+  /// Button that picks another output folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get toolsChangeFolder;
+
+  /// Label above the output folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Save in'**
+  String get toolsSaveInLabel;
+
+  /// Merge button with the number of pages the result will have.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Merge 1 page} other{Merge {count} pages}}'**
+  String toolsMergeButtonPages(int count);
+
+  /// Under the large number of pages the merged file will have.
+  ///
+  /// In en, this message translates to:
+  /// **'{pages, plural, =1{page} other{pages}} from {files, plural, =1{1 file} other{{files} files}}'**
+  String toolsMergeFromFiles(int pages, int files);
+
+  /// Under the large number of files, when their pages are not known.
+  ///
+  /// In en, this message translates to:
+  /// **'{files, plural, =1{file} other{files}}'**
+  String toolsMergeFiles(int files);
+
+  /// How many pages of a file are kept.
+  ///
+  /// In en, this message translates to:
+  /// **'{selected} of {total} pages'**
+  String toolsMergePagesOf(int selected, int total);
+
+  /// Shown when the typed page numbers do not fit the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the page numbers'**
+  String get toolsMergeCheckPages;
+
+  /// Short label of the page numbers field of a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages'**
+  String get toolsMergePagesField;
+
+  /// Shown in the empty page numbers field: no page of the file is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get toolsMergePagesNone;
+
+  /// Shown in the empty page numbers field: every page of the file is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get toolsMergePagesAll;
+
+  /// Warning when every page of every file is left out.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one page to merge.'**
+  String get toolsMergeWarningNoPages;
+
+  /// Button that moves a file one place up the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move file up'**
+  String get toolsMoveFileUp;
+
+  /// Button that moves a file one place down the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move file down'**
+  String get toolsMoveFileDown;
+
+  /// Tooltip of the handle that drags a file to another place.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get toolsReorderFile;
 
   /// Short description for the Merge PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Combine multiple PDF files into one document.'**
+  /// **'Join several PDFs into one'**
   String get toolsMergePdfDescription;
 
   /// Short description for the Split PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Divide a PDF into multiple separate documents.'**
+  /// **'Cut one PDF into several'**
   String get toolsSplitPdfDescription;
 
   /// Short description for the Extract Pages tool.
   ///
   /// In en, this message translates to:
-  /// **'Pull selected pages out into a new PDF.'**
+  /// **'Save some pages as a new PDF'**
   String get toolsExtractPdfDescription;
 
   /// Short description for the Compress PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Reduce file size while keeping quality.'**
+  /// **'Make the file smaller'**
   String get toolsCompressPdfDescription;
 
   /// Short description for the PDF to Image tool.
   ///
   /// In en, this message translates to:
-  /// **'Convert each PDF page into an image file.'**
+  /// **'Save each page as a picture'**
   String get toolsPdfToImageDescription;
 
   /// Short description for the Image to PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Turn one or more images into a PDF.'**
+  /// **'Turn pictures into a PDF'**
   String get toolsImageToPdfDescription;
 
   /// Short description for the Rotate PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Rotate individual pages or a whole document.'**
+  /// **'Turn one page or all of them'**
   String get toolsRotatePdfDescription;
 
   /// Short description for the Protect PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Add a password so only intended viewers can open it.'**
+  /// **'Ask for a password to open it'**
   String get toolsProtectPdfDescription;
 
   /// Short description for the Unlock PDF tool.
   ///
   /// In en, this message translates to:
-  /// **'Remove a password from a protected PDF.'**
+  /// **'Remove a password you know'**
   String get toolsUnlockPdfDescription;
 
   /// Short description for the Watermark tool.
   ///
   /// In en, this message translates to:
-  /// **'Stamp your pages with text or an image mark.'**
+  /// **'Stamp text or an image on pages'**
   String get toolsWatermarkDescription;
 
   /// Introductory description for the Merge PDF tool page.
   ///
   /// In en, this message translates to:
-  /// **'Combine multiple PDF files into one document.'**
+  /// **'Click a page to leave it out. Files join from top to bottom.'**
   String get toolsMergeIntro;
 
   /// Heading for the input files section on a PDF tool page.
@@ -820,7 +910,7 @@ abstract class AppLocalizations {
   /// Label for the primary merge action button.
   ///
   /// In en, this message translates to:
-  /// **'Merge PDF'**
+  /// **'Merge'**
   String get toolsMergeButton;
 
   /// Label shown on the merge button while merging is in progress.
@@ -940,7 +1030,7 @@ abstract class AppLocalizations {
   /// Introductory description for the Split PDF tool page.
   ///
   /// In en, this message translates to:
-  /// **'Divide a PDF into multiple separate documents.'**
+  /// **'Cut one PDF into several.'**
   String get toolsSplitIntro;
 
   /// Heading for the source file section on the Split PDF page.
@@ -952,25 +1042,25 @@ abstract class AppLocalizations {
   /// Heading for the split mode selector section.
   ///
   /// In en, this message translates to:
-  /// **'Split mode'**
+  /// **'Split by'**
   String get toolsSplitModeSectionTitle;
 
   /// Label for the mode that splits a PDF every N pages.
   ///
   /// In en, this message translates to:
-  /// **'By page count'**
+  /// **'Page count'**
   String get toolsSplitModeByPageCount;
 
   /// Label for the mode that splits a PDF into the given page groups.
   ///
   /// In en, this message translates to:
-  /// **'By selection'**
+  /// **'Ranges'**
   String get toolsSplitModeBySelection;
 
   /// Label for the mode that saves every page as its own PDF.
   ///
   /// In en, this message translates to:
-  /// **'Extract all pages'**
+  /// **'Every page'**
   String get toolsSplitModeExtractAll;
 
   /// Label for the number of pages in each output PDF.
@@ -1168,7 +1258,7 @@ abstract class AppLocalizations {
   /// Label for the 90 degree clockwise rotation option.
   ///
   /// In en, this message translates to:
-  /// **'90° clockwise'**
+  /// **'Right 90°'**
   String get toolsRotateDirection90;
 
   /// Label for the 180 degree (upside down) rotation option.
@@ -1180,7 +1270,7 @@ abstract class AppLocalizations {
   /// Label for the 90 degree counter-clockwise rotation option.
   ///
   /// In en, this message translates to:
-  /// **'90° counter-clockwise'**
+  /// **'Left 90°'**
   String get toolsRotateDirection270;
 
   /// Heading for the page scope selector on the Rotate PDF page.
@@ -1720,25 +1810,25 @@ abstract class AppLocalizations {
   /// Label for the permissions preset selector.
   ///
   /// In en, this message translates to:
-  /// **'Permissions'**
+  /// **'Allow'**
   String get toolsProtectPermissionsLabel;
 
   /// Permission preset that grants every capability.
   ///
   /// In en, this message translates to:
-  /// **'Allow everything'**
+  /// **'Everything'**
   String get toolsProtectPermissionsAll;
 
   /// Permission preset that allows printing but no editing.
   ///
   /// In en, this message translates to:
-  /// **'Allow printing'**
+  /// **'Printing'**
   String get toolsProtectPermissionsReadOnly;
 
   /// Permission preset that allows viewing only.
   ///
   /// In en, this message translates to:
-  /// **'Allow nothing'**
+  /// **'Nothing'**
   String get toolsProtectPermissionsNone;
 
   /// Helper text explaining how permissions are enforced.

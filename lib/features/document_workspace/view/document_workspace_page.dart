@@ -52,11 +52,13 @@ class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
             DocumentWorkspaceOpening(:final initialPageNumber) =>
               _DocumentWorkspaceHost(
                 engine: _engine,
+                filePath: widget.document.path,
                 initialPageNumber: initialPageNumber,
               ),
 
             DocumentWorkspaceLoaded() => _DocumentWorkspaceHost(
               engine: _engine,
+              filePath: widget.document.path,
               initialPageNumber: null,
             ),
 
@@ -73,10 +75,12 @@ class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
 class _DocumentWorkspaceHost extends StatefulWidget {
   const _DocumentWorkspaceHost({
     required this.engine,
+    required this.filePath,
     required this.initialPageNumber,
   });
 
   final DocumentEngine engine;
+  final String filePath;
   final int? initialPageNumber;
 
   @override
@@ -96,6 +100,7 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
     context.read<DictionaryCubit>(),
     widget.engine.actions,
     navigate: context.go,
+    filePath: widget.filePath,
   );
 
   @override
