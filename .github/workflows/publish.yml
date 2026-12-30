@@ -59,7 +59,7 @@ jobs:
         uses: ./.github/actions/setup-flutter
 
       - name: Build
-        run: flutter build windows --release
+        run: flutter build windows --release --dart-define=VELIN_COMMIT=${{ github.sha }}
 
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
@@ -90,7 +90,7 @@ jobs:
         uses: ./.github/actions/setup-flutter
 
       - name: Build
-        run: flutter build macos --release
+        run: flutter build macos --release --dart-define=VELIN_COMMIT=${{ github.sha }}
 
       - name: Check architectures
         id: arch
@@ -152,7 +152,7 @@ jobs:
           linux-packages: imagemagick desktop-file-utils fakeroot
 
       - name: Build
-        run: flutter build linux --release
+        run: flutter build linux --release --dart-define=VELIN_COMMIT=${{ github.sha }}
 
       - name: Install AppImage tooling
         run: |
