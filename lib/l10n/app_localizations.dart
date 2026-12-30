@@ -319,6 +319,36 @@ abstract class AppLocalizations {
   /// **'Enter Password'**
   String get dialogEnterPassword;
 
+  /// Button that repeats an action that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonTryAgain;
+
+  /// Title shown in place of a document that could not be opened; the reason follows below.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this document'**
+  String get workspaceOpenFailedTitle;
+
+  /// Title shown in place of a password-protected document after the password dialog was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This document is locked'**
+  String get workspaceOpenPasswordTitle;
+
+  /// Text below the title of a password-protected document that was not unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter its password to read it.'**
+  String get workspaceOpenPasswordDescription;
+
+  /// Button that asks for the password of a locked document again.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter password'**
+  String get workspaceOpenEnterPassword;
+
   /// Message displayed in the Reader when no document is currently open.
   ///
   /// In en, this message translates to:

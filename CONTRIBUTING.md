@@ -438,10 +438,10 @@ Velin intentionally avoids unnecessary code generation and abstraction layers. N
 
 ## Continuous Integration
 
-Every pull request runs the `CI` workflow. How much of it depends on what changed ([ADR 0003](docs/decisions/0003-ci-platform-jobs.md)):
+Every pull request runs the `CI` workflow. How much of it depends on what changed ([ADR 0003](docs/decisions/0003-ci-platform-jobs.md), [ADR 0007](docs/decisions/0007-no-platform-jobs-for-a-version-bump.md)):
 
 * **Checks**, always: formatting, `flutter analyze`, `bloc lint` and the unit and widget tests.
-* **Linux**, unless only documentation changed: a debug build of the app, the `pdfium` engine tests against the native libraries, and the end-to-end tests.
+* **Linux**, unless only documentation or the version number changed, as in a release pull request: a debug build of the app, the `pdfium` engine tests against the native libraries, and the end-to-end tests.
 * **Windows** and **macOS**: the same as Linux, when the change could behave differently there. They are skipped when it only touches `lib/features`, `lib/shared`, `lib/l10n`, tests or documentation, except a tool's `data/` engine and `test/engine`.
 
 A skipped job counts as passed; all the others must pass before a pull request can be merged. The branch does not have to be up to date with `main`: Checks and Linux run again on `main` after every merge and report a break there. Every platform is tested on `main` each night and before the installers of a release are built. To run everything on a branch, start the `CI` workflow by hand from the Actions tab.

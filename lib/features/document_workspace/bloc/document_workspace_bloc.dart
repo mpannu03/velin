@@ -2,6 +2,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velin/core/copy_with/copy_with.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/features/document_workspace/bloc/document_workspace_listener.dart';
@@ -23,6 +24,9 @@ class DocumentWorkspaceBloc
     on<DocumentWorkspacePanelSelected>(_onPanelSelected);
     on<DocumentWorkspacePanelClosed>(_onPanelClosed);
     on<DocumentWorkspaceReady>(_onReady);
+    on<DocumentWorkspaceOpenFailed>(
+      (event, emit) => emit(DocumentWorkspaceError(event.failure)),
+    );
     // A new search cancels the one in flight, so a slow earlier result can
     // never overwrite a newer one.
     on<DocumentWorkspaceSearch>(_onSearch, transformer: restartable());

@@ -194,6 +194,31 @@
     "description": "Label for the password entry field in the password dialog."
   },
 
+  "commonTryAgain": "Try again",
+  "@commonTryAgain": {
+    "description": "Button that repeats an action that failed."
+  },
+
+  "workspaceOpenFailedTitle": "Couldn't open this document",
+  "@workspaceOpenFailedTitle": {
+    "description": "Title shown in place of a document that could not be opened; the reason follows below."
+  },
+
+  "workspaceOpenPasswordTitle": "This document is locked",
+  "@workspaceOpenPasswordTitle": {
+    "description": "Title shown in place of a password-protected document after the password dialog was cancelled."
+  },
+
+  "workspaceOpenPasswordDescription": "Enter its password to read it.",
+  "@workspaceOpenPasswordDescription": {
+    "description": "Text below the title of a password-protected document that was not unlocked."
+  },
+
+  "workspaceOpenEnterPassword": "Enter password",
+  "@workspaceOpenEnterPassword": {
+    "description": "Button that asks for the password of a locked document again."
+  },
+
   "readerNoDocumentOpen": "No document open",
   "@readerNoDocumentOpen": {
     "description": "Message displayed in the Reader when no document is currently open."

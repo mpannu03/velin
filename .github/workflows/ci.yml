@@ -1,8 +1,9 @@
 name: CI
 
-# What runs when (docs/decisions/0003-ci-platform-jobs.md):
-# - Pull requests: Checks always; Linux unless only docs changed; Windows and
-#   macOS only when the change could behave differently there.
+# What runs when (docs/decisions/0003-ci-platform-jobs.md and 0007):
+# - Pull requests: Checks always; Linux unless only docs or the version
+#   changed; Windows and macOS only when the change could behave differently
+#   there.
 # - main after each merge: Checks and Linux, which also record main's
 #   coverage, the base Codecov compares pull requests against.
 # - Every night, from the Publish workflow before a release is built, and
@@ -58,7 +59,13 @@ jobs:
             echo "$files"
 
             # Files that never reach the app.
-            docs='^(docs/|[^/]+\.md$|LICENSE$)'
+            docs='^(docs/|[^/]+\.md$|LICENSE$|\.release-please-manifest\.json$)'
+            # A new version number alone does not change how the app behaves.
+            # Any other change to pubspec.yaml runs every platform.
+            pubspec=$(git diff --unified=0 HEAD^1 HEAD -- pubspec.yaml | sed '1,/^+++ /d' | grep '^[-+]' || true)
+            if [ -n "$pubspec" ] && ! grep -qvE '^[-+]version: ' <<< "$pubspec"; then
+              docs="$docs|^pubspec\.yaml$"
+            fi
             # Dart code that is the same on every platform. Tool engines
             # (data/) and the native engine tests are not. A path missing
             # from this list runs every platform.

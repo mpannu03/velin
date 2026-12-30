@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/features/document_workspace/bloc/document_workspace_listener.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
 import 'package:velin/services/recent/recent.dart';
 
@@ -90,6 +92,26 @@ void main() {
           .having((state) => state.currentPage, 'currentPage', 0)
           .having((state) => state.pageCount, 'pageCount', 0)
           .having((state) => state.currentZoom, 'currentZoom', 1.0),
+    ],
+  );
+
+  blocTest<DocumentWorkspaceBloc, DocumentWorkspaceState>(
+    'shows the failure when the document does not open, and can start again',
+    build: buildBloc,
+    seed: () => const DocumentWorkspaceOpening(initialPageNumber: 1),
+    act: (bloc) async {
+      DocumentWorkspaceListener(bloc: bloc)
+          .onOpenFailed(const PasswordRequiredFailure());
+      await pumpEventQueue();
+      bloc.add(const DocumentWorkspaceStarted());
+    },
+    expect: () => [
+      isA<DocumentWorkspaceError>().having(
+        (state) => state.failure,
+        'failure',
+        isA<PasswordRequiredFailure>(),
+      ),
+      isA<DocumentWorkspaceOpening>(),
     ],
   );
 

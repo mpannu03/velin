@@ -12,6 +12,7 @@ import 'package:velin/features/document_workspace/models/models.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_actions.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view.dart';
 import 'package:velin/features/document_workspace/view/document_workspace_view_model.dart';
+import 'package:velin/features/document_workspace/widgets/document_open_error.dart';
 import 'package:velin/shared/theme/theme.dart';
 import 'package:velin/shared/widgets/widgets.dart';
 
@@ -63,8 +64,12 @@ class _DocumentWorkspacePageState extends State<DocumentWorkspacePage> {
               initialPageNumber: null,
             ),
 
-            DocumentWorkspaceError(:final message) => Center(
-              child: Text(message),
+            // Starting again mounts a new viewer, which loads the file anew.
+            DocumentWorkspaceError(:final failure) => DocumentOpenError(
+              failure: failure,
+              onRetry: () => context.read<DocumentWorkspaceBloc>().add(
+                const DocumentWorkspaceStarted(),
+              ),
             ),
           };
         },
@@ -96,6 +101,10 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
 
   Widget? _documentViewer;
 
+  /// The viewer asks again until the password opens the document, so asking
+  /// a second time means the last one was wrong.
+  bool _hasAskedForPassword = false;
+
   late final DocumentWorkspaceActions _actions = DocumentWorkspaceActions.of(
     context.read<DocumentWorkspaceBloc>(),
     context.read<DictionaryCubit>(),
@@ -113,12 +122,20 @@ class _DocumentWorkspaceHostState extends State<_DocumentWorkspaceHost> {
       child: widget.engine.buildViewer(
         config: DocumentEngineConfig(
           backgroundColor: AppPalette.of(context).desk,
-          passwordProvider: () => showPasswordDialog(context: context),
+          passwordProvider: _askForPassword,
           initialPageNumber: widget.initialPageNumber,
           openingZoom: getIt<SettingsRepository>().current.openingZoom,
         ),
       ),
     );
+  }
+
+  Future<String?> _askForPassword() async {
+    if (!mounted) return null;
+
+    final isRetry = _hasAskedForPassword;
+    _hasAskedForPassword = true;
+    return await showPasswordDialog(context: context, isRetry: isRetry);
   }
 
   @override
