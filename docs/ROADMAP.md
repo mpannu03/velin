@@ -8,7 +8,13 @@ issue before starting something from **Later**.
 
 ## Now
 
-Nothing in progress. The next step is one of the items under **Later**.
+- Highlights and comments in the Reader, saved into the PDF
+  ([#139](https://github.com/mpannu03/velin/issues/139))
+
+## Next
+
+- Organize pages: a tool to reorder, delete, rotate and insert pages visually
+  ([#143](https://github.com/mpannu03/velin/issues/143))
 
 ## Later
 
