@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/error/map_error.dart';
 
 import 'package:velin/core/settings/settings.dart';
 import 'package:velin/engine/pdf/pdf.dart';
@@ -82,6 +83,9 @@ class PdfDocumentEngine implements DocumentEngine {
         backgroundColor: config.backgroundColor ?? Colors.grey,
         onPageChanged: _onPageChanged,
         onViewerReady: (_, _) => _onViewerReady(),
+        onDocumentLoadFinished: _onLoadFinished,
+        // The listener shows the failure; pdfrx's own banner is a stack trace.
+        errorBannerBuilder: (_, _, _, _) => const SizedBox.shrink(),
         sizeDelegateProvider: PdfViewerSizeDelegateProviderLegacy(
           calculateInitialZoom: (document, _, fitZoom, coverZoom) {
             return initialZoom(
@@ -164,6 +168,16 @@ class PdfDocumentEngine implements DocumentEngine {
 
   void _onPageChanged(int? pageNumber) {
     _listener?.onPageChanged(pageNumber);
+  }
+
+  void _onLoadFinished(PdfDocumentRef documentRef, bool succeeded) {
+    if (succeeded) return;
+
+    final PdfDocumentListenable(:error, :stackTrace) = documentRef
+        .resolveListenable();
+    _listener?.onOpenFailed(
+      mapError(error ?? StateError('The PDF did not load'), stackTrace),
+    );
   }
 
   void _onViewerReady() {

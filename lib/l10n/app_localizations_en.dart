@@ -135,6 +135,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialogEnterPassword => 'Enter Password';
 
   @override
+  String get commonTryAgain => 'Try again';
+
+  @override
+  String get workspaceOpenFailedTitle => 'Couldn\'t open this document';
+
+  @override
+  String get workspaceOpenPasswordTitle => 'This document is locked';
+
+  @override
+  String get workspaceOpenPasswordDescription =>
+      'Enter its password to read it.';
+
+  @override
+  String get workspaceOpenEnterPassword => 'Enter password';
+
+  @override
   String get readerNoDocumentOpen => 'No document open';
 
   @override

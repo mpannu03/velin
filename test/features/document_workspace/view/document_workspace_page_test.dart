@@ -5,8 +5,10 @@ import 'package:mocktail/mocktail.dart';
 import 'package:velin/core/di/injection.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/settings/settings.dart';
 import 'package:velin/features/document_workspace/document_workspace.dart';
+import 'package:velin/l10n/app_localizations_en.dart';
 
 import '../../../helpers/helpers.dart';
 
@@ -124,14 +126,55 @@ void main() {
     expect(config.initialPageNumber, 3);
   });
 
-  testWidgets('shows error message when workspace fails', (tester) async {
+  testWidgets(
+    'gives the viewer the typed password, and says when it was wrong',
+    (tester) async {
+      final l10n = AppLocalizationsEn();
+      when(() => bloc.state)
+          .thenReturn(const DocumentWorkspaceOpening(initialPageNumber: 1));
+      when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+
+      await pumpApp(tester, DocumentWorkspacePage(document: document));
+      final config =
+          verify(() => engine.buildViewer(config: captureAny(named: 'config')))
+                  .captured
+                  .single
+              as DocumentEngineConfig;
+
+      // The page shows a spinner that never settles, so pump fixed times.
+      Future<String?> answer(String password, {required bool isRetry}) async {
+        final result = config.passwordProvider!();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(
+          find.text(l10n.errorWrongPassword),
+          isRetry ? findsOneWidget : findsNothing,
+        );
+        await tester.enterText(find.byType(TextField), password);
+        await tester.tap(find.text(l10n.commonSubmit));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        return await result;
+      }
+
+      expect(await answer('wrong', isRetry: false), 'wrong');
+      expect(await answer('12345678', isRetry: true), '12345678');
+    },
+  );
+
+  testWidgets('shows why the document did not open, and tries again', (
+    tester,
+  ) async {
     when(() => bloc.state)
-        .thenReturn(const DocumentWorkspaceError('Something went wrong'));
+        .thenReturn(const DocumentWorkspaceError(CorruptDocumentFailure()));
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
 
     await pumpApp(tester, DocumentWorkspacePage(document: document));
+    clearInteractions(bloc);
+    await tester.tap(find.text(AppLocalizationsEn().commonTryAgain));
 
-    expect(find.text('Something went wrong'), findsOneWidget);
+    verify(() => bloc.add(any(that: isA<DocumentWorkspaceStarted>())))
+        .called(1);
   });
 
   testWidgets('shows workspace view when loaded', (tester) async {
