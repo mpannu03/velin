@@ -20,31 +20,35 @@ final class PdfEncryptPdfEngine implements EncryptPdfEngine {
       throw FileSystemException('Input file not found.', input.inputFile.path);
     }
 
-    // FileSink.create truncates its target immediately, so writing over the
+    // FileSink.open truncates its target immediately, so writing over the
     // input would destroy it before it is read.
     ensureOutputDiffersFromInputs(input.outputFile, [input.inputFile]);
 
     return await writeAtomically(input.outputFile, (temporary) async {
-      final source = FileSource(input.inputFile);
-      final output = await FileSink.create(temporary);
+      final output = await FileSink.open(temporary);
 
       try {
-        await _pdf.encrypt(
-          source,
+        await _pdf.resave(
+          PdfFile(input.inputFile),
           output,
-          encryption: manipulator.PdfEncryptionConfig(
-            ownerPassword: input.ownerPassword,
-            userPassword: input.userPassword,
-            algorithm: _toAlgorithm(input.level),
-            permissions: manipulator.PdfPermissions(
-              print: input.permissions.print,
-              printHq: input.permissions.printHq,
-              modify: input.permissions.modify,
-              copy: input.permissions.copy,
-              annotate: input.permissions.annotate,
-              fillForms: input.permissions.fillForms,
-              accessibility: input.permissions.accessibility,
-              assemble: input.permissions.assemble,
+          save: manipulator.PdfSave.full(
+            encryption: manipulator.PdfEncryption.password(
+              ownerPassword: input.ownerPassword,
+              // Null, not empty, for a document that opens without one.
+              userPassword: input.userPassword.isEmpty
+                  ? null
+                  : input.userPassword,
+              algorithm: _toAlgorithm(input.level),
+              permissions: manipulator.PdfPermissions(
+                canPrint: input.permissions.print,
+                canPrintHighQuality: input.permissions.printHq,
+                canModify: input.permissions.modify,
+                canCopy: input.permissions.copy,
+                canAnnotate: input.permissions.annotate,
+                canFillForms: input.permissions.fillForms,
+                canExtractForAccessibility: input.permissions.accessibility,
+                canAssemble: input.permissions.assemble,
+              ),
             ),
           ),
         );
@@ -59,9 +63,9 @@ final class PdfEncryptPdfEngine implements EncryptPdfEngine {
 
   manipulator.PdfEncryptionAlgorithm _toAlgorithm(PdfEncryptionLevel level) {
     return switch (level) {
-      PdfEncryptionLevel.aes256 => manipulator.PdfEncryptionAlgorithm.aes256,
-      PdfEncryptionLevel.aes128 => manipulator.PdfEncryptionAlgorithm.aes128,
-      PdfEncryptionLevel.rc4 => manipulator.PdfEncryptionAlgorithm.rc4_128,
+      PdfEncryptionLevel.aes256 => manipulator.PdfEncryptionAlgorithm.aesKey256,
+      PdfEncryptionLevel.aes128 => manipulator.PdfEncryptionAlgorithm.aesKey128,
+      PdfEncryptionLevel.rc4 => manipulator.PdfEncryptionAlgorithm.rc4Key128,
     };
   }
 }

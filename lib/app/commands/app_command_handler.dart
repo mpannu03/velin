@@ -4,8 +4,8 @@ import 'package:logging/logging.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/result/result.dart';
 import 'package:velin/platform/file/file_manager.dart';
+import 'package:velin/platform/window/app_window.dart';
 import 'package:velin/shared/effects/effects.dart';
-import 'package:window_manager/window_manager.dart';
 
 final _log = Logger('velin.commands');
 
@@ -17,7 +17,7 @@ class AppCommandHandler {
     required this._documentService,
     required this._appEffectController,
     required this._navigate,
-    required this._windowManager,
+    required this._window,
     required this._logDirectory,
     this._openFolder = openInFileManager,
   });
@@ -27,7 +27,7 @@ class AppCommandHandler {
 
   /// Goes to a route location, e.g. `/reader`.
   final void Function(String location) _navigate;
-  final WindowManager _windowManager;
+  final AppWindow _window;
   final Directory? _logDirectory;
   final Future<bool> Function(String path) _openFolder;
 
@@ -84,8 +84,8 @@ class AppCommandHandler {
   void openSettings() => _navigate('/settings');
 
   Future<void> toggleFullScreen() async {
-    final isFullScreen = await _windowManager.isFullScreen();
-    await _windowManager.setFullScreen(!isFullScreen);
+    final isFullScreen = await _window.isFullScreen();
+    await _window.setFullScreen(enabled: !isFullScreen);
   }
 
   Future<void> openLogsFolder() async {
@@ -111,6 +111,6 @@ class AppCommandHandler {
 
   Future<void> quit() async {
     _log.info('Quit requested');
-    await _windowManager.close();
+    await _window.close();
   }
 }

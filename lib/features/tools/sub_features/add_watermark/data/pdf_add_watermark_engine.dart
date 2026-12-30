@@ -27,31 +27,25 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
     _validate(input);
 
     return await writeAtomically(input.outputFile, (temporary) async {
-      final source = FileSource(input.file);
-      final output = await FileSink.create(temporary);
-
-      PdfEditor? editor;
+      final output = await FileSink.open(temporary);
 
       try {
-        editor = await _pdf.edit(source);
+        await _pdf.rewrite(PdfFile(input.file), output, (editor) async {
+          final pageCount = await editor.pageCount();
+          final pages = _resolvePages(input.selection, pageCount);
 
-        final pageCount = await editor.pageCount;
-        final pages = _resolvePages(input.selection, pageCount);
+          switch (input.type) {
+            case WatermarkType.text:
+              await _addTextWatermark(editor, input, pages, context);
 
-        switch (input.type) {
-          case WatermarkType.text:
-            await _addTextWatermark(editor, input, pages, context);
+            case WatermarkType.image:
+              await _addImageWatermark(editor, input, pages, context);
+          }
 
-          case WatermarkType.image:
-            await _addImageWatermark(editor, input, pages, context);
-        }
-
-        // Last chance before anything is saved.
-        context?.throwIfCancelled();
-
-        await editor.save(output);
+          // Last chance before anything is saved.
+          context?.throwIfCancelled();
+        });
       } finally {
-        await editor?.dispose();
         await output.close();
       }
     });
@@ -67,7 +61,7 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
       fontSize: input.fontSize,
       fontName: input.fontName,
       opacity: input.opacity,
-      rotation: input.rotation,
+      angleDegrees: input.rotation,
       color: _parseColor(input.colorHex),
     );
 
@@ -78,8 +72,8 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
       final position = await _textPosition(editor, page, input);
 
       await editor.addWatermark(
-        page,
         input.text,
+        pages: PdfPages.single(page),
         style: style,
         position: position,
         layer: _resolveLayer(input.layer),
@@ -113,7 +107,7 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
       context?.throwIfCancelled();
       context?.reportProgress(index, pages.length);
 
-      final mediaBox = await editor.pageMediaBox(page);
+      final mediaBox = await _mediaBox(editor, page);
 
       final pageWidth = mediaBox.width;
       final pageHeight = mediaBox.height;
@@ -135,9 +129,9 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
       );
 
       await editor.addImageStamp(
-        page,
         imageSource,
-        rect: rect,
+        bounds: rect,
+        pages: PdfPages.single(page),
         opacity: input.opacity,
       );
     }
@@ -152,7 +146,7 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
       return _resolveNamedPosition(input.position);
     }
 
-    final mediaBox = await editor.pageMediaBox(page);
+    final mediaBox = await _mediaBox(editor, page);
 
     final width = _estimateTextWidth(input.text, input.fontSize);
 
@@ -168,12 +162,12 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
       yOffset: input.yOffset,
     );
 
-    return PdfWatermarkPosition.exact(
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-      height: rect.height,
-    );
+    return PdfWatermarkPosition.exact(rect);
+  }
+
+  Future<PdfRect> _mediaBox(PdfEditor editor, int page) async {
+    final info = await editor.pageInfo(pages: PdfPages.single(page));
+    return info.single.mediaBox;
   }
 
   PdfWatermarkPosition _resolveNamedPosition(WatermarkPosition position) {

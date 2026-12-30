@@ -18,7 +18,6 @@ import 'package:velin/features/tools/sub_features/image_to_pdf/data/pdf_image_to
 import 'package:velin/features/tools/sub_features/image_to_pdf/domain/domain.dart';
 import 'package:velin/l10n/app_localizations_en.dart';
 import 'package:velin/platform/logging/logging.dart';
-import 'package:window_manager/window_manager.dart';
 
 /// English strings, to find widgets the way a user reads them.
 final l10n = AppLocalizationsEn();
@@ -47,6 +46,49 @@ class VelinTestApp {
     );
     return pdf;
   }
+
+  /// Creates a PDF in [root] with one page of real, searchable text for each
+  /// of [pages].
+  File createTextPdf(List<String> pages) {
+    final kids = [for (var i = 0; i < pages.length; i++) '${4 + i * 2} 0 R'];
+    final objects = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Count ${pages.length} /Kids [${kids.join(' ')}] >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+      for (final (i, text) in pages.indexed) ...[
+        _textPage(contents: 5 + i * 2),
+        _textStream(text),
+      ],
+    ];
+
+    final buffer = StringBuffer('%PDF-1.4\n');
+    final offsets = <int>[];
+    for (final (i, object) in objects.indexed) {
+      offsets.add(buffer.length);
+      buffer.write('${i + 1} 0 obj\n$object\nendobj\n');
+    }
+    final xref = buffer.length;
+    buffer.write('xref\n0 ${objects.length + 1}\n0000000000 65535 f \n');
+    for (final offset in offsets) {
+      buffer.write('${'$offset'.padLeft(10, '0')} 00000 n \n');
+    }
+    buffer.write(
+      'trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\n'
+      'startxref\n$xref\n%%EOF\n',
+    );
+
+    return File(p.join(root.path, 'text.pdf'))
+      ..writeAsStringSync(buffer.toString());
+  }
+
+  static String _textPage({required int contents}) =>
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] '
+      '/Resources << /Font << /F1 3 0 R >> >> /Contents $contents 0 R >>';
+
+  static String _textStream(String text) {
+    final content = 'BT /F1 24 Tf 72 700 Td ($text) Tj ET';
+    return '<< /Length ${content.length} >>\nstream\n$content\nendstream';
+  }
 }
 
 /// Starts Velin the way `main.dart` does, minus window placement, with
@@ -55,7 +97,6 @@ Future<VelinTestApp> startVelin(WidgetTester tester) async {
   final root = Directory.systemTemp.createTempSync('velin_e2e_');
   PathProviderPlatform.instance = _TempPathProvider(root.path);
 
-  await windowManager.ensureInitialized();
   await pdfrxFlutterInitialize();
 
   final logging = await AppLogging.initialize(

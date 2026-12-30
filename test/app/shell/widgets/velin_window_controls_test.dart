@@ -2,22 +2,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:velin/app/shell/widgets/widgets.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:velin/platform/window/app_window.dart';
 
-class MockWindowManager extends Mock implements WindowManager;
+class MockAppWindow extends Mock implements AppWindow;
 
 void main() {
-  late MockWindowManager windowManager;
+  late MockAppWindow window;
 
   setUp(() {
-    windowManager = MockWindowManager();
+    window = MockAppWindow();
   });
 
   testWidgets('renders window controls', (tester) async {
-    when(() => windowManager.isMaximized()).thenAnswer((_) async => false);
+    when(() => window.isMaximized()).thenAnswer((_) async => false);
 
     await tester.pumpWidget(
-      MaterialApp(home: VelinWindowControls(windowManager: windowManager)),
+      MaterialApp(home: VelinWindowControls(window: window)),
     );
 
     await tester.pump();
@@ -28,55 +28,57 @@ void main() {
   });
 
   testWidgets('minimize button minimizes window', (tester) async {
-    when(() => windowManager.isMaximized()).thenAnswer((_) async => false);
+    when(() => window.isMaximized()).thenAnswer((_) async => false);
 
-    when(() => windowManager.minimize()).thenAnswer((_) async {});
+    when(() => window.minimize()).thenAnswer((_) async {});
 
     await tester.pumpWidget(
-      MaterialApp(home: VelinWindowControls(windowManager: windowManager)),
+      MaterialApp(home: VelinWindowControls(window: window)),
     );
 
     await tester.tap(find.byIcon(Icons.remove));
 
-    verify(() => windowManager.minimize()).called(1);
+    verify(() => window.minimize()).called(1);
   });
 
   testWidgets('close button closes window', (tester) async {
-    when(() => windowManager.isMaximized()).thenAnswer((_) async => false);
+    when(() => window.isMaximized()).thenAnswer((_) async => false);
 
-    when(() => windowManager.close()).thenAnswer((_) async {});
+    when(() => window.close()).thenAnswer((_) async {});
 
     await tester.pumpWidget(
-      MaterialApp(home: VelinWindowControls(windowManager: windowManager)),
+      MaterialApp(home: VelinWindowControls(window: window)),
     );
 
     await tester.tap(find.byIcon(Icons.close));
 
-    verify(() => windowManager.close()).called(1);
+    verify(() => window.close()).called(1);
   });
 
   testWidgets('maximize button maximizes window when not maximized', (
     tester,
   ) async {
-    when(() => windowManager.isMaximized()).thenAnswer((_) async => false);
-    when(() => windowManager.maximize()).thenAnswer((_) async {});
+    when(() => window.isMaximized()).thenAnswer((_) async => false);
+    when(() => window.maximize()).thenAnswer((_) async {});
 
     await tester.pumpWidget(
-      MaterialApp(home: VelinWindowControls(windowManager: windowManager)),
+      MaterialApp(home: VelinWindowControls(window: window)),
     );
 
     await tester.tap(find.byIcon(Icons.crop_square));
     await tester.pump();
 
-    verify(() => windowManager.maximize()).called(1);
+    verify(() => window.maximize()).called(1);
   });
 
-  testWidgets('resize button restores window when maximized', (tester) async {
-    when(() => windowManager.isMaximized()).thenAnswer((_) async => true);
-    when(() => windowManager.restore()).thenAnswer((_) async {});
+  testWidgets('resize button un-maximizes window when maximized', (
+    tester,
+  ) async {
+    when(() => window.isMaximized()).thenAnswer((_) async => true);
+    when(() => window.unmaximize()).thenAnswer((_) async {});
 
     await tester.pumpWidget(
-      MaterialApp(home: VelinWindowControls(windowManager: windowManager)),
+      MaterialApp(home: VelinWindowControls(window: window)),
     );
 
     await tester.pump();
@@ -84,6 +86,6 @@ void main() {
     await tester.tap(find.byIcon(Icons.filter_none));
     await tester.pump();
 
-    verify(() => windowManager.restore()).called(1);
+    verify(() => window.unmaximize()).called(1);
   });
 }

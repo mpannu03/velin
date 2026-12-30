@@ -82,13 +82,13 @@ AppFailure _map(Object error, StackTrace? stackTrace, bool isWindows) {
       cause: error,
       stackTrace: stackTrace,
     ),
-    manipulator.PdfPageRangeError(:final page, :final pageCount) =>
+    manipulator.PdfPageOutOfRange(:final page, :final pageCount) =>
       InvalidPageSelectionFailure(
         PageSelectionOutOfBoundsError(page: page, totalPages: pageCount),
         cause: error,
         stackTrace: stackTrace,
       ),
-    manipulator.PdfIoError(cause: final Object inner) => switch (_map(
+    manipulator.PdfIoFailed(cause: final Object inner) => switch (_map(
       inner,
       stackTrace,
       isWindows,
@@ -99,7 +99,7 @@ AppFailure _map(Object error, StackTrace? stackTrace, bool isWindows) {
       ),
       final mapped => mapped,
     },
-    manipulator.PdfIoError() => FileSystemFailure(
+    manipulator.PdfIoFailed() => FileSystemFailure(
       cause: error,
       stackTrace: stackTrace,
     ),

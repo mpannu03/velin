@@ -8,12 +8,12 @@ import 'package:velin/core/recent/recent.dart';
 import 'package:velin/core/settings/settings.dart';
 import 'package:velin/engine/rendering/rendering.dart';
 import 'package:velin/platform/logging/logging.dart';
+import 'package:velin/platform/window/app_window.dart';
 import 'package:velin/services/dictionary/dictionary.dart';
 import 'package:velin/services/document/document.dart';
 import 'package:velin/services/recent/recent.dart';
 import 'package:velin/services/task/task.dart';
 import 'package:velin/shared/effects/effects.dart';
-import 'package:window_manager/window_manager.dart';
 
 void registerServiceDependencies() {
   getIt.registerLazySingleton<TaskManager>(TaskManager.new);
@@ -43,7 +43,7 @@ void registerServiceDependencies() {
       documentService: getIt<DocumentService>(),
       appEffectController: getIt<AppEffectController>(),
       navigate: AppRouter.router.go,
-      windowManager: windowManager,
+      window: AppWindow.instance,
       logDirectory: getIt<AppLogging>().logDirectory,
     ),
   );

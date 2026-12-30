@@ -21,7 +21,7 @@ final class PdfDecryptPdfEngine implements DecryptPdfEngine {
       throw FileSystemException('Input file not found.', input.inputFile.path);
     }
 
-    // FileSink.create truncates its target immediately, so writing over the
+    // FileSink.open truncates its target immediately, so writing over the
     // input would destroy it before it is read.
     ensureOutputDiffersFromInputs(input.outputFile, [input.inputFile]);
 
@@ -31,11 +31,14 @@ final class PdfDecryptPdfEngine implements DecryptPdfEngine {
     context?.throwIfCancelled();
 
     return await writeAtomically(input.outputFile, (temporary) async {
-      final source = FileSource(input.inputFile);
-      final output = await FileSink.create(temporary);
+      final output = await FileSink.open(temporary);
 
       try {
-        await _pdf.decrypt(source, output, password: input.password);
+        await _pdf.resave(
+          PdfFile(input.inputFile, password: input.password),
+          output,
+          save: const PdfSave.full(encryption: PdfEncryption.remove()),
+        );
 
         // Throwing here discards the temporary file, so nothing is saved.
         context?.throwIfCancelled();
@@ -46,14 +49,9 @@ final class PdfDecryptPdfEngine implements DecryptPdfEngine {
   }
 
   Future<bool> _isEncrypted(DecryptPdfInput input) async {
-    final doc = await _pdf.open(
-      FileSource(input.inputFile),
-      password: input.password,
+    final info = await _pdf.info(
+      PdfFile(input.inputFile, password: input.password),
     );
-    try {
-      return doc.isEncrypted;
-    } finally {
-      await doc.dispose();
-    }
+    return info.encryption != null;
   }
 }

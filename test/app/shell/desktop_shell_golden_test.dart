@@ -1,5 +1,3 @@
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:velin/app/navigation/app_navigation.dart';
 import 'package:velin/app/navigation/desktop_navigation.dart';
@@ -67,15 +65,6 @@ Widget _shell({
 }
 
 void main() {
-  setUp(() {
-    // The window controls ask the window whether it is maximized.
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('window_manager'),
-          (_) async => false,
-        );
-  });
-
   viewGoldenTest(
     'window frame on Home',
     fileName: 'desktop_shell_home',

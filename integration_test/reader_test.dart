@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/app/commands/commands.dart';
 import 'package:velin/core/di/injection.dart';
+import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/engine/pdf/pdf_text_search_capability.dart';
 
 import 'helpers/velin_app.dart';
 
@@ -50,5 +54,33 @@ void main() {
       () => controller.currentZoom > zoomBefore,
       description: 'the zoom rises above $zoomBefore',
     );
+  });
+
+  testWidgets('searches a PDF and goes to a match', (tester) async {
+    final app = await startVelin(tester);
+    final pdf = app.createTextPdf(['Velin one', 'nothing', 'velin two']);
+
+    await getIt<AppCommandHandler>().openPaths([pdf.path]);
+    await pumpUntilFound(tester, find.byTooltip(l10n.toolPageOf(1, 3)));
+
+    final controller = tester
+        .widget<PdfViewer>(find.byType(PdfViewer))
+        .controller!;
+    final searcher = PdfTextSearcher(controller);
+    addTearDown(searcher.dispose);
+    final search = PdfTextSearchCapability(searcher);
+
+    // The stream closes when the whole document has been searched.
+    var results = const <TextSearchResult>[];
+    var isDone = false;
+    search
+        .search('velin', true)
+        .listen((found) => results = found, onDone: () => isDone = true);
+    await pumpUntil(tester, () => isDone, description: 'the search is done');
+
+    expect(results.map((result) => result.pageNumber), [1, 3]);
+
+    unawaited(search.selectResult(results.last));
+    await pumpUntilFound(tester, find.byTooltip(l10n.toolPageOf(3, 3)));
   });
 }
