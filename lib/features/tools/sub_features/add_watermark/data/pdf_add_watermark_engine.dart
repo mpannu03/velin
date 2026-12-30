@@ -278,9 +278,9 @@ final class PdfAddWatermarkEngine implements AddWatermarkEngine {
     }
 
     return PdfColor(
-      ((rgb >> 16) & 0xff).toDouble(),
-      ((rgb >> 8) & 0xff).toDouble(),
-      (rgb & 0xff).toDouble(),
+      ((rgb >> 16) & 0xff) / 0xff,
+      ((rgb >> 8) & 0xff) / 0xff,
+      (rgb & 0xff) / 0xff,
     );
   }
 
