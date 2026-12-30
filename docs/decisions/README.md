@@ -15,7 +15,8 @@ Propose a new record in a pull request; merging it accepts the decision.
 | --- | --- | --- |
 | [0001](0001-layer-architecture.md) | Layer architecture: contracts in core, features own their code | Accepted (amended by 0002) |
 | [0002](0002-run-in-background-in-core.md) | `runInBackground` lives in `core` | Accepted |
-| [0003](0003-ci-platform-jobs.md) | CI tests Windows and macOS when a change can affect them, and every night | Accepted |
+| [0003](0003-ci-platform-jobs.md) | CI tests Windows and macOS when a change can affect them, and every night | Accepted (amended by 0007) |
 | [0004](0004-settings-in-a-json-file.md) | Settings live in a versioned JSON file | Accepted |
 | [0005](0005-releases-with-release-please.md) | release-please prepares releases, a person publishes them | Accepted |
 | [0006](0006-no-web-app.md) | No web app; the web gets a website | Accepted |
+| [0007](0007-no-platform-jobs-for-a-version-bump.md) | CI skips the platform jobs when only the version changes | Accepted |
