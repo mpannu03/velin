@@ -1,9 +1,13 @@
+// Listens on the same deprecated bridge AppWindow is built on; see the note
+// there.
+// ignore_for_file: deprecated_member_use
 import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:velin/platform/window/app_window.dart';
+import 'package:window_manager/legacy.dart';
 
 import 'helpers/velin_app.dart';
 
@@ -56,8 +60,17 @@ void main() {
         'the window is back from maximized',
       );
 
+      // macOS reports full screen as soon as its animation starts, but
+      // ignores a request to leave until it ends, which is when this fires.
+      final fullScreen = _FullScreenListener();
+      windowManager.addListener(fullScreen);
+      addTearDown(() => windowManager.removeListener(fullScreen));
+
       await window.setFullScreen(enabled: true);
-      await waitFor(window.isFullScreen, 'the window is full screen');
+      await waitFor(
+        () async => fullScreen.entered && await window.isFullScreen(),
+        'the window is full screen',
+      );
 
       await window.setFullScreen(enabled: false);
       await waitFor(
@@ -68,4 +81,11 @@ void main() {
     // CI runs Linux under Xvfb, which has no window manager to maximize.
     skip: Platform.isLinux,
   );
+}
+
+class _FullScreenListener with WindowListener {
+  bool entered = false;
+
+  @override
+  void onWindowEnterFullScreen() => entered = true;
 }
