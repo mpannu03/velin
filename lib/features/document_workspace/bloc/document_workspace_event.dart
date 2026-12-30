@@ -12,6 +12,12 @@ final class DocumentWorkspaceReady extends DocumentWorkspaceEvent {
   const DocumentWorkspaceReady();
 }
 
+final class DocumentWorkspaceOpenFailed extends DocumentWorkspaceEvent {
+  const DocumentWorkspaceOpenFailed(this.failure);
+
+  final AppFailure failure;
+}
+
 final class DocumentWorkspacePageChanged extends DocumentWorkspaceEvent {
   const DocumentWorkspacePageChanged(this.page);
 

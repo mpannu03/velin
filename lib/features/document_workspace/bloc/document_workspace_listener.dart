@@ -1,4 +1,5 @@
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/error/app_failure.dart';
 
 import 'package:velin/features/document_workspace/bloc/document_workspace_bloc.dart';
 
@@ -15,6 +16,11 @@ class DocumentWorkspaceListener implements DocumentEngineListener {
   @override
   void onReady() {
     _bloc.add(const DocumentWorkspaceReady());
+  }
+
+  @override
+  void onOpenFailed(AppFailure failure) {
+    _bloc.add(DocumentWorkspaceOpenFailed(failure));
   }
 
   @override

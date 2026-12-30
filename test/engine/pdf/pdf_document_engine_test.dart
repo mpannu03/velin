@@ -3,6 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/document/engine/engine.dart';
+import 'package:velin/core/error/app_failure.dart';
 import 'package:velin/core/settings/settings.dart';
 import 'package:velin/engine/engine.dart';
 
@@ -16,6 +17,8 @@ void main() {
   late MockPdfViewerController controller;
   late MockDocument document;
   late PdfDocumentEngine engine;
+
+  setUpAll(() => registerFallbackValue(const PasswordRequiredFailure()));
 
   setUp(() {
     controller = MockPdfViewerController();
@@ -145,6 +148,38 @@ void main() {
 
       expect(viewer.params.viewerOverlayBuilder, isNotNull);
       expect(viewer.params.sizeDelegateProvider, isNotNull);
+    });
+
+    test('tells the listener why the document did not open', () async {
+      final listener = MockDocumentEngineListener();
+      engine.listener = listener;
+      final viewer =
+          engine.buildViewer(config: const DocumentEngineConfig()) as PdfViewer;
+      // A reference whose load already failed, as after a cancelled password.
+      final reference = PdfDocumentRefByLoader(
+        (_) => throw const PdfPasswordException('cancelled'),
+        key: PdfDocumentRefKey('locked.pdf'),
+      );
+      final listenable = reference.resolveListenable();
+      addTearDown(listenable.addListener(() {}));
+      await listenable.load();
+
+      viewer.params.onDocumentLoadFinished!(reference, false);
+
+      verify(
+        () => listener.onOpenFailed(any(that: isA<PasswordRequiredFailure>())),
+      ).called(1);
+    });
+
+    test('reports no failure when the document opened', () {
+      final listener = MockDocumentEngineListener();
+      engine.listener = listener;
+      final viewer =
+          engine.buildViewer(config: const DocumentEngineConfig()) as PdfViewer;
+
+      viewer.params.onDocumentLoadFinished!(viewer.documentRef, true);
+
+      verifyNever(() => listener.onOpenFailed(any()));
     });
   });
 }

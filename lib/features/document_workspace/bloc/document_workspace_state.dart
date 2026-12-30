@@ -63,7 +63,7 @@ final class DocumentWorkspaceLoaded extends DocumentWorkspaceState {
 }
 
 final class DocumentWorkspaceError extends DocumentWorkspaceState {
-  const DocumentWorkspaceError(this.message);
+  const DocumentWorkspaceError(this.failure);
 
-  final String message;
+  final AppFailure failure;
 }
