@@ -7,7 +7,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:velin/core/file/safe_file_writer.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:velin/platform/window/app_window.dart';
 
 final _log = Logger('velin.window');
 
@@ -106,19 +106,15 @@ class WindowPlacementStore {
 
 /// Restores the window to where the user left it and keeps track of
 /// later moves, resizes and maximizing.
-class WindowPlacementKeeper with WindowListener {
+class WindowPlacementKeeper {
   WindowPlacementKeeper({
     required this._store,
-    required this._windowManager,
-    required this._displays,
+    required this._window,
     this._saveDelay = const Duration(milliseconds: 500),
   });
 
   final WindowPlacementStore _store;
-  final WindowManager _windowManager;
-
-  /// The usable area of every connected display, in logical pixels.
-  final Future<List<Rect>> Function() _displays;
+  final AppWindow _window;
   final Duration _saveDelay;
 
   Rect? _normalBounds;
@@ -132,12 +128,12 @@ class WindowPlacementKeeper with WindowListener {
       final saved = await _store.load();
 
       if (saved != null) {
-        if (saved.isVisibleOn(await _displays())) {
-          await _windowManager.setBounds(saved.bounds);
+        if (saved.isVisibleOn(_window.displayAreas())) {
+          await _window.setBounds(saved.bounds);
           _normalBounds = saved.bounds;
 
           if (saved.isMaximized) {
-            await _windowManager.maximize();
+            await _window.maximize();
             _isMaximized = true;
           }
         } else {
@@ -148,42 +144,15 @@ class WindowPlacementKeeper with WindowListener {
       _log.warning('Could not restore the window position', error, stackTrace);
     }
 
-    _windowManager.addListener(this);
+    _window.addListener(_onChanged);
   }
 
   void dispose() {
-    _windowManager.removeListener(this);
+    _window.removeListener(_onChanged);
     _saveTimer?.cancel();
   }
 
-  // Windows reports `moved`/`resized` only when a drag ends, Linux only
-  // reports the continuous `move`/`resize`; listen to both (the save is
-  // debounced). Blur catches changes that send neither, such as snapping
-  // with Win+Arrow, by the time the user switches away.
-  @override
-  void onWindowMove() => _onChanged();
-
-  @override
-  void onWindowMoved() => _onChanged();
-
-  @override
-  void onWindowResize() => _onChanged();
-
-  @override
-  void onWindowResized() => _onChanged();
-
-  @override
-  void onWindowMaximize() => _onChanged();
-
-  @override
-  void onWindowUnmaximize() => _onChanged();
-
-  @override
-  void onWindowRestore() => _onChanged();
-
-  @override
-  void onWindowBlur() => _onChanged();
-
+  // Moving and resizing report every step, so the save waits for a pause.
   void _onChanged() {
     _saveTimer?.cancel();
     _saveTimer = Timer(_saveDelay, _save);
@@ -191,17 +160,21 @@ class WindowPlacementKeeper with WindowListener {
 
   Future<void> _save() async {
     try {
-      _isMaximized = await _windowManager.isMaximized();
+      _isMaximized = await _window.isMaximized();
 
       // Full screen and minimized bounds are not worth restoring.
-      if (await _windowManager.isFullScreen() ||
-          await _windowManager.isMinimized()) {
+      if (await _window.isFullScreen() || await _window.isMinimized()) {
         return;
       }
 
       // While maximized keep the last normal bounds, so restoring after a
       // restart un-maximizes to a sensible size.
-      if (!_isMaximized) _normalBounds = await _windowManager.getBounds();
+      if (!_isMaximized) {
+        final bounds = await _window.getBounds();
+        // Empty when the window is already gone.
+        if (bounds.isEmpty) return;
+        _normalBounds = bounds;
+      }
 
       final bounds = _normalBounds;
       if (bounds == null) return;

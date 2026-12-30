@@ -1,82 +1,64 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:velin/platform/window/app_window.dart';
 import 'package:velin/shared/theme/theme.dart';
-import 'package:window_manager/window_manager.dart';
 
 class VelinWindowControls extends StatelessWidget {
-  const VelinWindowControls({super.key, this.windowManager});
+  const VelinWindowControls({super.key, this.window});
 
-  final WindowManager? windowManager;
+  final AppWindow? window;
 
-  WindowManager get _windowManager => windowManager ?? WindowManager.instance;
+  AppWindow get _window => window ?? AppWindow.instance;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _MinimiseButton(windowManager: _windowManager),
-        _ResizeButton(windowManager: _windowManager),
-        _CloseButton(windowManager: _windowManager),
+        _MinimiseButton(window: _window),
+        _ResizeButton(window: _window),
+        _CloseButton(window: _window),
       ],
     );
   }
 }
 
 class _MinimiseButton extends StatelessWidget {
-  const _MinimiseButton({required this.windowManager});
+  const _MinimiseButton({required this.window});
 
-  final WindowManager windowManager;
+  final AppWindow window;
 
   @override
   Widget build(BuildContext context) {
-    return _WindowButtonShell(
-      icon: Icons.remove,
-      onPressed: windowManager.minimize,
-    );
+    return _WindowButtonShell(icon: Icons.remove, onPressed: window.minimize);
   }
 }
 
 class _ResizeButton extends StatefulWidget {
-  const _ResizeButton({required this.windowManager});
+  const _ResizeButton({required this.window});
 
-  final WindowManager windowManager;
+  final AppWindow window;
 
   @override
   State<_ResizeButton> createState() => _ResizeButtonState();
 }
 
-class _ResizeButtonState extends State<_ResizeButton> with WindowListener {
+class _ResizeButtonState extends State<_ResizeButton> {
   bool? _isMaximized;
 
   @override
   void initState() {
     super.initState();
-    widget.windowManager.addListener(this);
+    widget.window.addListener(_syncState);
     unawaited(_load());
   }
 
   @override
   void dispose() {
-    widget.windowManager.removeListener(this);
+    widget.window.removeListener(_syncState);
     super.dispose();
   }
-
-  @override
-  void onWindowMaximize() => _syncState();
-
-  @override
-  void onWindowUnmaximize() => _syncState();
-
-  @override
-  void onWindowRestore() => _syncState();
-
-  @override
-  void onWindowEnterFullScreen() => _syncState();
-
-  @override
-  void onWindowLeaveFullScreen() => _syncState();
 
   void _syncState() {
     if (!mounted) return;
@@ -84,8 +66,8 @@ class _ResizeButtonState extends State<_ResizeButton> with WindowListener {
   }
 
   Future<void> _load() async {
-    final maximized = await widget.windowManager.isMaximized();
-    if (!mounted) return;
+    final maximized = await widget.window.isMaximized();
+    if (!mounted || maximized == _isMaximized) return;
     setState(() => _isMaximized = maximized);
   }
 
@@ -93,9 +75,9 @@ class _ResizeButtonState extends State<_ResizeButton> with WindowListener {
     if (_isMaximized == null) return;
 
     if (_isMaximized == true) {
-      await widget.windowManager.restore();
+      await widget.window.unmaximize();
     } else {
-      await widget.windowManager.maximize();
+      await widget.window.maximize();
     }
 
     await _load();
@@ -116,15 +98,15 @@ class _ResizeButtonState extends State<_ResizeButton> with WindowListener {
 }
 
 class _CloseButton extends StatelessWidget {
-  const _CloseButton({required this.windowManager});
+  const _CloseButton({required this.window});
 
-  final WindowManager windowManager;
+  final AppWindow window;
 
   @override
   Widget build(BuildContext context) {
     return _WindowButtonShell(
       icon: Icons.close,
-      onPressed: windowManager.close,
+      onPressed: window.close,
       // The Windows close-button red, with a white glyph.
       hoverColor: const Color(0xFFC42B1C),
       hoverIconColor: Colors.white,

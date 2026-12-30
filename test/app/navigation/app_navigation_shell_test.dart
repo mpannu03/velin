@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -33,12 +32,6 @@ void main() {
   setUpAll(() => registerFallbackValue(const ReaderStarted()));
 
   setUp(() {
-    // The window controls ask the window whether it is maximized.
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('window_manager'),
-          (_) async => false,
-        );
     bloc = MockReaderBloc();
     states = StreamController<ReaderState>.broadcast();
     addTearDown(states.close);

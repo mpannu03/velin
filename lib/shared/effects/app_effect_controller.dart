@@ -41,7 +41,7 @@ class AppEffectController {
     required LocalizedMessage confirmLabel,
     bool isDestructive = false,
   }) {
-    if (!_controller.hasListener) return Future.value(false);
+    if (!_controller.hasListener) return Future.syncValue(false);
 
     final effect = ConfirmationEffect(
       title: title,

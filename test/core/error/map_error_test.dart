@@ -118,7 +118,7 @@ void main() {
 
     test('maps page range errors to an out-of-bounds page selection', () {
       final failure = mapError(
-        const manipulator.PdfPageRangeError(page: 9, pageCount: 3),
+        const manipulator.PdfPageOutOfRange(page: 9, pageCount: 3),
         null,
       );
 
@@ -137,7 +137,7 @@ void main() {
     test('unwraps the cause of an I/O error', () {
       expect(
         mapError(
-          manipulator.PdfIoError('write failed', cause: _fsError(112)),
+          manipulator.PdfIoFailed('write failed', cause: _fsError(112)),
           null,
           isWindows: true,
         ),

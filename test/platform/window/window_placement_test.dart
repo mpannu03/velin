@@ -5,14 +5,15 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as p;
+import 'package:velin/platform/window/app_window.dart';
 import 'package:velin/platform/window/window_placement.dart';
-import 'package:window_manager/window_manager.dart';
 
-class MockWindowManager extends Mock implements WindowManager;
+class MockAppWindow extends Mock implements AppWindow;
 
 void main() {
   setUpAll(() {
     registerFallbackValue(Rect.zero);
+    registerFallbackValue(() {});
   });
 
   const placement = WindowPlacement(
@@ -91,29 +92,39 @@ void main() {
   group('WindowPlacementKeeper', () {
     late Directory tempDir;
     late WindowPlacementStore store;
-    late MockWindowManager windowManager;
+    late MockAppWindow window;
 
     setUp(() {
       tempDir = Directory.systemTemp.createTempSync('velin_window_');
       store = WindowPlacementStore(File(p.join(tempDir.path, 'window.json')));
-      windowManager = MockWindowManager();
+      window = MockAppWindow();
 
-      when(() => windowManager.setBounds(any())).thenAnswer((_) async {});
-      when(() => windowManager.maximize()).thenAnswer((_) async {});
-      when(() => windowManager.isMaximized()).thenAnswer((_) async => false);
-      when(() => windowManager.isFullScreen()).thenAnswer((_) async => false);
-      when(() => windowManager.isMinimized()).thenAnswer((_) async => false);
+      when(() => window.setBounds(any())).thenAnswer((_) async {});
+      when(() => window.maximize()).thenAnswer((_) async {});
+      when(() => window.isMaximized()).thenAnswer((_) async => false);
+      when(() => window.isFullScreen()).thenAnswer((_) async => false);
+      when(() => window.isMinimized()).thenAnswer((_) async => false);
     });
 
     tearDown(() => tempDir.deleteSync(recursive: true));
 
     WindowPlacementKeeper buildKeeper({List<Rect> displays = const [screen]}) {
+      when(() => window.displayAreas()).thenReturn(displays);
       return WindowPlacementKeeper(
         store: store,
-        windowManager: windowManager,
-        displays: () async => displays,
+        window: window,
         saveDelay: Duration.zero,
       );
+    }
+
+    /// Tells the restored keeper that the window changed.
+    void windowChanged({int times = 1}) {
+      final listener =
+          verify(() => window.addListener(captureAny())).captured.single
+              as VoidCallback;
+      for (var i = 0; i < times; i++) {
+        listener();
+      }
     }
 
     /// Waits until the store holds [expected], failing after two seconds.
@@ -136,8 +147,8 @@ void main() {
 
       await buildKeeper().restore();
 
-      verify(() => windowManager.setBounds(placement.bounds)).called(1);
-      verify(() => windowManager.maximize()).called(1);
+      verify(() => window.setBounds(placement.bounds)).called(1);
+      verify(() => window.maximize()).called(1);
     });
 
     test(
@@ -148,16 +159,18 @@ void main() {
         await buildKeeper(displays: const [Rect.fromLTWH(-3000, 0, 1920, 1040)])
             .restore();
 
-        verifyNever(() => windowManager.setBounds(any()));
-        verifyNever(() => windowManager.maximize());
+        verifyNever(() => window.setBounds(any()));
+        verifyNever(() => window.maximize());
       },
     );
 
     test('saves the bounds after the window is moved', () async {
       const moved = Rect.fromLTWH(50, 60, 1000, 700);
-      when(() => windowManager.getBounds()).thenAnswer((_) async => moved);
+      when(() => window.getBounds()).thenAnswer((_) async => moved);
 
-      final keeper = buildKeeper()..onWindowMoved();
+      final keeper = buildKeeper();
+      await keeper.restore();
+      windowChanged();
 
       await expectSaved(
         const WindowPlacement(bounds: moved, isMaximized: false),
@@ -165,19 +178,35 @@ void main() {
       keeper.dispose();
     });
 
-    test('saves on the continuous move events Linux sends', () async {
+    test('saves once for a burst of changes', () async {
       const moved = Rect.fromLTWH(10, 20, 900, 600);
-      when(() => windowManager.getBounds()).thenAnswer((_) async => moved);
+      when(() => window.getBounds()).thenAnswer((_) async => moved);
 
-      final keeper = buildKeeper()
-        ..onWindowMove()
-        ..onWindowMove()
-        ..onWindowResize();
+      final keeper = buildKeeper();
+      await keeper.restore();
+      windowChanged(times: 3);
 
       await expectSaved(
         const WindowPlacement(bounds: moved, isMaximized: false),
       );
-      verify(() => windowManager.getBounds()).called(1);
+      verify(() => window.getBounds()).called(1);
+      keeper.dispose();
+    });
+
+    test('keeps the saved bounds when the window is already gone', () async {
+      final read = Completer<void>();
+      when(() => window.getBounds()).thenAnswer((_) async {
+        read.complete();
+        return Rect.zero;
+      });
+
+      final keeper = buildKeeper();
+      await keeper.restore();
+      windowChanged();
+      await read.future;
+      await pumpEventQueue();
+
+      expect(await store.load(), isNull);
       keeper.dispose();
     });
 
@@ -188,13 +217,13 @@ void main() {
       final keeper = buildKeeper();
       await keeper.restore();
 
-      when(() => windowManager.isMaximized()).thenAnswer((_) async => true);
-      keeper.onWindowMaximize();
+      when(() => window.isMaximized()).thenAnswer((_) async => true);
+      windowChanged();
 
       await expectSaved(
         const WindowPlacement(bounds: screen, isMaximized: true),
       );
-      verifyNever(() => windowManager.getBounds());
+      verifyNever(() => window.getBounds());
       keeper.dispose();
     });
 
@@ -202,12 +231,14 @@ void main() {
       // Completes when the keeper's save has checked for full screen, after
       // which it returns without writing.
       final checked = Completer<void>();
-      when(() => windowManager.isFullScreen()).thenAnswer((_) async {
+      when(() => window.isFullScreen()).thenAnswer((_) async {
         checked.complete();
         return true;
       });
 
-      final keeper = buildKeeper()..onWindowResized();
+      final keeper = buildKeeper();
+      await keeper.restore();
+      windowChanged();
       await checked.future;
 
       expect(await store.load(), isNull);
