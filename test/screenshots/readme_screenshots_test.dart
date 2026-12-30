@@ -93,7 +93,7 @@ Widget _home(Map<String, File> covers) => _shell(
       onOpenDocument: () {},
       onBrowseTools: () {},
       onToolSelected: (_) {},
-      thumbnailLoader: (path) => Future.value(covers[path]),
+      thumbnailLoader: (path) => Future.syncValue(covers[path]),
     ),
   ),
 );
@@ -294,10 +294,6 @@ void main() {
     for (final brightness in Brightness.values) {
       testWidgets('$name ${brightness.name}', (tester) async {
         final window = name == 'tools' ? _toolsWindow : _window;
-        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          const MethodChannel('window_manager'),
-          (_) async => false,
-        );
         tester.view
           ..devicePixelRatio = 1
           ..physicalSize = _margin.inflateSize(window);

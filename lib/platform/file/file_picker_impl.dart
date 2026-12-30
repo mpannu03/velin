@@ -31,6 +31,8 @@ class DocumentFilePickerImpl implements DocumentFilePicker {
 
   @override
   Future<Result<String?>> pickDirectory() {
-    return Result.guard(FilePicker.getDirectoryPath);
+    return Result.guard(
+      () async => (await FilePicker.pickDirectory())?.toFilePath(),
+    );
   }
 }

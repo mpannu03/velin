@@ -8,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfrx/pdfrx.dart';
-import 'package:screen_retriever/screen_retriever.dart';
 import 'package:velin/app/app.dart';
 import 'package:velin/app/commands/commands.dart';
 import 'package:velin/app/di/configure_dependencies.dart';
@@ -19,8 +18,8 @@ import 'package:velin/core/error/global_error_handlers.dart';
 import 'package:velin/data/settings/settings.dart';
 import 'package:velin/platform/logging/logging.dart';
 import 'package:velin/platform/open_files_channel.dart';
+import 'package:velin/platform/window/app_window.dart';
 import 'package:velin/platform/window/window_placement.dart';
-import 'package:window_manager/window_manager.dart';
 
 final _log = Logger('velin.main');
 
@@ -44,21 +43,12 @@ void main(List<String> arguments) async {
   );
 
   if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
-    await windowManager.ensureInitialized();
-
-    const windowOptions = WindowOptions(
-      titleBarStyle: TitleBarStyle.hidden,
-      windowButtonVisibility: false,
-      minimumSize: Size(720, 480),
-    );
-
     final placementKeeper = await _createPlacementKeeper();
 
-    await windowManager.waitUntilReadyToShow(windowOptions, () async {
-      await placementKeeper?.restore();
-      await windowManager.show();
-      await windowManager.focus();
-    });
+    await AppWindow.instance.show(
+      minimumSize: const Size(720, 480),
+      place: () async => await placementKeeper?.restore(),
+    );
   }
 
   unawaited(pdfrxFlutterInitialize());
@@ -85,12 +75,7 @@ Future<WindowPlacementKeeper?> _createPlacementKeeper() async {
 
     return WindowPlacementKeeper(
       store: WindowPlacementStore(File(p.join(support.path, 'window.json'))),
-      windowManager: windowManager,
-      displays: () async => [
-        for (final display in await screenRetriever.getAllDisplays())
-          (display.visiblePosition ?? Offset.zero) &
-              (display.visibleSize ?? display.size),
-      ],
+      window: AppWindow.instance,
     );
   } on Object catch (error, stackTrace) {
     // Remembering the window position is a nicety; never block startup.

@@ -7,8 +7,8 @@ import 'package:velin/app/commands/commands.dart';
 import 'package:velin/core/document/document.dart';
 import 'package:velin/core/error/error.dart';
 import 'package:velin/core/result/result.dart';
+import 'package:velin/platform/window/app_window.dart';
 import 'package:velin/shared/effects/effects.dart';
-import 'package:window_manager/window_manager.dart';
 
 import '../../helpers/helpers.dart';
 
@@ -16,7 +16,7 @@ class MockDocumentService extends Mock implements DocumentService;
 
 class MockAppEffectController extends Mock implements AppEffectController;
 
-class MockWindowManager extends Mock implements WindowManager;
+class MockAppWindow extends Mock implements AppWindow;
 
 void main() {
   setUpAll(() {
@@ -27,7 +27,7 @@ void main() {
 
   late MockDocumentService documentService;
   late MockAppEffectController effects;
-  late MockWindowManager windowManager;
+  late MockAppWindow window;
   late List<String> locations;
   late List<String> openedFolders;
   late bool folderOpens;
@@ -35,7 +35,7 @@ void main() {
   setUp(() {
     documentService = MockDocumentService();
     effects = MockAppEffectController();
-    windowManager = MockWindowManager();
+    window = MockAppWindow();
     locations = [];
     openedFolders = [];
     folderOpens = true;
@@ -46,7 +46,7 @@ void main() {
       documentService: documentService,
       appEffectController: effects,
       navigate: locations.add,
-      windowManager: windowManager,
+      window: window,
       logDirectory: logDirectory,
       openFolder: (path) async {
         openedFolders.add(path);
@@ -170,21 +170,23 @@ void main() {
 
   group('toggleFullScreen', () {
     test('enters full screen when windowed', () async {
-      when(() => windowManager.isFullScreen()).thenAnswer((_) async => false);
-      when(() => windowManager.setFullScreen(any())).thenAnswer((_) async {});
+      when(() => window.isFullScreen()).thenAnswer((_) async => false);
+      when(() => window.setFullScreen(enabled: any(named: 'enabled')))
+          .thenAnswer((_) async {});
 
       await buildHandler().toggleFullScreen();
 
-      verify(() => windowManager.setFullScreen(true)).called(1);
+      verify(() => window.setFullScreen(enabled: true)).called(1);
     });
 
     test('leaves full screen when full screen', () async {
-      when(() => windowManager.isFullScreen()).thenAnswer((_) async => true);
-      when(() => windowManager.setFullScreen(any())).thenAnswer((_) async {});
+      when(() => window.isFullScreen()).thenAnswer((_) async => true);
+      when(() => window.setFullScreen(enabled: any(named: 'enabled')))
+          .thenAnswer((_) async {});
 
       await buildHandler().toggleFullScreen();
 
-      verify(() => windowManager.setFullScreen(false)).called(1);
+      verify(() => window.setFullScreen(enabled: false)).called(1);
     });
   });
 
@@ -234,10 +236,10 @@ void main() {
   });
 
   test('quit closes the window', () async {
-    when(() => windowManager.close()).thenAnswer((_) async {});
+    when(() => window.close()).thenAnswer((_) async {});
 
     await buildHandler().quit();
 
-    verify(() => windowManager.close()).called(1);
+    verify(() => window.close()).called(1);
   });
 }

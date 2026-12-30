@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
+import 'package:pdf_manipulator/io.dart' show PdfFile;
 import 'package:pdf_manipulator/pdf_manipulator.dart' show Pdf;
 import 'package:velin/core/error/error.dart';
 import 'package:velin/features/tools/sub_features/decrypt_pdf/data/pdf_decrypt_pdf_engine.dart';
@@ -68,6 +69,34 @@ void main() {
       dir.listSync(recursive: true).where((e) => e.path.endsWith('.tmp')),
       isEmpty,
     );
+  });
+
+  test('decrypts a document that only restricts permissions', () async {
+    await PdfEncryptPdfEngine(pdf: pdf).encrypt(
+      EncryptPdfInput(
+        inputFile: samplePdf,
+        outputFile: file('restricted.pdf'),
+        ownerPassword: 'owner',
+        permissions: const PdfPermissions.none(),
+      ),
+    );
+
+    // Opens without a password, and reports what is not allowed.
+    final before = await pdf.info(PdfFile(file('restricted.pdf')));
+    expect(before.encryption?.requiresPassword, isFalse);
+    expect(before.encryption?.permissions.canCopy, isFalse);
+    expect(before.encryption?.permissions.canPrint, isFalse);
+
+    await engine.decrypt(
+      DecryptPdfInput(
+        inputFile: file('restricted.pdf'),
+        outputFile: file('open.pdf'),
+      ),
+    );
+
+    final after = await pdf.info(PdfFile(file('open.pdf')));
+    expect(after.encryption, isNull);
+    expect(after.pageCount, 3);
   });
 
   test('reports a document that is not encrypted', () async {

@@ -28,11 +28,11 @@ runs:
       if: runner.os != 'Windows'
       shell: bash
       run: |
-        lib=$(find build -type f \( -name 'libpdfium.so' -o -name 'libpdfium.dylib' -o -name 'pdfium' \) | head -n 1)
+        lib=$(find build -type f \( -name 'libpdfium.so' -o -path '*.app/Contents/Frameworks/PDFium.framework/*/PDFium' \) | head -n 1)
 
         if [ -z "$lib" ]; then
           echo "::error::No pdfium library in the build output. Candidates:"
-          find build -iname '*pdfium*' | head -n 20
+          find build -iname '*pdfium*' -not -path '*/SourcePackages/*' | head -n 20
           exit 1
         fi
 

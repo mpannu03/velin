@@ -25,7 +25,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_svg: ^2.3.0
-  flutter_widget_from_html_core: ^0.17.4
+  flutter_widget_from_html_core: ^0.18.0
   get_it: ^9.3.0
   go_router: ^18.0.1
   http: ^1.6.0
@@ -39,16 +39,16 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
   pdf_cos: ^16.1.0
-  pdf_manipulator: ^5.0.1
-  pdfrx: ^2.6.5
-  pdfrx_engine: ^0.6.1
-  screen_retriever: ^0.2.2
+  pdf_manipulator: ^6.0.9
+  pdfrx: ^3.9.2
+  pdfrx_engine: ^0.11.2
+  screen_retriever: ^0.4.2
   uuid: ^4.6.0
-  window_manager: ^0.5.2
+  window_manager: ^0.7.2
 
 dev_dependencies:
   alchemist: 0.15.0
-  analyzer: ^13.3.0
+  analyzer: ^14.7.0
   bloc_lint: ^0.4.3
   bloc_test: ^10.0.0
   build_runner: ^2.16.1
@@ -73,5 +73,13 @@ flutter:
 hooks:
   user_defines:
     pdf_manipulator:
-      version: ^5.0.1
       keep: auto
+    # window_manager and screen_retriever build on this library; leave out its
+    # tray, clipboard, audio and other parts Velin never calls.
+    cnativeapi:
+      include_modules:
+        - application
+        - canvas_view # Not called, but the window module needs it to link.
+        - display_manager
+        - window
+        - window_manager
