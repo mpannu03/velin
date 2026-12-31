@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.0](https://github.com/mpannu03/velin/compare/v0.6.0...v0.7.0) (2026-12-31)
+
+
+### Features
+
+* **app:** show the commit next to the version ([#136](https://github.com/mpannu03/velin/issues/136)) ([34da992](https://github.com/mpannu03/velin/commit/34da99210279069696c904922ae24a6ed768bcfa))
+
+
+### Bug Fixes
+
+* **reader:** open password-protected PDFs ([#140](https://github.com/mpannu03/velin/issues/140)) ([8068b98](https://github.com/mpannu03/velin/commit/8068b98a0a819aa1381553edafcfd9803b61f125))
+* upgrade the PDF and window packages, and draw watermark colours ([#138](https://github.com/mpannu03/velin/issues/138)) ([3a122e3](https://github.com/mpannu03/velin/commit/3a122e35432358bb652ed0fad2cdedf244071b5e))
+
 ## [0.6.0](https://github.com/mpannu03/velin/compare/v0.5.0...v0.6.0) (2026-12-27)
 
 
